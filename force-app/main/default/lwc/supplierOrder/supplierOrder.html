@@ -1,0 +1,88 @@
+<template>
+    <div class="order-panel-overlay fade-in">
+        <div class="order-panel">
+            <div class="order-panel-header">
+                <h2 class="order-title">Place Reorder</h2>
+                <button class="close-btn" onclick={handleCancel} aria-label="Close">
+                    <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                </button>
+            </div>
+
+            <div class="order-med-info">
+                <p class="order-med-name">{inventoryRow.batch.Medicine__r.Name}</p>
+                <p class="order-med-meta">
+                    Batch: {inventoryRow.batch.Batch_Number__c} ·
+                    Current stock: {inventoryRow.batch.Stock_Quantity__c}
+                </p>
+            </div>
+
+            <template if:true={isLoading}>
+                <div class="modal-spinner-wrap">
+                    <lightning-spinner alternative-text="Loading suppliers" size="small"></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:false={isLoading}>
+                <div class="order-form">
+
+                    <div class="form-field">
+                        <label class="form-label">Supplier</label>
+                            <select class="form-select" value={selectedSupplier} onchange={handleSupplierChange}>
+                                <option value="">Select supplier...</option>
+                                    <template for:each={suppliers} for:item="s">
+                                <option key={s.id} value={s.id} selected={s.isSelected}>{s.name}</option>
+                                    </template>
+                            </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">Quantity to order</label>
+                        <input type="number" class="form-input" min="1"
+                            value={quantity}
+                            onchange={handleQtyChange}
+                            placeholder="Enter quantity"/>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">Notes (optional)</label>
+                        <textarea class="form-textarea"
+                            value={notes}
+                            onchange={handleNotesChange}
+                            placeholder="Any special instructions for the supplier..."></textarea>
+                    </div>
+
+                    <template if:true={recentOrders.length}>
+                        <div class="recent-orders">
+                            <p class="recent-label">Recent orders for this medicine</p>
+                            <template for:each={recentOrders} for:item="ord">
+                                <div key={ord.Id} class="recent-row">
+                                    <span>{ord.Order_Date__c} · {ord.Supplier__r.Name}</span>
+                                    <span>{ord.Status__c} · Qty {ord.Quantity_Ordered__c}</span>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+
+                    <button class={submitBtnClass} onclick={handleSubmit} disabled={submitDisabled}>
+                        <template if:false={isSubmitting}>
+                            <lightning-icon icon-name="utility:upload" size="x-small" class="submit-icon"></lightning-icon>
+                            Submit Order to Supplier
+                        </template>
+                        <template if:true={isSubmitting}>
+                            Submitting...
+                        </template>
+                    </button>
+
+                    <template if:true={orderSuccess}>
+                        <div class="success-banner">
+                            <lightning-icon icon-name="utility:check" size="x-small" class="success-icon">
+                            </lightning-icon>
+                            Order submitted successfully. Supplier will be notified.
+                        </div>
+                    </template>
+
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

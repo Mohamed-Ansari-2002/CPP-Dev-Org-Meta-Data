@@ -1,0 +1,6 @@
+Hello {!User.FirstName},
+
+A new Opportunity "{!Opportunity.Name}" has been created with an Amount of {!Opportunity.Amount}.
+
+Thank you,
+CCT

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AutoResponseRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <autoResponseRule>
+        <fullName>AW Auto Response Rule</fullName>
+        <active>true</active>
+        <ruleEntry>
+            <formula>true</formula>
+            <senderEmail>mohamedansari1410@gmail.com</senderEmail>
+            <senderName>AW Sales Team</senderName>
+            <template>AW_Templates/Thank_You_Email_Template_for_Customer</template>
+        </ruleEntry>
+    </autoResponseRule>
+</AutoResponseRules>

@@ -1,0 +1,15 @@
+<template>
+    <nav class="tab-nav">
+        <div class="tab-track">
+            <button class={queueTabClass} data-tab="queue" onclick={selectTab} type="button">
+                Today's Queue
+                <span class="count-badge">{queueCount}</span>
+            </button>
+            <button class={completedTabClass} data-tab="completed" onclick={selectTab} type="button">
+                Completed History
+                <span class="count-badge">{completedCount}</span>
+            </button>
+            <span class="indicator" style={indicatorStyle}></span>
+        </div>
+    </nav>
+</template>

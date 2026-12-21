@@ -1,0 +1,122 @@
+<template>
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <span class="eyebrow">Rx</span>
+                <h2 class="panel-title">Prescription</h2>
+            </div>
+            <button class="add-btn" type="button" onclick={handleAddRow} disabled={disabled}>
+                <span class="plus">+</span> Add medicine
+            </button>
+        </div>
+
+        <datalist id="medicine-options">
+            <template for:each={medicineNames} for:item="name">
+                <option key={name} value={name}></option>
+            </template>
+        </datalist>
+
+        <div class="rows">
+            <template for:each={rows} for:item="row" for:index="idx">
+                <div class={row.rowClass} key={row.localId}>
+                    <div class="rx-row-head">
+                        <span class="rx-index">Rx {idx}</span>
+                        <button class="remove-btn" type="button" data-id={row.localId} onclick={handleRemoveRow} disabled={disabled} aria-label="Remove medicine row">
+                            &times;
+                        </button>
+                    </div>
+
+                    <div class="rx-grid">
+                        <div class="rx-field rx-field-wide">
+                            <label>Medicine</label>
+                            <input
+                                type="text"
+                                list="medicine-options"
+                                data-id={row.localId}
+                                data-field="medicineName"
+                                value={row.medicineName}
+                                oninput={handleFieldChange}
+                                placeholder="e.g. Tretinoin Cream 0.05%"
+                                disabled={disabled}
+                            />
+                        </div>
+
+                        <div class="rx-field">
+                            <label>Dosage</label>
+                            <input
+                                type="text"
+                                data-id={row.localId}
+                                data-field="dosage"
+                                value={row.dosage}
+                                oninput={handleFieldChange}
+                                placeholder="e.g. 1 application"
+                                disabled={disabled}
+                            />
+                        </div>
+
+                        <div class="rx-field">
+                            <label>Route</label>
+                            <select data-id={row.localId} data-field="route" value={row.route} onchange={handleFieldChange} disabled={disabled}>
+                                <template for:each={routeOptions} for:item="opt">
+                                    <option key={opt} value={opt}>{opt}</option>
+                                </template>
+                            </select>
+                        </div>
+
+                        <div class="rx-field">
+                            <label>Frequency</label>
+                            <input
+                                type="text"
+                                data-id={row.localId}
+                                data-field="frequencyTiming"
+                                value={row.frequencyTiming}
+                                oninput={handleFieldChange}
+                                placeholder="e.g. Twice daily"
+                                disabled={disabled}
+                            />
+                        </div>
+
+                        <div class="rx-field">
+                            <label>Food Timing</label>
+                            <select data-id={row.localId} data-field="foodTiming" value={row.foodTiming} onchange={handleFieldChange} disabled={disabled}>
+                                <template for:each={foodOptions} for:item="opt">
+                                    <option key={opt} value={opt}>{opt}</option>
+                                </template>
+                            </select>
+                        </div>
+
+                        <div class="rx-field">
+                            <label>Duration</label>
+                            <input
+                                type="text"
+                                data-id={row.localId}
+                                data-field="duration"
+                                value={row.duration}
+                                oninput={handleFieldChange}
+                                placeholder="e.g. 14 days"
+                                disabled={disabled}
+                            />
+                        </div>
+
+                        <div class="rx-field rx-field-wide">
+                            <label>Patient Instructions</label>
+                            <input
+                                type="text"
+                                data-id={row.localId}
+                                data-field="notes"
+                                value={row.notes}
+                                oninput={handleFieldChange}
+                                placeholder="Optional notes for the patient"
+                                disabled={disabled}
+                            />
+                        </div>
+                    </div>
+
+                    <template lwc:if={row.invalid}>
+                        <p class="row-error">Medicine name and dosage are required.</p>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,24 @@
+<template>
+    <label class={rowClass}>
+        <div class="checkbox-wrapper">
+            <input type="checkbox" class="med-checkbox"
+                checked={isChecked}
+                onchange={handleChange}>
+            <span class="custom-checkbox"></span>
+        </div>
+        <div class="med-info">
+            <h3 class="med-name">
+                {medication.medicineName}
+                <lightning-badge label={medication.Route__c} class="route-badge"></lightning-badge>
+            </h3>
+            <div class="med-tags">
+                <span class="tag">{medication.Dosage__c}</span>
+                <span class="tag">{medication.Frequency__c}</span>
+                <span class="tag">{medication.Duration__c}</span>
+            </div>
+            <template if:true={medication.Patient_Instructions__c}>
+                <p class="med-instruction">⚠ {medication.Patient_Instructions__c}</p>
+            </template>
+        </div>
+    </label>
+</template>

@@ -1,0 +1,34 @@
+<template>
+    <section class="workspace">
+        <button class="back-btn" type="button" onclick={handleClose}>
+            <svg viewBox="0 0 24 24" class="back-icon" aria-hidden="true">
+                <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Back to queue
+        </button>
+
+        <div class="workspace-grid">
+            <div class="workspace-col">
+                <c-patient-info-panel patient={patientRecord} is-loading={isLoadingInfo}></c-patient-info-panel>
+                <c-ai-analysis-panel analysis={imageAnalysis} is-loading={isLoadingInfo}></c-ai-analysis-panel>
+            </div>
+
+            <div class="workspace-col">
+                <c-diagnosis-treatment-form lwc:ref="diagnosisForm" disabled={isSaving}></c-diagnosis-treatment-form>
+                <c-prescription-builder lwc:ref="prescriptionBuilder" medicines={medicines} disabled={isSaving}></c-prescription-builder>
+            </div>
+        </div>
+
+        <div class="save-bar">
+            <p class="save-hint">Saving creates the prescription, finalizes the medical record, and marks this appointment complete.</p>
+            <button class="save-btn" type="button" onclick={handleSaveAndComplete} disabled={isSaving}>
+                <template lwc:if={isSaving}>
+                    <span class="spinner" aria-hidden="true"></span> Saving…
+                </template>
+                <template lwc:else>
+                    Save &amp; Complete Diagnosis
+                </template>
+            </button>
+        </div>
+    </section>
+</template>

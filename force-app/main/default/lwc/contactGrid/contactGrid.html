@@ -1,0 +1,25 @@
+<template>
+    <table class="slds-table slds-table_bordered slds-table_col-bordered slds-table_striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Photo</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <template for:each={conList} for:item="con">
+                <!-- Define a custom attribute
+                data-name-of-the-attribute -->
+                <tr key={con.Id} onclick={handleClick} data-sid={con.Id} style="cursor: pointer">
+                    <td>{con.Name}</td>
+                    <td>{con.Email}</td>
+                    <td>{con.Phone}</td>
+                    <td><img src={con.PhotoUrl} /></td>
+                </tr>
+            </template>
+        </tbody>
+    </table>
+</template>

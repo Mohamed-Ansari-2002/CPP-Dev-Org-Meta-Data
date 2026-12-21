@@ -1,0 +1,35 @@
+<template>
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <span class="eyebrow">AI Image Analysis</span>
+                <h2 class="panel-title">Dermatology Insight</h2>
+            </div>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="skeleton-block"></div>
+        </template>
+
+        <template lwc:elseif={isEmpty}>
+            <p class="empty-note">No AI analysis is on file for this patient yet.</p>
+        </template>
+
+        <template lwc:else>
+            <div class="condition-row">
+                <p class="condition-name">{condition}</p>
+                <span class="risk-pill" style={riskStyle}>{riskLevel} risk</span>
+            </div>
+
+            <div class="info-block">
+                <p class="block-label">Probable Causes</p>
+                <p class="block-text">{causes}</p>
+            </div>
+
+            <div class="info-block">
+                <p class="block-label">Suggested Solution</p>
+                <p class="block-text">{solution}</p>
+            </div>
+        </template>
+    </div>
+</template>

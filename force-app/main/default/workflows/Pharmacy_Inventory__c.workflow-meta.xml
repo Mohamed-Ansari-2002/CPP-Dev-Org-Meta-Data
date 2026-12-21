@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Notify_Manager_of_Expiring_Inventory</fullName>
+        <description>Notify Manager of Expiring Inventory</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>mohamedansari1410216@agentforce.com</recipient>
+            <type>user</type>
+        </recipients>
+        <recipients>
+            <recipient>preethi.abc@cct.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderAddress>mohamedansari1410@gmail.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/Expiring_Inventory_Alert</template>
+    </alerts>
+</Workflow>

@@ -1,0 +1,67 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "Patient Login",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "componentSpacerSize" : "",
+            "layoutDirectionDesktop" : "row",
+            "layoutDirectionMobile" : "column",
+            "layoutDirectionTablet" : "column",
+            "maxContentWidth" : "",
+            "sectionColumnGutterWidth" : "",
+            "sectionConfig" : "{\"UUID\":\"0d5e846e-48d5-4e35-8379-a82d28661c86\",\"columns\":[{\"UUID\":\"046aab0f-8835-4f3a-a1d8-c1904dd30dc1\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":[]}]}",
+            "sectionMinHeight" : "",
+            "sectionVerticalAlign" : "flex-start"
+          },
+          "children" : [ {
+            "children" : [ {
+              "attributes" : { },
+              "definition" : "c:carePointLogin",
+              "id" : "cbf891dd-3702-4d7d-a93b-1eb6785d1566",
+              "type" : "component"
+            } ],
+            "id" : "046aab0f-8835-4f3a-a1d8-c1904dd30dc1",
+            "name" : "col1",
+            "title" : "Column 1",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "0d5e846e-48d5-4e35-8379-a82d28661c86",
+          "type" : "component"
+        } ],
+        "id" : "f3468fbd-37fa-410b-8442-bf791309f9be",
+        "name" : "content",
+        "title" : "Content",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "customHeadTags" : "",
+            "description" : "",
+            "pageTitle" : "Patient Login",
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "e4212bc0-1d9e-4353-9f7d-4c7c407fefdc",
+          "type" : "component"
+        } ],
+        "id" : "be48fd4e-9b98-41b6-9657-65e4536eb3f9",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:sldsFlexibleLayout",
+      "id" : "ef756e49-9a18-4f9a-8884-352fa254280d",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "Inner",
+    "viewType" : "custom-patient-login"
+  },
+  "urlName" : "patient-login"
+}

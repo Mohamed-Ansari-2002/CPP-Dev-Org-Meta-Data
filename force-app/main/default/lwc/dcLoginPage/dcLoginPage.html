@@ -1,0 +1,76 @@
+<template>
+    <div class="loginScreen">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+
+        <div class="loginWrapper">
+            <div class="loginBrand">
+                <div class="logoOuter">
+                    <div class="pulseRing"></div>
+                    <div class="loginLogo">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="loginBrandName">DermaCare AI</div>
+                <div class="loginBrandSub">CLINICAL INTELLIGENCE PORTAL · DOCTOR ACCESS</div>
+            </div>
+
+            <div class="loginCard">
+                <div class="loginTitle">Welcome back, Doctor</div>
+                <div class="loginSub">Sign in to access your clinical dashboard</div>
+
+                <template if:true={errorMessage}>
+                    <div class="loginError">{errorMessage}</div>
+                </template>
+
+                <div class="formGroup">
+                    <label class="formLabel">Username</label>
+                    <div class="inputWrap">
+                        <input
+                            class="formInput"
+                            type="text"
+                            placeholder="e.g. dr.smith"
+                            value={username}
+                            onchange={handleUsernameChange}
+                            onkeydown={handleKeyDown}
+                        />
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="formGroup">
+                    <label class="formLabel">Password</label>
+                    <div class="inputWrap">
+                        <input
+                            class="formInput"
+                            type="password"
+                            placeholder="Enter your password"
+                            value={password}
+                            onchange={handlePasswordChange}
+                            onkeydown={handleKeyDown}
+                        />
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <button class="loginBtn" onclick={handleLogin}>
+                    <span>Sign In to Portal</span>
+                </button>
+
+                <div class="loginHint">Forgot your password? <span>Contact IT Support</span></div>
+            </div>
+
+            <div class="loginFootnote">
+                Secured by Salesforce Experience Cloud &nbsp;·&nbsp; HIPAA Compliant
+            </div>
+        </div>
+    </div>
+</template>

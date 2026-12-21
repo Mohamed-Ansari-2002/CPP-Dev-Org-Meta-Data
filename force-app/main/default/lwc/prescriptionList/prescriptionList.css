@@ -1,0 +1,316 @@
+.pharma-container {
+    background-color: #a8cdf3;
+    min-height: 100vh;
+    padding: 32px 24px;
+    font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    -webkit-font-smoothing: antialiased;
+}
+
+.fade-in {
+    animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.header-section {
+    margin-bottom: 32px;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0;
+    background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.02em;
+}
+
+.page-subtitle {
+    font-size: 15px;
+    color: #64748b;
+    margin-top: 6px;
+    font-weight: 400;
+}
+
+.search-container {
+    margin-bottom: 32px;
+    max-width: 600px;
+}
+
+.search-wrapper {
+    display: flex;
+    align-items: stretch;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.search-wrapper:focus-within {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
+}
+
+.filter-dropdown {
+    background-color: #f8fafc;
+    border: none;
+    border-right: 1px solid #e2e8f0;
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.2s;
+}
+
+.filter-dropdown:hover, .filter-dropdown:focus {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.input-wrapper {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon {
+    position: absolute;
+    left: 16px;
+    --sds-c-icon-color-foreground-default: #94a3b8;
+    pointer-events: none;
+}
+
+.search-input {
+    width: 100%;
+    padding: 14px 14px 14px 44px;
+    border: none;
+    font-size: 15px;
+    color: #0f172a;
+    background-color: transparent;
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: #94a3b8;
+    font-weight: 400;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.rx-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.rx-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.rx-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+    border-color: #cbd5e1;
+}
+
+.rx-card:hover::before {
+    opacity: 1;
+}
+
+.rx-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.rx-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0f9ff;
+    border: 1px solid #e0f2fe;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(14, 165, 233, 0.1);
+    flex-shrink: 0;
+}
+
+.rx-icon lightning-icon {
+    --sds-c-icon-color-foreground-default: #0ea5e9; 
+}
+
+.rx-details {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rx-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rx-patient {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.patient-icon {
+    display: flex;
+    align-items: center;
+    --sds-c-icon-color-foreground-default: #94a3b8;
+}
+
+.patient-id {
+    color: #0ea5e9;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.patient-divider {
+    color: #cbd5e1;
+    font-weight: 300;
+    margin: 0 2px;
+}
+
+.patient-name {
+    color: #475569;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.primary-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(2, 132, 199, 0.2);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.primary-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 15px -3px rgba(2, 132, 199, 0.3);
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+}
+
+.primary-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px -1px rgba(2, 132, 199, 0.2);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #ffffff;
+    border: 2px dashed #cbd5e1;
+    border-radius: 16px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    color: #64748b;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.empty-state p {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.empty-state lightning-icon {
+    --sds-c-icon-color-foreground-default: #94a3b8;
+    background: #f1f5f9;
+    padding: 16px;
+    border-radius: 50%;
+}
+
+.spinner-container {
+    height: 200px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.inv-mgmt-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #0f172a;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.inv-mgmt-btn:hover {
+    background: #1e293b;
+}
+
+.inv-icon {
+    --lwc-colorTextIconDefault: white;
+}

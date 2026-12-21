@@ -1,0 +1,114 @@
+.lsc-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f8fafc;
+    transition: background 0.12s ease;
+}
+
+.lsc-card:last-child {
+    border-bottom: none;
+}
+
+.lsc-card:hover {
+    background: #fafbfc;
+}
+
+.lsc-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #fef2f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.lsc-icon-wrap--out {
+    background: #fee2e2;
+}
+
+.lsc-icon {
+    --lwc-colorTextIconDefault: #ef4444;
+}
+
+.lsc-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.lsc-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+}
+
+.lsc-meta {
+    font-size: 12px;
+    color: #64748b;
+    margin: 4px 0 0;
+}
+
+.lsc-batch {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.lsc-stock-wrap {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.lsc-stock-num {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.lsc-stock-num--low { color: #d97706; }
+.lsc-stock-num--out { color: #dc2626; }
+
+.lsc-stock-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin: 2px 0 0;
+}
+
+.lsc-order-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #0ea5e9;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.lsc-order-btn:hover {
+    background: #0284c7;
+}
+
+.lsc-icon-arrow {
+    --lwc-colorTextIconDefault: white;
+}
+
+.lsc-no-supplier {
+    font-size: 11px;
+    color: #94a3b8;
+    font-style: italic;
+    flex-shrink: 0;
+}

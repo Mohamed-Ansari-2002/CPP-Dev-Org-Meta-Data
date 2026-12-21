@@ -1,0 +1,63 @@
+<template>
+    <div class="alerts-root">
+
+        <!-- Expired section -->
+        <template if:true={hasExpired}>
+            <div class="alert-section alert-section--danger">
+                <div class="alert-section-header">
+                    <lightning-icon icon-name="utility:error" size="x-small" class="icon-danger"></lightning-icon>
+                    <h2 class="alert-section-title">Expired batches ({summary.totalExpired})</h2>
+                </div>
+                <template for:each={summary.expired} for:item="row">
+                    <c-low-stock-card
+                        key={row.batch.Id}
+                        row={row}
+                        onorderrequest={handleOrder}>
+                    </c-low-stock-card>
+                </template>
+            </div>
+        </template>
+
+        <!-- Expiring soon section -->
+        <template if:true={hasExpiring}>
+            <div class="alert-section alert-section--warning">
+                <div class="alert-section-header">
+                    <lightning-icon icon-name="utility:clock" size="x-small" class="icon-warning"></lightning-icon>
+                    <h2 class="alert-section-title">Expiring within 30 days ({summary.totalExpiring})</h2>
+                </div>
+                <template for:each={summary.expiringSoon} for:item="row">
+                    <c-expiry-card
+                        key={row.batch.Id}
+                        row={row}
+                        onorderrequest={handleOrder}>
+                    </c-expiry-card>
+                </template>
+            </div>
+        </template>
+
+        <!-- Low stock section -->
+        <template if:true={hasLow}>
+            <div class="alert-section alert-section--low">
+                <div class="alert-section-header">
+                    <lightning-icon icon-name="utility:warning" size="x-small" class="icon-low"></lightning-icon>
+                    <h2 class="alert-section-title">Low / out of stock ({summary.totalLow})</h2>
+                </div>
+                <template for:each={summary.lowStock} for:item="row">
+                    <c-low-stock-card
+                        key={row.batch.Id}
+                        row={row}
+                        onorderrequest={handleOrder}>
+                    </c-low-stock-card>
+                </template>
+            </div>
+        </template>
+
+        <template if:true={allClear}>
+            <div class="all-clear">
+                <lightning-icon icon-name="utility:check" size="large" class="all-clear-icon"></lightning-icon>
+                <p>All stock levels and expiry dates are healthy.</p>
+            </div>
+        </template>
+
+    </div>
+</template>

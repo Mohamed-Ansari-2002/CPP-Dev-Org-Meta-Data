@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#05E1ED</headerColor>
+        <shouldOverrideOrgTheme>true</shouldOverrideOrgTheme>
+    </brand>
+    <description># Salesforce App Description – CarePoint Portal
+
+## App Name
+
+CarePoint Portal
+
+## Overview
+
+CarePoint Portal is a Salesforce-based healthcare service application designed to help patients upload medical images and receive AI-assisted preliminary analysis</description>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>CarePoint-Application</label>
+    <navType>Standard</navType>
+    <tabs>Care_Point_View</tabs>
+    <tabs>Patient__c</tabs>
+    <tabs>Image_Analysis__c</tabs>
+    <tabs>Appointment__c</tabs>
+    <tabs>Dermatologist__c</tabs>
+    <tabs>Prescription__c</tabs>
+    <tabs>Emergency_Request__c</tabs>
+    <tabs>Medical_Record__c</tabs>
+    <tabs>Medication__c</tabs>
+    <tabs>FHIR_Sync_Log__c</tabs>
+    <tabs>Pharmacy_Inventory__c</tabs>
+    <tabs>Dispensing_Order__c</tabs>
+    <tabs>Dispensing_Order_Line__c</tabs>
+    <tabs>Patient_Bill__c</tabs>
+    <tabs>Deleted_Profile__c</tabs>
+    <tabs>Care_Point_Health_Cloud</tabs>
+    <tabs>Revenue_Forecast_Result__c</tabs>
+    <tabs>Stock_Order__c</tabs>
+    <uiType>Lightning</uiType>
+    <utilityBar>CarePoint_Potral_UtilityBar</utilityBar>
+</CustomApplication>

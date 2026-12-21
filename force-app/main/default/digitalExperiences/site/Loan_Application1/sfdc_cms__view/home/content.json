@@ -1,0 +1,87 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "Home",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "componentSpacerSize" : "",
+            "layoutDirectionDesktop" : "row",
+            "layoutDirectionMobile" : "column",
+            "layoutDirectionTablet" : "column",
+            "maxContentWidth" : "",
+            "sectionColumnGutterWidth" : "",
+            "sectionConfig" : "{\"UUID\":\"359c5980-19a8-4ced-8140-a67f98ef098b\",\"columns\":[{\"UUID\":\"8fd32bec-1fd9-4844-ba38-5d8ed936e4fb\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":null}]}",
+            "sectionMinHeight" : "",
+            "sectionVerticalAlign" : "flex-start"
+          },
+          "children" : [ {
+            "children" : [ {
+              "attributes" : { },
+              "definition" : "c:loanApplication",
+              "id" : "d85bb9c6-9ff8-4d32-bf6e-dd9c27d67e42",
+              "type" : "component"
+            }, {
+              "attributes" : {
+                "clientVersion" : "WebV1",
+                "hideChatButtonOnLoad" : "Default",
+                "isExpSiteAuthMode" : false,
+                "scrtUrl" : "https://orgfarm-48cadac65d-dev-ed.develop.my.salesforce-scrt.com"
+              },
+              "definition" : "experience_messaging:embeddedMessaging",
+              "id" : "8d4fa69c-6f67-4417-9d2a-f140d068d2cb",
+              "type" : "component"
+            }, {
+              "attributes" : {
+                "clientVersion" : "WebV1",
+                "hideChatButtonOnLoad" : "Default",
+                "isExpSiteAuthMode" : false,
+                "scrtUrl" : "https://orgfarm-48cadac65d-dev-ed.develop.my.salesforce-scrt.com"
+              },
+              "definition" : "experience_messaging:embeddedMessaging",
+              "id" : "d3ae073e-5fd3-4b3a-ad76-78ccdcf09661",
+              "type" : "component"
+            } ],
+            "id" : "8fd32bec-1fd9-4844-ba38-5d8ed936e4fb",
+            "name" : "col1",
+            "title" : "Column 1",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "359c5980-19a8-4ced-8140-a67f98ef098b",
+          "type" : "component"
+        } ],
+        "id" : "f92f1490-4a7d-4474-8e7d-b37dff7ae319",
+        "name" : "content",
+        "title" : "Content",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "customHeadTags" : "",
+            "description" : "",
+            "pageTitle" : "Home",
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "486a7a2e-a54c-4381-9250-0b2ee052fb9d",
+          "type" : "component"
+        } ],
+        "id" : "b0c8b1db-03b7-4369-be55-384ac4a9a9d5",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:sldsFlexibleLayout",
+      "id" : "9d65285b-0f72-476d-bc37-6c27a2d79b82",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "Inner",
+    "viewType" : "home"
+  },
+  "urlName" : "home"
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DigitalExperienceConfig xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>ESW_Patient_Portal_Chat_1776324313459</label>
+    <site>
+        <urlPathPrefix>ESWPatientPortalChat1776324313459</urlPathPrefix>
+    </site>
+    <space>site/ESW_Patient_Portal_Chat_17763243134591</space>
+</DigitalExperienceConfig>

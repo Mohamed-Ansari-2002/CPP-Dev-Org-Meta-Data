@@ -1,0 +1,75 @@
+<template>
+    <div class="pharma-container fade-in">
+        <div class="header-section" style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div>
+                <h1 class="page-title">Today's Prescriptions</h1>
+                <p class="page-subtitle">Select a prescription to view and dispense medications.</p>
+            </div>
+            <button class="inv-mgmt-btn" onclick={handleInventoryClick}>
+                <lightning-icon icon-name="utility:resource_absence" size="x-small" class="inv-icon"></lightning-icon>
+                Inventory Management
+            </button>
+        </div>
+
+        <div class="search-container">
+            <div class="search-wrapper">
+                <select class="filter-dropdown" onchange={handleFilterChange}>
+                    <option value="PatientName">Patient Name</option>
+                    <option value="PatientId">Patient ID</option>
+                </select>
+
+                <div class="input-wrapper">
+                    <lightning-icon icon-name="utility:search" size="x-small" class="search-icon"></lightning-icon>
+                    <input type="text" class="search-input"
+                        placeholder="Search..."
+                        onkeyup={handleSearch}>
+                </div>
+            </div>
+        </div>
+
+        <template if:true={isLoading}>
+            <div class="spinner-container">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+            <div class="card-grid">
+                <template for:each={prescriptions} for:item="rx">
+                    <div key={rx.Id} class="rx-card">
+                        <div class="rx-header">
+                            <div class="rx-icon">
+                                <lightning-icon icon-name="utility:file" size="small"></lightning-icon>
+                            </div>
+                            <div class="rx-details">
+                                <h2 class="rx-name">{rx.Name}</h2>
+                                <div class="rx-patient">
+                                    <lightning-icon icon-name="utility:identity" size="xx-small" class="patient-icon">
+                                    </lightning-icon>
+                                    <span class="patient-id">{rx.patientId}</span>
+                                    <span class="patient-divider">|</span>
+                                    <span class="patient-name">{rx.patientFullName}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rx-footer">
+                            <button class="primary-btn"
+                                data-id={rx.Id}
+                                data-name={rx.Name}
+                                onclick={handleViewClick}>
+                                View Medications →
+                            </button>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <template if:true={isEmpty}>
+                <div class="empty-state">
+                    <lightning-icon icon-name="utility:inbox" size="large"></lightning-icon>
+                    <p>No prescriptions found for today.</p>
+                </div>
+            </template>
+        </template>
+    </div>
+</template>

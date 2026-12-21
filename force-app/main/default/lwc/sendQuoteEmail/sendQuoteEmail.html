@@ -1,0 +1,22 @@
+<template>
+    <lightning-quick-action-panel header="Send Quote Email">
+        <div class="slds-p-around_medium">
+            <lightning-combobox name="contact" label="Select Recipient" placeholder="Select a Contact"
+                options={contactOptions} onchange={handleContactChange} required>
+            </lightning-combobox>
+
+            <lightning-input label="Subject" value={subject} onchange={handleSubjectChange} class="slds-m-top_small">
+            </lightning-input>
+
+            <label class="slds-form-element__label slds-m-top_small">Email Body</label>
+            <lightning-input-rich-text value={body} onchange={handleBodyChange}>
+            </lightning-input-rich-text>
+        </div>
+
+        <div slot="footer">
+            <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+            <lightning-button label="Send Email" variant="brand" onclick={handleSend} class="slds-m-left_x-small">
+            </lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>

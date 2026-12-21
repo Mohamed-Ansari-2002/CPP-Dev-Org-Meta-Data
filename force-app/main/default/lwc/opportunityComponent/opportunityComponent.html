@@ -1,0 +1,23 @@
+<template>
+    <table class="slds-table slds-table_bordered slds-table_col-bordered slds-table_striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Stage Name</th>
+                <th>Close Date</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <template for:each={wiredOpportunities.data} for:item="opp">
+                <tr key={opp.Id}>
+                    <td>{opp.Name}</td>
+                    <td>{opp.StageName}</td>
+                    <td>{opp.CloseDate}</td>
+                    <td>{opp.Amount}</td>
+                </tr>
+            </template>
+        </tbody>
+    </table>
+</template>

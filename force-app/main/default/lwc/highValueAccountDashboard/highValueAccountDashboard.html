@@ -1,0 +1,42 @@
+<template>
+    <lightning-card title="Hot Accounts Dashboard" icon-name="standard:dashboard">
+
+        <div class="header-stat">
+            Total Pipeline:
+            <lightning-formatted-number value={totalRevenue} format-style="currency" currency-code="USD">
+            </lightning-formatted-number>
+        </div>
+
+        <div class="slds-grid slds-wrap slds-p-around_medium">
+
+            <template for:each={processedAccounts} for:item="acc">
+
+                <div key={acc.Id} class="slds-col slds-size_1-of-3">
+
+                    <div class={acc.cssClass}>
+                        <div class="slds-text-heading_small">
+                            <strong>{acc.Name}</strong>
+                        </div>
+
+                        <p class="slds-m-top_small">
+                            Industry: {acc.Industry}
+                        </p>
+
+                        <p>
+                            Revenue:
+                            <lightning-formatted-number value={acc.actualRevenue} format-style="currency"
+                                currency-code="USD">
+                            </lightning-formatted-number>
+                        </p>
+
+                        <div class="slds-m-top_small">
+                            <span class="slds-badge">{acc.displayRevenue}</span>
+                        </div>
+                    </div>
+
+                </div>
+            </template>
+        </div>
+
+    </lightning-card>
+</template>

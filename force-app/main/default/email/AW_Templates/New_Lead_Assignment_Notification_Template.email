@@ -1,0 +1,8 @@
+Hi Team,
+
+You have been assigned a new lead, Please look into the queue to take ownership. 
+
+Lead Name : {!Lead.Name}
+Address : {!Lead.Address}
+
+-Team AW

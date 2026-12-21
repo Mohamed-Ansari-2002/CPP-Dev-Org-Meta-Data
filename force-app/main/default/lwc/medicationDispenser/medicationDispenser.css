@@ -1,0 +1,136 @@
+.pharma-container {
+    background-color: #a8cdf3;
+    min-height: 100vh;
+    padding: 32px 24px 40px 24px;   /* bottom padding replaces fixed bar gap */
+    font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+}
+
+.fade-in {
+    animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.header-section {
+    margin-bottom: 32px;
+}
+
+.flex-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0;
+    background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+    
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    background-clip: text;
+    color: transparent;
+    
+    letter-spacing: -0.02em;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #ffffff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
+}
+
+.back-btn:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    border-color: #94a3b8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.05);
+}
+
+.back-btn:active {
+    transform: translateY(0);
+}
+
+.back-btn lightning-icon {
+    --sds-c-icon-color-foreground-default: #475569;
+    transition: transform 0.2s ease;
+}
+
+.back-btn:hover lightning-icon {
+    transform: translateX(-3px);
+    --sds-c-icon-color-foreground-default: #0f172a;
+}
+
+.medication-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    /* NO padding-bottom needed anymore */
+}
+
+lightning-spinner {
+    margin-top: 60px;
+}
+
+.review-action-bar {
+    /* NO longer fixed */
+    position: static;
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;               /* tight gap right below last card */
+    width: 100%;
+    padding: 0;
+}
+
+.primary-btn {
+    width: 100%;
+    max-width: 450px;
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+    color: #ffffff;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(2, 132, 199, 0.2);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.primary-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 15px -3px rgba(2, 132, 199, 0.3);
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+}
+
+.primary-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px -1px rgba(2, 132, 199, 0.2);
+}

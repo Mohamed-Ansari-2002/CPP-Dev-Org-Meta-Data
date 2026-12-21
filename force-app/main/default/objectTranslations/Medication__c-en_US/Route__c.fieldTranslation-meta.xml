@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Route --></label>
+    <name>Route__c</name>
+    <picklistValues>
+        <masterLabel>Injection</masterLabel>
+        <translation><!-- Injection --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Oral</masterLabel>
+        <translation><!-- Oral --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Topical</masterLabel>
+        <translation><!-- Topical --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

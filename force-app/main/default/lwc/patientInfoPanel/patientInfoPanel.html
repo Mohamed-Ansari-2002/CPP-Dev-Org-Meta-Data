@@ -1,0 +1,27 @@
+<template>
+    <div class="panel">
+        <div class="panel-header">
+            <span class="eyebrow">Patient</span>
+            <h2 class="panel-title">Profile</h2>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="skeleton-block"></div>
+        </template>
+        <template lwc:else>
+            <div class="identity-row">
+                <span class="avatar">{initials}</span>
+                <p class="patient-name">{fullName}</p>
+            </div>
+
+            <dl class="detail-grid">
+                <template for:each={details} for:item="d">
+                    <div class="detail-item" key={d.label}>
+                        <dt>{d.label}</dt>
+                        <dd>{d.value}</dd>
+                    </div>
+                </template>
+            </dl>
+        </template>
+    </div>
+</template>

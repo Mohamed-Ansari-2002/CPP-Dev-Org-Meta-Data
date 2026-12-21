@@ -1,0 +1,46 @@
+<template>
+    <div class={rowClass}>
+        <div class="cell cell-med">
+            <p class="med-name">{row.batch.Medicine__r.Name}</p>
+            <span class="form-badge">{row.batch.Medicine__r.Dosage_Form__c}</span>
+        </div>
+
+        <div class="cell mono">{row.batch.Batch_Number__c}</div>
+
+        <div class="cell">{supplierName}</div>
+
+        <div class="cell">
+            <div class="stock-cell">
+                <span class={stockClass}>{row.batch.Stock_Quantity__c}</span>
+                <div class="stock-bar-wrap">
+                    <div class="stock-bar" style={stockBarStyle}></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cell">₹{row.batch.Selling_Price_MRP__c}</div>
+
+        <div class={expiryClass}>{formattedExpiry}</div>
+
+        <div class="cell">
+            <div class="badges">
+                <span class={stockBadgeClass}>{stockLabel}</span>
+                <template if:true={expiryLabel}>
+                    <span class={expiryBadgeClass}>{expiryLabel}</span>
+                </template>
+            </div>
+        </div>
+
+        <div class="cell cell-action">
+            <template if:true={row.canOrder}>
+                <button class="order-btn" onclick={handleOrder} title="Place reorder with supplier">
+                    <lightning-icon icon-name="utility:upload" size="x-small" class="order-icon"></lightning-icon>
+                    Order
+                </button>
+            </template>
+            <template if:false={row.canOrder}>
+                <span class="no-supplier">No supplier</span>
+            </template>
+        </div>
+    </div>
+</template>

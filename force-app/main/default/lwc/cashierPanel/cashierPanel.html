@@ -1,0 +1,195 @@
+<template>
+    <lightning-card>
+        <div class="cashier-root fade-in">
+
+            <div class="step-bar">
+                <lightning-icon icon-name="utility:check" size="x-small" class="icon-done"></lightning-icon>
+                <span class="step-done">Prescription</span>
+                <span class="step-sep">›</span>
+                <lightning-icon icon-name="utility:check" size="x-small" class="icon-done"></lightning-icon>
+                <span class="step-done">Cart</span>
+                <span class="step-sep">›</span>
+                <lightning-icon icon-name="utility:check" size="x-small" class="icon-done"></lightning-icon>
+                <span class="step-done">Dispense</span>
+                <span class="step-sep">›</span>
+                <lightning-icon icon-name="utility:payment_gateway" size="x-small" class="icon-active"></lightning-icon>
+                <span class="step-active">Payment</span>
+            </div>
+
+            <template if:true={isLoading}>
+                <div class="spinner-wrap">
+                    <lightning-spinner alternative-text="Loading bill" size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:true={isBillPending}>
+                <div class="pending-card">
+                    <div class="pending-spinner">
+                        <lightning-spinner alternative-text="Generating bill" size="small"></lightning-spinner>
+                    </div>
+                    <div>
+                        <p class="pending-title">Generating bill</p>
+                        <p class="pending-sub">Creating the bill from the dispensed order. This takes a few seconds.</p>
+                    </div>
+                </div>
+            </template>
+
+            <template if:false={isLoading}>
+                <template if:true={billLoaded}>
+
+                    <div class="section-card">
+                        <div class="card-top">
+                            <div class="card-top-left">
+                                <lightning-icon icon-name="standard:bill" size="small"></lightning-icon>
+                                <div>
+                                    <p class="bill-ref">{bill.Name}</p>
+                                    <p class="bill-meta">{bill.Appointment__r.Name} · {doctorName}</p>
+                                </div>
+                            </div>
+                            <span class={statusBadgeClass}>{bill.Payment_Status__c}</span>
+                        </div>
+
+                        <div class="patient-row">
+                            <div class="avatar">{patientInitials}</div>
+                            <div>
+                                <p class="patient-name">{patientName}</p>
+                                <p class="patient-sub">Patient</p>
+                            </div>
+                        </div>
+
+                        <div class="breakdown">
+                            <div class="breakdown-row">
+                                <span class="breakdown-label">
+                                    <lightning-icon icon-name="utility:user" size="x-small" class="row-icon"></lightning-icon>
+                                    Consultation fee
+                                </span>
+                                <span class="breakdown-value">₹{bill.Consultation_Fee__c}</span>
+                            </div>
+
+                            <div class="breakdown-row" style="padding-bottom:6px">
+                                <span class="breakdown-label">
+                                    <lightning-icon icon-name="utility:medicine" size="x-small" class="row-icon"></lightning-icon>
+                                    Pharmacy items
+                                </span>
+                                <span class="breakdown-value">₹{bill.Pharmacy_Total__c}</span>
+                            </div>
+
+                            <div class="line-table">
+                                <div class="line-table-hdr">
+                                    <span>Medicine</span>
+                                    <span>Qty</span>
+                                    <span>Unit price</span>
+                                    <span>GST</span>
+                                    <span class="col-right">Amount</span>
+                                </div>
+                                <template for:each={lineItems} for:item="line">
+                                    <div key={line.Id} class="line-row">
+                                        <span class="line-name">{line.Medicine__r.Name}</span>
+                                        <span class="line-cell">{line.Quantity__c}</span>
+                                        <span class="line-cell">₹{line.Unit_Price__c}</span>
+                                        <span class="line-cell">{line.Applied_GST__c}%</span>
+                                        <div class="line-right">
+                                            <p class="line-amount">₹{line.Total_Line_Amount__c}</p>
+                                            <p class="line-tax">+₹{line.Line_Tax_Amount__c} tax</p>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+
+                            <div class="breakdown-row breakdown-row--tax">
+                                <span class="breakdown-label">GST included</span>
+                                <span class="breakdown-value muted">₹{totalTax}</span>
+                            </div>
+                            <div class="breakdown-row breakdown-row--gross">
+                                <span class="breakdown-label strong">Gross total</span>
+                                <span class="breakdown-value large">₹{grossTotal}</span>
+                            </div>
+                        </div>
+
+                        <div class="discount-section">
+                            <span class="discount-label">
+                                <lightning-icon icon-name="utility:discount" size="x-small" class="row-icon"></lightning-icon>
+                                Discount (₹)
+                            </span>
+                            <div class="discount-row">
+                                <input
+                                    type="number"
+                                    class="discount-input"
+                                    min="0"
+                                    value={discountAmount}
+                                    placeholder="0.00"
+                                    onchange={handleDiscountChange}
+                                    disabled={isPaid}>
+                                <span class="discount-hint">manual · applied to gross total</span>
+                            </div>
+                        </div>
+
+                        <div class="net-row">
+                            <span class="net-label">Net payable</span>
+                            <span class="net-amount">₹{netPayable}</span>
+                        </div>
+                    </div>
+
+                    <template if:false={isPaid}>
+                        <div class="section-card">
+                            <div class="method-section">
+                                <p class="method-heading">Select payment method</p>
+                                <div class="method-grid">
+                                    <button class={cashClass} data-method="Cash"
+                                        onclick={handleMethodSelect} aria-label="Pay by cash">
+                                        <lightning-icon icon-name="utility:money" size="medium" class="method-icon"></lightning-icon>
+                                        <span>Cash</span>
+                                    </button>
+                                    <button class={cardClass} data-method="Card"
+                                        onclick={handleMethodSelect} aria-label="Pay by card">
+                                        <lightning-icon icon-name="utility:card_details" size="medium" class="method-icon"></lightning-icon>
+                                        <span>Card</span>
+                                    </button>
+                                    <button class={upiClass} data-method="UPI"
+                                        onclick={handleMethodSelect} aria-label="Pay by UPI">
+                                        <lightning-icon icon-name="utility:scan" size="medium" class="method-icon"></lightning-icon>
+                                        <span>UPI</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="pay-btn-wrap">
+                                <button class={payBtnClass} onclick={handlePayment} disabled={payBtnDisabled}>
+                                    <template if:false={isProcessing}>
+                                        Confirm payment — ₹{netPayable}
+                                    </template>
+                                    <template if:true={isProcessing}>
+                                        Processing...
+                                    </template>
+                                </button>
+                            </div>
+                        </div>
+                    </template>
+
+                    <template if:true={isPaid}>
+                        <div class="success-card">
+                            <div class="success-icon-wrap">
+                                <lightning-icon icon-name="utility:check" size="large" class="success-check">
+                                </lightning-icon>
+                            </div>
+                            <p class="success-title">Payment received</p>
+                            <p class="success-sub">₹{netPayable} via {bill.Payment_Mode__c} · {bill.Name} closed</p>
+                            <p class="success-sub">{bill.Appointment__r.Name} marked complete</p>
+                            <div class="success-actions">
+                                <button class="pdf-btn" onclick={handlePrintBill} disabled={isPrinting}>
+                                    <lightning-icon icon-name="utility:print" size="x-small" class="pdf-icon"></lightning-icon>
+                                    <template if:false={isPrinting}>Print Bill</template>
+                                    <template if:true={isPrinting}>Preparing…</template>
+                                </button>
+                                <button class="next-btn" onclick={handleNewPatient}>
+                                    Next patient →
+                                </button>
+                            </div>
+                        </div>
+                    </template>
+
+                </template>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

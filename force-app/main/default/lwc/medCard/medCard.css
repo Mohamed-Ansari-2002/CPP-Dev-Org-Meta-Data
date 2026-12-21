@@ -1,0 +1,132 @@
+.med-row {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.02);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.med-row:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 16px -4px rgba(15, 23, 42, 0.05);
+    transform: translateY(-1px);
+}
+
+.med-row.checked {
+    background-color: #f8fafc;
+    border-color: #10b981;
+}
+
+.checkbox-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+.med-checkbox {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.custom-checkbox {
+    width: 26px;
+    height: 26px;
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
+    display: inline-block;
+    position: relative;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    background-color: #ffffff;
+}
+
+.med-row:hover .custom-checkbox {
+    border-color: #94a3b8;
+}
+
+.med-checkbox:checked + .custom-checkbox {
+    background-color: #10b981;
+    border-color: #10b981;
+}
+
+.med-checkbox:checked + .custom-checkbox::after {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 4px;
+    width: 6px;
+    height: 12px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.med-checkbox:checked ~ .med-info {
+    opacity: 0.65;
+}
+
+.med-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: opacity 0.3s ease;
+}
+
+.med-name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: -0.01em;
+}
+
+.route-badge {
+    --sds-c-badge-color-background: #e0f2fe;
+    --sds-c-badge-text-color: #0ea5e9;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.med-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    background-color: #f1f5f9;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+.med-instruction {
+    margin: 4px 0 0 0;
+    font-size: 14px;
+    color: #b91c1c;
+    background-color: #fef2f2;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border-left: 4px solid #ef4444;
+    font-weight: 500;
+    line-height: 1.5;
+}

@@ -1,0 +1,21 @@
+<apex:page standardController="Quote" renderAs="pdf">
+    <h1>Quote Details for {!Quote.Name}</h1>
+    <p>Quote Number: {!Quote.QuoteNumber}</p>
+    <p>Total Price: {!Quote.TotalPrice}</p>
+    <p>Expiration Date: {!Quote.ExpirationDate}</p>
+    
+    <table border="1" width="100%">
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Unit Price</th>
+        </tr>
+        <apex:repeat value="{!Quote.QuoteLineItems}" var="item">
+            <tr>
+                <td>{!item.Product2.Name}</td>
+                <td>{!item.Quantity}</td>
+                <td>{!item.UnitPrice}</td>
+            </tr>
+        </apex:repeat>
+    </table>
+</apex:page>

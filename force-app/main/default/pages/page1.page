@@ -1,0 +1,15 @@
+<apex:page standardController="Contact" extensions="ContactExtensionController">
+    <apex:form >
+        <apex:pageBlock title="Contact Edit">
+            <apex:pageBlockButtons >
+                <apex:commandButton value="Next" action="{!moveToPage2}" />
+            </apex:pageBlockButtons>
+            
+            <apex:pageBlockSection title="Contact Information">
+                <apex:inputField value="{! Contact.FirstName}" />
+                <apex:inputField value="{! Contact.LastName}" />
+            </apex:pageBlockSection>
+            
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

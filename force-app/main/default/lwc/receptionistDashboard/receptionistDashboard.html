@@ -1,0 +1,483 @@
+<template>
+    <lightning-card title="Receptionist Command Center" icon-name="standard:people">
+
+        <!-- ═══════════════════════════════════════════
+             DASHBOARD SCREEN  (booking panel hidden)
+        ═══════════════════════════════════════════ -->
+        <template if:false={showBookingPanel}>
+            <div class="dashboardScreen">
+
+                <!-- ─── HEADER ─── -->
+                <div class="dashboardHeader">
+                    <div class="headerRow">
+                        <div class="dashboardTitle">AI Priority Patient Queue</div>
+                        <div class="filterButtonSection">
+                            <lightning-button label="All"                  variant="brand"       onclick={showAllPatients}></lightning-button>
+                            <lightning-button label="Severe"               variant="destructive" onclick={showSeverePatients}></lightning-button>
+                            <lightning-button label="Intermediate"         variant="neutral"     onclick={showIntermediatePatients} class="intermediateBtn"></lightning-button>
+                            <lightning-button label="Normal"               variant="success"     onclick={showNormalPatients}></lightning-button>
+                            <lightning-button label="Booked Appointments"  variant="brand"       onclick={openBookedAppointments}></lightning-button>
+                            <lightning-button label="Patient Workflow"     variant="brand"       icon-name="utility:flow" onclick={openWorkflowSearchPanel}></lightning-button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ─── PATIENT TABLE ─── -->
+                <template if:false={showBookedAppointments}>
+                    <template if:false={showAppointmentView}>
+                        <template if:false={showWorkflowSearchPanel}>
+                            <div class="tableWrapper">
+                                <lightning-datatable
+                                    key-field="Id"
+                                    data={filteredPatients}
+                                    columns={columns}
+                                    onrowaction={handleRowAction}
+                                    hide-checkbox-column>
+                                </lightning-datatable>
+                            </div>
+                        </template>
+                    </template>
+                </template>
+
+                <!-- ─── BOOKED APPOINTMENTS TABLE ─── -->
+               <template if:true={showBookedAppointments}>
+                    <template if:false={showAppointmentView}>
+                        <div class="darkTableWrap">
+                            <table class="darkTable">
+                                <thead>
+                                    <tr>
+                                        <th>Appointment</th>
+                                        <th>Patient</th>
+                                        <th>Doctor</th>
+                                        <th>Date</th>
+                                        <th>Action</th>
+                                        <th>Visit</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={bookedAppointments} for:item="row">
+                                        <tr key={row.Id} class="darkTableRow">
+                                            <td>
+                                                <span class="darkTableMono">{row.Name}</span>
+                                            </td>
+                                            <td>
+                                                <span class="darkTablePatient">{row.patientName}</span>
+                                            </td>
+                                            <td>
+                                                <span class="darkTableDoctor">{row.doctorName}</span>
+                                            </td>
+                                            <td>
+                                                <span class="darkTableDate">{row.Appointment_Date__c}</span>
+                                            </td>
+                                            <td>
+                                                <button
+                                                    class="darkTableBtnView"
+                                                    data-id={row.Id}
+                                                    onclick={handleViewClick}>
+                                                    View Appointment
+                                                </button>
+                                            </td>
+                                            <td>
+                                                <button
+                                                    class={row.visitBtnClass}
+                                                    data-id={row.Id}
+                                                    disabled={row.isVisited}
+                                                    onclick={handleVisitClick}>
+                                                    {row.visitButtonLabel}
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </template>
+                </template>
+
+                <!-- ─── APPOINTMENT DETAIL VIEW ─── -->
+                <template if:true={showAppointmentView}>
+                    <div class="apptDetailCard">
+                        <div class="apptDetailHeader">
+                            <div class="apptDetailHeaderIcon">
+                                <lightning-icon icon-name="standard:event" size="small" variant="inverse"></lightning-icon>
+                            </div>
+                            <h2 class="apptDetailTitle">Appointment Details</h2>
+                            <span class="apptDetailSubtitle">Full appointment information</span>
+                        </div>
+                        <div class="apptDetailGrid">
+                            <div class="apptDetailCell">
+                                <p class="detailLabel">Patient</p>
+                                <p class="detailValue">{selectedAppointment.patientName}</p>
+                            </div>
+                            <div class="apptDetailCell">
+                                <p class="detailLabel">Doctor</p>
+                                <p class="detailValue">{selectedAppointment.doctorName}</p>
+                            </div>
+                            <div class="apptDetailCell">
+                                <p class="detailLabel">Priority</p>
+                                <span class="priorityBadge">{selectedAppointment.Priority__c}</span>
+                            </div>
+                            <div class="apptDetailCell">
+                                <p class="detailLabel">Date &amp; Time</p>
+                                <p class="detailValue">{selectedAppointment.formattedDateTime}</p>
+                            </div>
+                            <div class="apptDetailCell">
+                                <p class="detailLabel">Appointment Type</p>
+                                <p class="detailValue">{selectedAppointment.Appointment_Type__c}</p>
+                            </div>
+                            <div class="apptDetailCell">
+                                <p class="detailLabel">Visit Mode</p>
+                                <p class="detailValue">{selectedAppointment.Visit_Mode__c}</p>
+                            </div>
+                        </div>
+                        <div class="apptDetailFooter">
+                            <lightning-button label="Return to Queue" icon-name="utility:back" variant="neutral" onclick={closeAppointmentView}></lightning-button>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- ═══════════════════════════════════════════
+                     PATIENT WORKFLOW SEARCH PANEL
+                ═══════════════════════════════════════════ -->
+                <template if:true={showWorkflowSearchPanel}>
+                    <div class="wfShell">
+
+                        <!-- ── PANEL HEADER ── -->
+                        <div class="wfPanelHeader">
+                            <div class="wfPanelHeaderLeft">
+                                <div class="wfHeaderIcon">
+                                    <lightning-icon icon-name="utility:flow" size="small" variant="inverse"></lightning-icon>
+                                </div>
+                                <div>
+                                    <div class="wfPanelTitle">Patient Workflow Tracker</div>
+                                    <div class="wfPanelSub">Search by Patient ID to track image analyses and clinical progress</div>
+                                </div>
+                            </div>
+                            <lightning-button
+                                label="Back to Dashboard"
+                                icon-name="utility:back"
+                                variant="neutral"
+                                class="wfBackBtn"
+                                onclick={closeWorkflowSearchPanel}>
+                            </lightning-button>
+                        </div>
+
+                        <!-- ── SEARCH BAR ── -->
+                        <div class="wfSearchBar">
+                            <div class="wfSearchField" style="position:relative;">
+                                <lightning-input
+                                    type="text"
+                                    label="Patient ID"
+                                    placeholder="e.g. PAT-0014"
+                                    value={workflowSearchPatientId}
+                                    onchange={handleWorkflowPatientIdChange}
+                                    onkeydown={handleSearchKeydown}
+                                    onblur={handleSearchBlur}>
+                                </lightning-input>
+
+                                <!-- Live suggestion dropdown -->
+                                <template if:true={showSuggestions}>
+                                    <div class="wfSuggestionDropdown">
+                                        <template for:each={patientSuggestions} for:item="suggestion">
+                                            <div
+                                                key={suggestion.code}
+                                                class="wfSuggestionItem"
+                                                data-value={suggestion.code}
+                                                onmousedown={handleSuggestionClick}>
+                                                <lightning-icon icon-name="utility:user" size="x-small" class="wfSuggestionIcon"></lightning-icon>
+                                                <span class="wfSuggestionCode">{suggestion.code}</span>
+                                                <span class="wfSuggestionHint">{suggestion.hint}</span>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="wfSearchActions">
+                                <lightning-button
+                                    label="Search"
+                                    variant="brand"
+                                    icon-name="utility:search"
+                                    onclick={searchPatientWorkflow}>
+                                </lightning-button>
+                                <lightning-button
+                                    label="Clear"
+                                    variant="neutral"
+                                    icon-name="utility:clear"
+                                    onclick={clearWorkflowSearch}>
+                                </lightning-button>
+                            </div>
+                        </div>
+
+                        <!-- ── ERROR ── -->
+                        <template if:true={hasWorkflowError}>
+                            <div class="wfErrorBar">
+                                <lightning-icon icon-name="utility:error" size="x-small" variant="error"></lightning-icon>
+                                <span>{workflowSearchError}</span>
+                            </div>
+                        </template>
+
+                        <!-- ── LOADING ── -->
+                        <template if:true={isSearchingWorkflow}>
+                            <div class="wfLoadingWrap">
+                                <lightning-spinner alternative-text="Searching..." size="medium"></lightning-spinner>
+                                <p class="wfLoadingText">Fetching patient workflow...</p>
+                            </div>
+                        </template>
+
+                        <!-- ══════════════════════════════════════
+                             SCREEN 1 — EMPTY STATE
+                        ══════════════════════════════════════ -->
+                        <template if:true={showEmptyState}>
+                            <div class="wfEmptyState">
+                                <div class="wfEmptyIcon">
+                                    <lightning-icon icon-name="utility:search" size="large"></lightning-icon>
+                                </div>
+                                <p class="wfEmptyTitle">Search for a Patient</p>
+                                <p class="wfEmptySubtitle">Enter a Patient ID above to view image analyses and workflow stages.</p>
+                            </div>
+                        </template>
+
+                        <!-- ══════════════════════════════════════
+                             SCREEN 2 — IMAGE CARDS GRID
+                        ══════════════════════════════════════ -->
+                        <template if:true={showImageList}>
+                            <div class="wfImageGrid">
+                                <template for:each={workflowImageList} for:item="img">
+                                    <div key={img.Id} class="wfImgCard" data-id={img.Id} onclick={handleImgCardClick}>
+
+                                        <!-- Card Header -->
+                                        <div class="wfImgCardHead">
+                                            <span class="wfImgId">{img.Name}</span>
+                                            <span class="wfStageChip">{img.stageShort}</span>
+                                        </div>
+
+                                        <!-- Card Body -->
+                                        <div class="wfImgCardBody">
+                                            <div class="wfImgRow">
+                                                <span class="wfImgRowLabel">Condition</span>
+                                                <span class="wfImgRowValue">{img.Condition__c}</span>
+                                            </div>
+                                            <div class="wfImgRow">
+                                                <span class="wfImgRowLabel">Risk Level</span>
+                                                <span class={img.riskBadgeClass}>{img.Risk_Level__c}</span>
+                                            </div>
+                                            <div class="wfImgRow">
+                                                <span class="wfImgRowLabel">Stage</span>
+                                                <span class="wfBadgeStage">{img.displayStage}</span>
+                                            </div>
+                                            <div class="wfImgRow wfImgRowLast">
+                                                <span class="wfImgRowLabel">Progress</span>
+                                                <span class="wfProgressPct">{img.progressPct}%</span>
+                                            </div>
+                                            <!-- Mini progress bar -->
+                                            <div class="wfMiniTrack">
+                                                <div class="wfMiniFill" style={img.miniBarStyle}></div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Card Footer -->
+                                        <div class="wfImgCardFoot">
+                                            <button class="wfOpenBtn" data-id={img.Id} onclick={handleOpenWorkflowBtn}>
+                                                Open Workflow ›
+                                            </button>
+                                        </div>
+
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+
+                        <!-- ══════════════════════════════════════
+                             SCREEN 3 — WORKFLOW DETAIL
+                        ══════════════════════════════════════ -->
+                        <template if:true={showImageDetail}>
+                            <div class="wfDetailWrap">
+
+                                <!-- Meta strip -->
+                                <div class="wfMetaStrip">
+                                    <div class="wfMetaCell">
+                                        <div class="wfMetaLabel">Image ID</div>
+                                        <div class="wfMetaValue wfMono">{selectedImage.Name}</div>
+                                    </div>
+                                    <div class="wfMetaCell">
+                                        <div class="wfMetaLabel">Condition</div>
+                                        <div class="wfMetaValue">{selectedImage.Condition__c}</div>
+                                    </div>
+                                    <div class="wfMetaCell">
+                                        <div class="wfMetaLabel">Risk Level</div>
+                                        <div class="wfMetaValue">
+                                            <span class={selectedImage.riskBadgeClass}>{selectedImage.Risk_Level__c}</span>
+                                        </div>
+                                    </div>
+                                    <div class="wfMetaCell">
+                                        <div class="wfMetaLabel">Current Stage</div>
+                                        <div class="wfMetaValue">
+                                            <span class="wfCurrentStagePill">{workflowStage}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Progress bar -->
+                                <div class="wfProgressSection">
+                                    <div class="wfProgressTop">
+                                        <span class="wfProgressLabel">Overall Progress</span>
+                                        <span class="wfProgressPctLarge">{workflowProgress}%</span>
+                                    </div>
+                                    <div class="wfProgressTrack">
+                                        <div class="wfProgressFill" style={progressStyle}></div>
+                                    </div>
+                                </div>
+
+                                <!-- 5-stage stepper -->
+                                <div class="wfStagesSection">
+                                    <div class="wfStagesLabel">Workflow Stages</div>
+                                    <div class="wfStagesRow">
+
+                                        <!-- Stage 1: Uploaded Image -->
+                                        <div class={uploadedImageClass}>
+                                            <div class="wfStepCircle">
+                                                <lightning-icon icon-name="utility:upload" size="x-small" class="wfStepIcon"></lightning-icon>
+                                            </div>
+                                            <span class="wfStepLabel">Uploaded Image</span>
+                                        </div>
+                                        <div class={connectorClass1}></div>
+
+                                        <!-- Stage 2: Requested Appointment -->
+                                        <div class={requestedAppointmentClass}>
+                                            <div class="wfStepCircle">
+                                                <lightning-icon icon-name="utility:add_to_current" size="x-small" class="wfStepIcon"></lightning-icon>
+                                            </div>
+                                            <span class="wfStepLabel">Requested Appointment</span>
+                                        </div>
+                                        <div class={connectorClass2}></div>
+
+                                        <!-- Stage 3: Appointment Booked -->
+                                        <div class={appointmentBookedClass}>
+                                            <div class="wfStepCircle">
+                                                <lightning-icon icon-name="utility:event" size="x-small" class="wfStepIcon"></lightning-icon>
+                                            </div>
+                                            <span class="wfStepLabel">Appointment Booked</span>
+                                        </div>
+                                        <div class={connectorClass3}></div>
+
+                                        <!-- Stage 4: Patient Visited -->
+                                        <div class={patientVisitedClass}>
+                                            <div class="wfStepCircle">
+                                                <lightning-icon icon-name="utility:user" size="x-small" class="wfStepIcon"></lightning-icon>
+                                            </div>
+                                            <span class="wfStepLabel">Patient Visited</span>
+                                        </div>
+                                        <div class={connectorClass4}></div>
+
+                                        <!-- Stage 5: Diagnosis Completed -->
+                                        <div class={diagnosisCompletedClass}>
+                                            <div class="wfStepCircle">
+                                                <lightning-icon icon-name="utility:task" size="x-small" class="wfStepIcon"></lightning-icon>
+                                            </div>
+                                            <span class="wfStepLabel">Diagnosis Completed</span>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <!-- Detail Footer -->
+                                <div class="wfDetailFooter">
+                                    <span class="wfFooterInfo">Patient: {workflowSearchPatientId} · {workflowImageList.length} image(s) on record</span>
+                                    <lightning-button
+                                        label="Back to Images"
+                                        icon-name="utility:back"
+                                        variant="neutral"
+                                        onclick={backToImageList}>
+                                    </lightning-button>
+                                </div>
+
+                            </div>
+                        </template>
+
+                    </div>
+                    <!-- /wfShell -->
+                </template>
+                <!-- /showWorkflowSearchPanel -->
+
+            </div>
+            <!-- /dashboardScreen -->
+        </template>
+
+        <!-- ═══════════════════════════════════════════
+             BOOKING SCREEN
+        ═══════════════════════════════════════════ -->
+        <template if:true={showBookingPanel}>
+            <div class="bookingScreen">
+                <div class="dashboardHeader">
+                    <div class="dashboardTitle">Appointment Management</div>
+                </div>
+
+                <div class="patientInfoCard">
+                    <div class="sectionTitle">Patient Information</div>
+                    <div class="cardBody">
+                        <div class="infoGrid">
+                            <div class="infoBox">
+                                <div class="infoLabel">Patient Name</div>
+                                <div class="infoValue">{selectedPatientName}</div>
+                            </div>
+                            <div class="infoBox">
+                                <div class="infoLabel">Condition</div>
+                                <div class="infoValue">{selectedCondition}</div>
+                            </div>
+                            <div class="infoBox">
+                                <div class="infoLabel">Risk Level</div>
+                                <div class="riskBadge">{selectedRisk}</div>
+                            </div>
+                            <div class="infoBox">
+                                <div class="infoLabel">Emergency Contact</div>
+                                <div class="infoValue">{emergencyPhone}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="appointmentCard">
+                    <div class="sectionTitle">Appointment Booking</div>
+                    <div class="cardBody">
+                        <lightning-layout multiple-rows>
+                            <lightning-layout-item size="6" padding="around-small">
+                                <lightning-combobox label="Select Doctor"       value={selectedDoctor}    options={doctorOptions}          onchange={handleDoctorChange}></lightning-combobox>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="6" padding="around-small">
+                            <template if:true={isLoadingSlots}>
+                                <lightning-spinner alternative-text="Loading slots..." size="small"></lightning-spinner>
+                            </template>
+                            <template if:false={isLoadingSlots}>
+                                <lightning-combobox 
+                                    label="Appointment Time" 
+                                    value={appointmentTime} 
+                                    options={appointmentTimeOptions} 
+                                    onchange={handleTime}
+                                    disabled={noSlotsAvailable}>
+                                </lightning-combobox>
+                            </template>                            </lightning-layout-item>
+                            <lightning-layout-item size="6" padding="around-small">
+                                <lightning-input   type="date" label="Appointment Date" value={appointmentDate} min={minDate} max={maxDate} onchange={handleDate}></lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="6" padding="around-small">
+                                <lightning-combobox label="Appointment Type"   value={appointmentType}   options={appointmentTypeOptions} onchange={handleAppointmentType}></lightning-combobox>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="6" padding="around-small">
+                                <lightning-combobox label="Visit Mode"         value={visitMode}         options={visitModeOptions}       onchange={handleVisitMode}></lightning-combobox>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="6" padding="around-small">
+                                <lightning-combobox label="Priority"           value={priority}          options={priorityOptions}        onchange={handlePriority}></lightning-combobox>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                </div>
+
+                <div class="bookingFooter">
+                    <lightning-button label="Book Appointment" variant="brand"       onclick={createAppointment}></lightning-button>
+                    <lightning-button label="Cancel"           variant="destructive" onclick={closePanel} class="slds-m-left_small"></lightning-button>
+                </div>
+            </div>
+        </template>
+
+    </lightning-card>
+</template>

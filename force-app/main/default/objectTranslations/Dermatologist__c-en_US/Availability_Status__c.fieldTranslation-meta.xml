@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Availability Status --></label>
+    <name>Availability_Status__c</name>
+    <picklistValues>
+        <masterLabel>In Consultation</masterLabel>
+        <translation><!-- In Consultation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Off Duty</masterLabel>
+        <translation><!-- Off Duty --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On Break</masterLabel>
+        <translation><!-- On Break --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>On Duty</masterLabel>
+        <translation><!-- On Duty --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Shift Completed</masterLabel>
+        <translation><!-- Shift Completed --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,67 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "Reset Password",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "componentSpacerSize" : "",
+            "layoutDirectionDesktop" : "row",
+            "layoutDirectionMobile" : "column",
+            "layoutDirectionTablet" : "column",
+            "maxContentWidth" : "",
+            "sectionColumnGutterWidth" : "",
+            "sectionConfig" : "{\"UUID\":\"f15cb657-a640-4d38-b3cb-d2bc5a485783\",\"columns\":[{\"UUID\":\"4100b4ce-f737-4994-aaa8-05a5497b8e12\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":[]}]}",
+            "sectionMinHeight" : "",
+            "sectionVerticalAlign" : "flex-start"
+          },
+          "children" : [ {
+            "children" : [ {
+              "attributes" : { },
+              "definition" : "c:carePointResetPassword",
+              "id" : "4e7299e1-f1b2-4895-aa70-26ba96711267",
+              "type" : "component"
+            } ],
+            "id" : "4100b4ce-f737-4994-aaa8-05a5497b8e12",
+            "name" : "col1",
+            "title" : "Column 1",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "f15cb657-a640-4d38-b3cb-d2bc5a485783",
+          "type" : "component"
+        } ],
+        "id" : "2ba96138-c51b-4aa1-971b-b67685b19e86",
+        "name" : "content",
+        "title" : "Content",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "customHeadTags" : "",
+            "description" : "",
+            "pageTitle" : "Reset Password",
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "0dbaf596-f94b-4319-94fc-5f5c0a65bc32",
+          "type" : "component"
+        } ],
+        "id" : "00df21b3-cba0-453a-8710-b8a412f147e8",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:sldsFlexibleLayout",
+      "id" : "674b67c7-13a4-4216-a502-71df4fa4b85a",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "Inner",
+    "viewType" : "custom-reset-password"
+  },
+  "urlName" : "reset-password"
+}

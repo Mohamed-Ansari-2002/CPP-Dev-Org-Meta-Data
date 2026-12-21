@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Giving Permission of View Restriction Scoping Rule for Admin</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>View Restriction Scoping Rule for Admin</label>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>ViewRestrictionAndScopingRules</name>
+    </userPermissions>
+</PermissionSet>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Medical_Supplier_s</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>GST_Number__c</columns>
+    <columns>ACCOUNT.ADDRESS1_STATE_CODE</columns>
+    <columns>ACCOUNT.PHONE1</columns>
+    <columns>Supplier_Active__c</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>GST_Number__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <label>Medical Supplier&apos;s</label>
+</ListView>

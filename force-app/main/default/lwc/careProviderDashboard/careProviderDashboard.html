@@ -1,0 +1,919 @@
+<template>
+    <div class="dashboardWrapper">
+        <template if:true={showPatientInfoView}>
+            <div class="patientInfoScreen">
+                <div class="patientInfoHeader">
+                    <div class="patientHeaderTitle">
+                        Patient Information View
+                    </div>
+                    <div>
+                        <span class={riskClass}>
+                            {patientInfo.Risk_Level__c}
+                        </span>
+                    </div>
+                </div>
+                <div class="patientInfoGrid">
+                    <div class="patientCard">
+                        <div class="cardHeader">
+                            Patient Profile
+                        </div>
+                        <div class="cardBody">
+                           <div class="patientImageSection">
+                                <template if:true={imageUrl}>
+                                    <img
+                                        src={imageUrl}
+                                        class="patientImage"/>
+                                </template>
+                            </div>
+                            <div class="infoRow">
+                                <span class="infoLabel">
+                                    Patient Name
+                                </span>
+                                <span class="infoValue">
+                                    {patientInfo.Patient__r.First_Name__c}
+                                    {patientInfo.Patient__r.Last_Name__c}
+                                </span>
+                            </div>
+                            <div class="infoRow">
+                                <span class="infoLabel">
+                                    Age
+                                </span>
+                                <span class="infoValue">
+                                    {patientInfo.Patient__r.Age__c}
+                                </span>
+                            </div>
+                            <div class="infoRow">
+                                <span class="infoLabel">
+                                    Blood Group
+                                </span>
+                                <span class="infoValue">
+                                    {patientInfo.Patient__r.Blood_Group__c}
+                                </span>
+                            </div>
+                            <div class="infoRow">
+                                <span class="infoLabel">
+                                    Gender
+                                </span>
+                                <span class="infoValue">
+                                    {patientInfo.Patient__r.Gender__c}
+                                </span>
+                            </div>
+                            <div class="infoRow">
+                                <span class="infoLabel">
+                                    Phone
+                                </span>
+                                <span class="infoValue">
+                                    {patientInfo.Patient__r.Phone__c}
+                                </span>
+                            </div>
+                            <div class="infoRow">
+                                <span class="infoLabel">
+                                    Emergency Contact
+                                </span>
+                                <span class="infoValue">
+                                    {patientInfo.Patient__r.Emergency_Contact__c}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="patientCard">
+                        <div class="cardHeader">
+                            AI Analysis
+                        </div>
+                        <div class="cardBody">
+                            <div class="analysisBox">
+                                <div class="analysisLabel">
+                                    Detected Condition
+                                </div>
+                                <div class="analysisValue">
+                                    {patientInfo.Condition__c}
+                                </div>
+                            </div>
+                            <div class="analysisBox">
+                                <div class="analysisLabel">
+                                    Risk Level
+                                </div>
+                                <div class="analysisValue">
+                                    {patientInfo.Risk_Level__c}
+                                </div>
+                            </div>
+                            <div class="analysisBox">
+                                <div class="analysisLabel">
+                                    AI Suggested Solution
+                                </div>
+                                <div class="analysisValue">
+                                    {patientInfo.Solution__c}
+                                </div>
+                            </div>
+                            <div class="analysisBox">
+                                <div class="analysisLabel">
+                                    Possible Causes
+                                </div>
+                                <div class="analysisValue">
+                                    {patientInfo.Causes__c}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="summaryCard">
+                    <div class="summaryHeader">
+                         AI Response Summary
+                    </div>
+                    <div class="summaryBody">
+                        {patientInfo.Solution__c}
+                    </div>
+                </div>
+                <div class="patientActionSection">
+                    <lightning-button
+                        label="Go To Dashboard"
+                        variant="neutral"
+                        onclick={goToDashboard}>
+                    </lightning-button>
+                    <lightning-button
+                        class="slds-m-left_small"
+                        label="Start Diagnosis"
+                        variant="brand"
+                        onclick={startDiagnosis}>
+                    </lightning-button>
+                </div>
+            </div>
+        </template>
+        <template if:true={showDashboard}>
+            <div class="dashboardScreen">
+            <div class="mainCard">
+                <div class="dashboardHeader">
+                    <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                        <div class="dashboardTitle">
+                             Care Provider Dashboard
+                        </div>
+                        <div class="dashboardActionButtons" role="group">
+                            <template if:true={showBreakBtn}>
+                                <lightning-button
+                                    label="Take Break"
+                                    variant="warning"
+                                    onclick={handleBreak}>
+                                </lightning-button>
+                            </template>
+                            <template if:true={showResumeBtn}>
+                                <lightning-button
+                                    label="Resume Duty"
+                                    variant="success"
+                                    onclick={handleResumeDuty}>
+                                </lightning-button>
+                            </template>
+                            <lightning-button
+                                label="Previous"
+                                variant="neutral"
+                                class="slds-m-left_small"
+                                onclick={showPreviousAppointmentList}>
+                            </lightning-button>
+                            <lightning-button
+                                label="Today"
+                                variant="neutral"
+                                onclick={showTodayAppointmentList}>
+                            </lightning-button>
+                            <lightning-button
+                                label="Completed Appointments"
+                                variant="neutral"
+                                onclick={openCompletedAppointments}>
+                            </lightning-button>
+                            <lightning-button-icon
+                                icon-name="utility:user"
+                                alternative-text="Profile"
+                                variant="neutral"
+                                onclick={openProfile}>
+                            </lightning-button-icon>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-p-around_large">
+                    <div class="tableWrapper">
+                        <lightning-datatable
+                            key-field="Id"
+                            data={appointments}
+                            columns={columns}
+                            onrowaction={handleRowAction}>
+                        </lightning-datatable>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </template>
+        <template if:true={showCompletedScreen}>
+            <div class="completedScreenWrapper">
+                <div class="completedHeader">
+                    <div class="completedHeaderLeft">
+                        <lightning-icon
+                            icon-name="utility:check"
+                            size="small"
+                            class="completedHeaderIcon">
+                        </lightning-icon>
+                        <div>
+                            <div class="completedTitle">Completed Appointments</div>
+                            <div class="completedSubtitle">View and filter all completed patient consultations</div>
+                        </div>
+                    </div>
+                    <lightning-button
+                        label="Go To Dashboard"
+                        variant="neutral"
+                        icon-name="utility:back"
+                        onclick={goToDashboard}>
+                    </lightning-button>
+                </div>
+                <div class="completedFilterBar">
+                    <div class="filterGroup">
+                        <lightning-combobox
+                            label="Filter by Date Range"
+                            value={dateRangeFilter}
+                            options={dateRangeOptions}
+                            onchange={handleDateRangeChange}>
+                        </lightning-combobox>
+                    </div>
+                    <div class="filterResultCount">
+                        {completedAppointments.length} record(s) found
+                    </div>
+                </div>
+                <div class="completedTableWrapper">
+                    <lightning-datatable
+                        key-field="Id"
+                        data={completedAppointments}
+                        columns={columns}
+                        onrowaction={handleRowAction}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </div>
+            </div>
+        </template>
+        <template if:true={showDiagnosis}>
+            <div class="diagnosisScreen">
+            <div class="sectionCard">
+                <div class="sectionTitle">
+                     Doctor Diagnosis
+                </div>
+                <div class="formSection">
+                    <lightning-layout multiple-rows>
+                        <lightning-layout-item
+                            size="12"
+                            padding="around-small">
+                            <lightning-textarea
+                                label="Diagnosis Summary"
+                                value={diagnosisText}
+                                onchange={handleDiagnosisChange}>
+                            </lightning-textarea>
+                        </lightning-layout-item>
+                        <lightning-layout-item
+                            size="12"
+                            padding="around-small">
+                            <lightning-textarea
+                                label="Treatment Plan"
+                                value={treatmentText}
+                                onchange={handleTreatmentChange}>
+                            </lightning-textarea>
+                        </lightning-layout-item>
+                        <lightning-layout-item
+                            size="12"
+                            padding="around-small">
+                            <div class="actionButtons">
+                                <lightning-button
+                                    label="Next"
+                                    variant="brand"
+                                    class="slds-m-left_small"
+                                    onclick={goToPrescription}>
+                                </lightning-button>
+                                <lightning-button
+                                    label="Cancel"
+                                    variant="destructive"
+                                    class="slds-m-left_small"
+                                    onclick={goBack}>
+                                </lightning-button>
+                            </div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+            </div>
+            </div>
+        </template>
+        <template if:true={showPrescription}>
+            <div class="prescriptionScreen">
+            <div class="sectionCard">
+                <div class="sectionTitle">
+                     Prescription Management
+                </div>
+                <div class="formSection">
+                    <template
+                        for:each={medicineRows}
+                        for:item="medicine">
+                        <div
+                            key={medicine.id}
+                            class="medicineRow slds-m-bottom_large">
+                            <lightning-layout multiple-rows>
+                                <lightning-layout-item
+                                    size="3"
+                                    padding="around-small">
+                                    <lightning-combobox
+                                        label="Medicine Name"
+                                        value={medicine.medicineName}
+                                        options={medicineOptions}
+                                        placeholder="Select Medicine"
+                                        data-id={medicine.id}
+                                        data-field="medicineName"
+                                        onchange={handleMedicineChange}>
+                                    </lightning-combobox>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="2" padding="around-small">
+                                    <lightning-input
+                                        label="Dosage"
+                                        value={medicine.dosage}
+                                        data-id={medicine.id}
+                                        data-field="dosage"
+                                        placeholder="e.g. 500mg"
+                                        onchange={handleMedicineChange}>
+                                    </lightning-input>
+                                </lightning-layout-item>
+                                <lightning-layout-item
+                                    size="2"
+                                    padding="around-small">
+                                    <lightning-combobox
+                                        label="frequency"
+                                        value={medicine.frequencyTiming}
+                                        options={frequencyOptions}
+                                        data-id={medicine.id}
+                                        data-field="frequencyTiming"
+                                        onchange={handleMedicineChange}>
+                                    </lightning-combobox>
+                                </lightning-layout-item>
+                                <lightning-layout-item
+                                    size="2"
+                                    padding="around-small">
+                                    <lightning-combobox
+                                        label="Food Intake"
+                                        value={medicine.foodTiming}
+                                        options={foodOptions}
+                                        data-id={medicine.id}
+                                        data-field="foodTiming"
+                                        onchange={handleMedicineChange}>
+                                    </lightning-combobox>
+                                </lightning-layout-item>
+                                <lightning-layout-item
+                                    size="2"
+                                    padding="around-small">
+                                    <lightning-combobox
+                                        label="Duration"
+                                        value={medicine.frequency}
+                                        options={durationOptions}
+                                        data-id={medicine.id}
+                                        data-field="duration"
+                                        onchange={handleMedicineChange}>
+                                    </lightning-combobox>
+                                </lightning-layout-item>
+                                <lightning-layout-item
+                                    size="2"
+                                    padding="around-small">
+                                    <lightning-input
+                                        label="Notes"
+                                        value={medicine.notes}
+                                        data-id={medicine.id}
+                                        data-field="notes"
+                                        onchange={handleMedicineChange}>
+                                    </lightning-input>
+                                </lightning-layout-item>
+                                 <lightning-layout-item
+                                    size="2"
+                                    padding="around-small">
+                                    <lightning-combobox
+                                        label="Route"
+                                        value={medicine.route}
+                                        options={routeOptions}
+                                        data-id={medicine.id}
+                                        data-field="route"
+                                        onchange={handleMedicineChange}>
+                                    </lightning-combobox>
+                                </lightning-layout-item>
+                                <lightning-layout-item
+                                    size="1"
+                                    padding="around-small">
+                                    <div class="deleteButtonWrapper">
+                                        <lightning-button-icon
+                                            icon-name="utility:delete"
+                                            variant="destructive"
+                                            alternative-text="Remove"
+                                            data-id={medicine.id}
+                                            onclick={removeMedicineRow}>
+                                        </lightning-button-icon>
+                                    </div>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </div>
+                    </template>
+                    <div class="actionButtons">
+                        <lightning-button
+                            label="+ Add Medicine"
+                            variant="warning"
+                            onclick={addMedicineRow}>
+                        </lightning-button>
+                        <lightning-button
+                            label="Save"
+                            variant="success"
+                            class="slds-m-left_small"
+                            onclick={savePrescription}>
+                        </lightning-button>
+                        <lightning-button
+                            label="Cancel"
+                            variant="destructive"
+                            class="slds-m-left_small"
+                            onclick={goToDiagnosis}>
+                        </lightning-button>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </template>
+        <template if:true={showMedicalRecord}>
+            <template if:true={medicalData}>
+                 <template if:true={medicalData.medicalRecord}>
+                    <div class="enterpriseMedicalWrapper">
+                        <div class="heroSection">
+                            <div class="heroLeft">
+                                <div class="patientAvatar">
+                                    {patientInitials}
+                                </div>
+                                <div>
+                                    <div class="patientName">
+                                        <template if:true={medicalData.medicalRecord.Patient__r}>
+                                            {medicalData.medicalRecord.Patient__r.First_Name__c}
+                                            {medicalData.medicalRecord.Patient__r.Last_Name__c}
+                                        </template>
+                                    </div>
+                                    <div class="patientMeta">
+                                        <span>
+                                            Medical Record ID :
+                                            {medicalData.medicalRecord.Name}
+                                        </span>
+                                        <span class="metaDivider">•</span>
+                                        <span>
+                                            Appointment :
+                                            <template if:true={medicalData.medicalRecord.Appointment__r}>
+                                                {medicalData.medicalRecord.Appointment__r.Name}
+                                            </template>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="heroRight">
+                                <div class="heroBadgeGroup">
+                                    <span class="statusBadge">
+                                        {medicalData.medicalRecord.Status__c}
+                                    </span>
+                                    <template if:true={medicalData.aiAnalysis}>
+                                    <span class="riskBadge">
+                                        {medicalData.aiAnalysis.Risk_Level__c}
+                                    </span>
+                                    </template>
+                                </div>
+                                <div class="heroDate">
+                                    <lightning-formatted-date-time
+                                        value={medicalData.medicalRecord.Visit_Date__c}
+                                        month="short"
+                                        day="2-digit"
+                                        year="numeric"
+                                        hour="2-digit"
+                                        minute="2-digit">
+                                    </lightning-formatted-date-time>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="statsGrid">
+                            <div class="statsCard">
+                                <div class="statsIcon">
+                                    <lightning-icon
+                                        icon-name="standard:patient"
+                                        size="small">
+                                    </lightning-icon>
+                                </div>
+                                <div class="statsContent">
+                                    <div class="statsTitle">
+                                        Patient
+                                    </div>
+                                    <div class="statsValue">
+                                        <template if:true={medicalData.medicalRecord.Patient__r}>
+                                            {medicalData.medicalRecord.Patient__r.Name}
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="statsCard">
+                                <div class="statsIcon">
+                                    <lightning-icon
+                                        icon-name="standard:service_appointment"
+                                        size="small">
+                                    </lightning-icon>
+                                </div>
+                                <div class="statsContent">
+                                    <div class="statsTitle">
+                                        Appointment
+                                    </div>
+                                    <div class="statsValue">
+                                        <template if:true={medicalData.medicalRecord.Appointment__r}>
+                                            {medicalData.medicalRecord.Appointment__r.Name}
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="statsCard">
+                                <div class="statsIcon">
+                                    <lightning-icon
+                                        icon-name="standard:scan_card"
+                                        size="small">
+                                    </lightning-icon>
+                                </div>
+                                <div class="statsContent">
+                                    <div class="statsTitle">
+                                        AI Condition
+                                    </div>
+                                    <div class="statsValue">
+                                        <template if:true={medicalData.aiAnalysis}>
+                                            {medicalData.aiAnalysis.Condition__c}
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="statsCard">
+                                <div class="statsIcon">
+                                    <lightning-icon
+                                        icon-name="standard:doctor"
+                                        size="small">
+                                    </lightning-icon>
+                                </div>
+                                <div class="statsContent">
+                                    <div class="statsTitle">
+                                        Dermatologist
+                                    </div>
+                                    <div class="statsValue">
+                                    <template if:true={medicalData.medicalRecord.Dermatologist__r}>
+                                            {medicalData.medicalRecord.Dermatologist__r.Name}
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mainTabsSection">
+                            <lightning-tabset variant="scoped">
+                                <lightning-tab label="Overview">
+                                    <div class="tabSection">
+                                        <div class="overviewGrid">
+                                            <div class="enterpriseCard">
+                                                <div class="cardHeader">
+                                                    Patient Information
+                                                </div>
+                                                <div class="cardBody">
+                                                    <div class="infoRow">
+                                                        <div class="infoLabel">
+                                                            Patient Name
+                                                        </div>
+                                                        <div class="infoValue">
+                                                            <template if:true={medicalData.medicalRecord.Patient__r}>
+                                                                {medicalData.medicalRecord.Patient__r.First_Name__c}
+                                                                {medicalData.medicalRecord.Patient__r.Last_Name__c}
+                                                            </template>
+                                                        </div>
+                                                    </div>
+                                                    <div class="infoRow">
+                                                        <div class="infoLabel">
+                                                            Emergency Contact
+                                                        </div>
+                                                        <div class="infoValue">
+                                                            {medicalData.medicalRecord.Emergency_Contact__c}
+                                                        </div>
+                                                    </div>
+                                                    <div class="infoRow">
+                                                        <div class="infoLabel">
+                                                            Visit Date
+                                                        </div>
+                                                        <div class="infoValue">
+                                                            <lightning-formatted-date-time
+                                                                value={medicalData.medicalRecord.Visit_Date__c}
+                                                                month="short"
+                                                                day="2-digit"
+                                                                year="numeric"
+                                                                hour="2-digit"
+                                                                minute="2-digit">
+                                                            </lightning-formatted-date-time>
+                                                        </div>
+                                                    </div>
+                                                    <div class="infoRow">
+                                                        <div class="infoLabel">
+                                                            Appointment Date
+                                                        </div>
+                                                        <div class="infoValue">
+                                                            {medicalData.medicalRecord.Appointment_Date__c}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="enterpriseCard">
+                                                <div class="cardHeader">
+                                                    Clinical Information
+                                                </div>
+                                                <div class="cardBody">
+                                                    <div class="infoRow">
+                                                        <div class="infoLabel">
+                                                            Medical Record Status
+                                                        </div>
+                                                        <div class="infoValue">
+                                                            <span class="statusBadge">
+                                                                {medicalData.medicalRecord.Status__c}
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="infoRow">
+                                                        <div class="infoLabel">
+                                                            Risk Level
+                                                        </div>
+                                                        <div class="infoValue">
+                                                            <template if:true={medicalData.aiAnalysis}>
+                                                                <span class="riskBadge">
+                                                                    {medicalData.aiAnalysis.Risk_Level__c}
+                                                                </span>
+                                                            </template>
+                                                        </div>
+                                                    </div>
+                                                    <div class="infoRow">
+                                                        <div class="infoLabel">
+                                                            AI Condition
+                                                        </div>
+                                                        <div class="infoValue">
+                                                            <template if:true={medicalData.aiAnalysis}>
+                                                                {medicalData.aiAnalysis.Condition__c}
+                                                            </template>
+                                                        </div>
+                                                    </div>
+                                                    <div class="infoRow">
+                                                        <div class="infoLabel">
+                                                            Prescription
+                                                        </div>
+                                                        <div class="infoValue">
+                                                            <template if:true={medicalData.medicalRecord.Prescription__r}>
+                                                                {medicalData.medicalRecord.Prescription__r.Name}
+                                                            </template>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </lightning-tab>
+                                <lightning-tab label="AI Analysis">
+                                    <div class="tabSection">
+                                        <div class="enterpriseCard">
+                                            <div class="cardHeader">
+                                                AI Clinical Insight
+                                            </div>
+                                            <div class="cardBody">
+                                                <template if:true={imageUrl}>
+                                                    <div class="medicalImageContainer">
+                                                        <img
+                                                            src={imageUrl}
+                                                            alt="Medical Analysis Image"
+                                                            class="medicalAnalysisImage"
+                                                        />
+                                                    </div>
+                                                </template>
+                                                <div class="aiInsightGrid">
+                                                    <div class="aiInsightCard">
+                                                        <div class="aiTitle">
+                                                            Predicted Condition
+                                                        </div>
+                                                        <div class="aiValue">
+                                                            <template if:true={medicalData.aiAnalysis}>
+                                                                {medicalData.aiAnalysis.Condition__c}
+                                                            </template>
+                                                        </div>
+                                                    </div>
+                                                    <div class="aiInsightCard">
+                                                        <div class="aiTitle">
+                                                            Risk Level
+                                                        </div>
+                                                        <div class="aiValue">
+                                                        <template if:true={medicalData.aiAnalysis}>
+                                                                <span class="riskBadge">
+                                                                    {medicalData.aiAnalysis.Risk_Level__c}
+                                                                </span>
+                                                            </template>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="summarySection">
+                                                <div class="summaryTitle">
+                                                    AI Clinical Recommendation
+                                                </div>
+                                                <div class="aiRecommendationCard">
+                                                    <div class="recommendationBody">
+                                                        <template if:true={medicalData.aiAnalysis}>
+                                                            {medicalData.aiAnalysis.Solution__c}
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </lightning-tab>
+                                <lightning-tab label="Diagnosis">
+                                    <div class="tabSection">
+                                        <div class="enterpriseCard">
+                                            <div class="cardHeader">
+                                                Doctor Diagnosis Summary
+                                            </div>
+                                            <div class="cardBody">
+                                                <div class="diagnosisBox">
+                                                    {medicalData.medicalRecord.Doctor_Diagnosis_Summary__c}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </lightning-tab>
+                                <lightning-tab label="Treatment">
+                                    <div class="tabSection">
+                                        <div class="enterpriseCard">
+                                            <div class="cardHeader">
+                                                Treatment Plan
+                                            </div>
+                                            <div class="cardBody">
+                                                <div class="diagnosisBox">
+                                                    {medicalData.medicalRecord.Treatment__c}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </lightning-tab>
+                                <lightning-tab label="Prescription">
+                                    <div class="tabSection">
+                                        <div class="enterpriseCard">
+                                            <div class="cardHeader">
+                                                Prescription Information
+                                            </div>
+                                            <div class="cardBody">
+                                                <div class="infoRow">
+                                                    <div class="infoLabel">
+                                                        Prescription ID
+                                                    </div>
+                                                   <div class="infoValue">
+                                                        <template if:true={medicalData.medicalRecord.Prescription__r}>
+                                                            {medicalData.medicalRecord.Prescription__r.Name}
+                                                        </template>
+                                                   </div>
+                                                </div>
+                                                <div class="infoRow">
+                                                    <div class="infoLabel">
+                                                        Dermatologist
+                                                    </div>
+                                                    <div class="infoValue">
+                                                        <template if:true={medicalData.medicalRecord.Dermatologist__r}>
+                                                            {medicalData.medicalRecord.Dermatologist__r.Name}
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                                <div class="infoRow">
+                                                    <div class="infoLabel">
+                                                        Generated Time
+                                                    </div>
+                                                    <div class="infoValue">
+                                                        <lightning-formatted-date-time
+                                                            value={medicalData.medicalRecord.Visit_Date__c}
+                                                            month="short"
+                                                            day="2-digit"
+                                                            year="numeric"
+                                                            hour="2-digit"
+                                                            minute="2-digit">
+                                                        </lightning-formatted-date-time>
+                                                    </div>
+                                                </div>
+                                                <div class="medicineTableWrapper">
+                                                    <table class="medicineTable">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Medicine</th>
+                                                                <th>Dosage</th>
+                                                                <th>Route</th>
+                                                                <th>Frequency</th>
+                                                                <th>Duration</th>
+                                                                <th>Food Timing</th>
+                                                                <th>Instructions</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <template
+                                                                for:each={medicalData.medicationList}
+                                                                for:item="med">
+                                                                <tr key={med.Id}>
+                                                                    <td>{med.Medicine__r.Name}</td>
+                                                                    <td>{med.Dosage__c}</td>
+                                                                    <td>{med.Route__c}</td>
+                                                                    <td>{med.Frequency__c}</td>
+                                                                    <td>{med.Duration__c}</td>
+                                                                    <td>{med.Food_Timing__c}</td>
+                                                                    <td>{med.Patient_Instructions__c}</td>
+                                                                </tr>
+                                                            </template>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </lightning-tab>
+                                <lightning-tab label="Timeline">
+                                    <div class="tabSection">
+                                        <div class="timelineWrapper">
+                                            <div class="timelineItem">
+                                                <div class="timelineDot"></div>
+                                                <div class="timelineContent">
+                                                    <div class="timelineTitle">
+                                                        Appointment Completed
+                                                    </div>
+                                                    <div class="timelineDate">
+                                                        Appointment successfully completed.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="timelineItem">
+                                                <div class="timelineDot"></div>
+                                                <div class="timelineContent">
+                                                    <div class="timelineTitle">
+                                                        AI Analysis Generated
+                                                    </div>
+                                                    <div class="timelineDate">
+                                                        AI medical analysis completed.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="timelineItem">
+                                                <div class="timelineDot"></div>
+                                                <div class="timelineContent">
+                                                    <div class="timelineTitle">
+                                                        Prescription Created
+                                                    </div>
+                                                    <div class="timelineDate">
+                                                        Medication and treatment added.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </lightning-tab>
+                            </lightning-tabset>
+                        </div>
+                        <div class="footerActionSection">
+                            <lightning-button
+                                label="Back To Dashboard"
+                                variant="neutral"
+                                onclick={goBack}>
+                            </lightning-button>
+                            
+                        </div>
+                    </div>
+                </template>
+            </template>
+        </template>
+        <template if:true={showProfile}>
+            <section
+                role="dialog"
+                class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <div class="profileModal">
+                        <div class="profileHeader">
+                            Doctor Profile
+                        </div>
+                        <div class="profileBody">
+                            <div class="profileRow">
+                                <b>Name :</b>
+                                {userData.Name}
+                            </div>
+                            <div class="profileRow">
+                                <b>Username :</b>
+                                {userData.Username}
+                            </div>
+                            <div class="profileRow">
+                                <b>Email :</b>
+                                {userData.Email__c}
+                            </div>
+                            <div class="profileRow">
+                                <b>Phone :</b>
+                                {userData.Phone__c}
+                            </div>
+                        </div>
+                        <footer class="slds-modal__footer">
+                            <lightning-button
+                                label="Close"
+                                variant="brand"
+                                onclick={closeProfile}>
+                            </lightning-button>
+                        </footer>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

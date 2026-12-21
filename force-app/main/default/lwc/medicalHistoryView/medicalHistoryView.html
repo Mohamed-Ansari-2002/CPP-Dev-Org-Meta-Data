@@ -1,0 +1,81 @@
+<template>
+    <section class="history-view">
+        <button class="back-btn" type="button" onclick={handleClose}>
+            <svg viewBox="0 0 24 24" class="back-icon" aria-hidden="true">
+                <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Back to history
+        </button>
+
+        <template lwc:if={isLoading}>
+            <div class="skeleton-block"></div>
+        </template>
+
+        <template lwc:elseif={hasError}>
+            <div class="error-banner">{errorMessage}</div>
+        </template>
+
+        <template lwc:else>
+            <header class="history-header">
+                <div>
+                    <span class="eyebrow">Medical Record</span>
+                    <h1 class="patient-name">{patientName}</h1>
+                </div>
+                <div class="visit-meta">
+                    <span class="status-pill">{record.Status__c}</span>
+                    <span class="visit-date">Visited {visitDate}</span>
+                </div>
+            </header>
+
+            <div class="history-grid">
+                <div class="panel">
+                    <p class="block-label">Doctor's Diagnosis</p>
+                    <p class="block-text">{record.Doctor_Diagnosis_Summary__c}</p>
+                </div>
+                <div class="panel">
+                    <p class="block-label">Treatment Plan</p>
+                    <p class="block-text">{record.Treatment__c}</p>
+                </div>
+            </div>
+
+            <template lwc:if={aiAnalysis}>
+                <div class="panel">
+                    <p class="block-label">AI Analysis at Time of Visit</p>
+                    <p class="block-text"><strong>{aiAnalysis.Condition__c}</strong> &middot; Risk: {aiAnalysis.Risk_Level__c}</p>
+                    <p class="block-text">{aiAnalysis.Causes__c}</p>
+                </div>
+            </template>
+
+            <div class="panel">
+                <p class="block-label">Prescription &amp; Medications</p>
+                <template lwc:if={hasMedications}>
+                    <table class="med-table">
+                        <thead>
+                            <tr>
+                                <th>Medicine</th>
+                                <th>Dosage</th>
+                                <th>Route</th>
+                                <th>Frequency</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={medications} for:item="med">
+                                <tr key={med.Id}>
+                                    <td>{med.Medicine__c}</td>
+                                    <td>{med.Dosage__c}</td>
+                                    <td>{med.Route__c}</td>
+                                    <td>{med.Frequency__c}</td>
+                                    <td>{med.Duration__c}</td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </template>
+                <template lwc:else>
+                    <p class="block-text">No medications recorded for this visit.</p>
+                </template>
+            </div>
+        </template>
+    </section>
+</template>

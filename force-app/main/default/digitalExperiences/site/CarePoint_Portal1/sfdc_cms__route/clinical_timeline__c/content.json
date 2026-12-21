@@ -1,0 +1,12 @@
+{
+  "type" : "sfdc_cms__route",
+  "title" : "Clinical Timeline",
+  "contentBody" : {
+    "activeViewId" : "Clinical_Timeline",
+    "configurationTags" : [ ],
+    "pageAccess" : "UseParent",
+    "routeType" : "custom-clinical-timeline",
+    "urlPrefix" : "clinical-timeline"
+  },
+  "urlName" : "clinical-timeline"
+}

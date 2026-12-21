@@ -1,0 +1,37 @@
+<template>
+    <header class="header-container fade-in-top">
+        <div class="header-main">
+            <div class="logo-section" onclick={goHome}>
+                <img src={logoUrl} alt="CarePoint Logo" class="custom-logo" />
+                <span class="brand-name">CarePoint Portal</span>
+            </div>
+
+            <button class="hamburger-btn" onclick={toggleMobileMenu}>
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <nav class={navMenuClasses}>
+            <a onclick={goHome} class={homeClass}>Home</a>
+
+            <template if:false={isLoggedIn}>
+                <a onclick={goLogin} class={loginClass}>Login</a>
+                <a onclick={goSignup} class={signupClass}>Sign Up</a>
+            </template>
+
+            <template if:true={isLoggedIn}>
+                <a onclick={openEmergencyModal} class="nav-item emergency-tab">Emergency Ambulance</a>
+                <a onclick={goProfile} class={profileClass}>My Profile</a>
+                <a onclick={handleLogout} class="nav-item logout-btn">Logout</a>
+            </template>
+        </nav>
+    </header>
+    
+    <template if:true={isEmergencyModalOpen}>
+        <c-care-point-emergency-modal onclose={closeEmergencyModal}></c-care-point-emergency-modal>
+    </template>
+</template>

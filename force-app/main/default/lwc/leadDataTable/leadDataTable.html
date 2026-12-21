@@ -1,0 +1,18 @@
+<template>
+    <lightning-card title="Lead Data Table" icon-name="utility:lead">
+        
+        <div style="position: relative; min-height: 200px;">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading..." size="medium">
+                </lightning-spinner>
+            </template>
+
+            <lightning-datatable key-field="Id" data={pagedData} columns={columns} hide-checkbox-column>
+            </lightning-datatable>
+        </div>
+
+        <c-pagination-component page-number={pageNumber} total-pages={totalPages} onprevious={handlePrevious}
+            onnext={handleNext}>
+        </c-pagination-component>
+    </lightning-card>
+</template>

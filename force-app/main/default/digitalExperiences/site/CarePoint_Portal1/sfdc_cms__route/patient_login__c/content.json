@@ -1,0 +1,12 @@
+{
+  "type" : "sfdc_cms__route",
+  "title" : "Patient Login",
+  "contentBody" : {
+    "activeViewId" : "Patient_Login",
+    "configurationTags" : [ ],
+    "pageAccess" : "UseParent",
+    "routeType" : "custom-patient-login",
+    "urlPrefix" : "patient-login"
+  },
+  "urlName" : "patient-login"
+}

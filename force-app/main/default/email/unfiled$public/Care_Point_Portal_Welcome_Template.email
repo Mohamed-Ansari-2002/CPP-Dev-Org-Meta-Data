@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to CarePoint</title>
+    <style type="text/css">
+        /* Client-specific resets */
+        body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+        table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+        img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+    </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f8fafc; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased;">
+    
+    <div style="display: none; font-size: 1px; color: #f8fafc; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden;">
+        Your CarePoint registration is complete. View your secure Patient ID inside.
+    </div>
+
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f8fafc; padding: 40px 15px;">
+        <tr>
+            <td align="center">
+                
+                <table width="600" cellpadding="0" cellspacing="0" border="0" style="background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); max-width: 600px; width: 100%;">
+                    
+                    <tr>
+                        <td align="center" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); background-color: #0f172a; padding: 40px 20px;">
+                            <h1 style="color: #ffffff; margin: 0; font-size: 28px; font-weight: 800; letter-spacing: 1px;">CarePoint</h1>
+                            <p style="color: #94a3b8; margin: 5px 0 0 0; font-size: 14px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;">Advanced Dermatology</p>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding: 40px 40px 20px 40px;">
+                            <h2 style="color: #1e293b; font-size: 22px; font-weight: 700; margin: 0 0 15px 0;">Welcome, {!Patient__c.First_Name__c} {!Patient__c.Last_Name__c}!</h2>
+                            <p style="color: #475569; font-size: 16px; line-height: 1.6; margin: 0;">
+                                Thank you for creating your account. Your secure healthcare portal is now active. You can log in immediately to submit images for AI analysis, track your medical history, and manage appointments.
+                            </p>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding: 10px 40px 30px 40px;">
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f1f5f9; border-radius: 10px; border-left: 6px solid #3b82f6;">
+                                <tr>
+                                    <td style="padding: 25px;">
+                                        <p style="color: #64748b; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin: 0 0 5px 0;">Your Official Patient ID</p>
+                                        <p style="color: #0f172a; font-size: 32px; font-weight: 900; letter-spacing: 2px; margin: 0 0 15px 0;">{!Patient__c.Name}</p>
+                                        
+                                        <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                            <tr>
+                                                <td width="50%">
+                                                    <p style="color: #64748b; font-size: 12px; margin: 0;">USERNAME</p>
+                                                    <p style="color: #1e293b; font-size: 16px; font-weight: 600; margin: 2px 0 0 0;">{!Patient__c.Username__c}</p>
+                                                </td>
+                                                <td width="50%">
+                                                    <p style="color: #64748b; font-size: 12px; margin: 0;">ACCOUNT STATUS</p>
+                                                    <p style="color: #10b981; font-size: 16px; font-weight: 600; margin: 2px 0 0 0;">&#10003; Verified</p>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="center" style="padding: 10px 40px 40px 40px;">
+                            <a href="https://orgfarm-48cadac65d-dev-ed.develop.my.site.com/carepoint/patient-login" style="display: inline-block; background-color: #3b82f6; color: #ffffff; text-decoration: none; font-size: 16px; font-weight: bold; padding: 16px 35px; border-radius: 8px; text-align: center; box-shadow: 0 4px 6px rgba(59, 130, 246, 0.25);">
+                                Access Secure Portal
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding: 0 40px;">
+                            <div style="border-top: 1px solid #e2e8f0;"></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding: 30px 40px; background-color: #ffffff;">
+                            <p style="color: #94a3b8; font-size: 12px; line-height: 1.5; margin: 0 0 10px 0; text-align: center;">
+                                <strong>Security Notice:</strong> Please keep your login credentials secure. CarePoint will never ask for your password via email or text message.
+                            </p>
+                            <p style="color: #cbd5e1; font-size: 11px; margin: 0; text-align: center;">
+                                &copy; 2026 CarePoint Healthcare Systems. All rights reserved.<br>
+                                This is an automated transactional message.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

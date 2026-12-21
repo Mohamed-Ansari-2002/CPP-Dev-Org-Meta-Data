@@ -1,0 +1,6 @@
+{
+  "apiName" : "reset_password__c",
+  "type" : "sfdc_cms__route",
+  "path" : "routes",
+  "contentKey" : "MCLLAKEASJ4FD7VLROY6YOCXGDPQ"
+}

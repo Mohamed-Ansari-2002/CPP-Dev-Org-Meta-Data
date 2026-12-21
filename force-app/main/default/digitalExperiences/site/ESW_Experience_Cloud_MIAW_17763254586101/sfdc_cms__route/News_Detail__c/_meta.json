@@ -1,0 +1,6 @@
+{
+  "apiName" : "News_Detail__c",
+  "type" : "sfdc_cms__route",
+  "path" : "routes",
+  "contentKey" : "MCO22EM4CHRJDXTNE42JHLLLY5KA"
+}

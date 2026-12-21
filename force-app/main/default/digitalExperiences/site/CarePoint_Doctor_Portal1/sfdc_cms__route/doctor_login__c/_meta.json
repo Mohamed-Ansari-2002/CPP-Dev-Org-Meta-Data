@@ -1,0 +1,6 @@
+{
+  "apiName" : "doctor_login__c",
+  "type" : "sfdc_cms__route",
+  "path" : "routes",
+  "contentKey" : "MCD57TEAWIPRDGBJ6HZZILVLBOFI"
+}

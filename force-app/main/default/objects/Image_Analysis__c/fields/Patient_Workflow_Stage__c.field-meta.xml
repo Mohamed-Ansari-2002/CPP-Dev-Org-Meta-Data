@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Patient_Workflow_Stage__c</fullName>
+    <label>Patient Workflow Stage</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Uploaded Image</fullName>
+                <default>false</default>
+                <label>Uploaded Image</label>
+            </value>
+            <value>
+                <fullName>Requested for Appointment</fullName>
+                <default>false</default>
+                <label>Requested for Appointment</label>
+            </value>
+            <value>
+                <fullName>Appointment Booked</fullName>
+                <default>false</default>
+                <label>Appointment Booked</label>
+            </value>
+            <value>
+                <fullName>Patient Visited Doctor</fullName>
+                <default>false</default>
+                <label>Patient Visited Doctor</label>
+            </value>
+            <value>
+                <fullName>Doctor Diagnosis Completed</fullName>
+                <default>false</default>
+                <label>Doctor Diagnosis Completed</label>
+            </value>
+            <value>
+                <fullName>Rescheduled Appointment</fullName>
+                <default>false</default>
+                <label>Rescheduled Appointment</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

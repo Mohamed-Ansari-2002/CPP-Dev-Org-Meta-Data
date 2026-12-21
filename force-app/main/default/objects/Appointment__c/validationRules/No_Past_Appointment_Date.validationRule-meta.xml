@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Past_Appointment_Date</fullName>
+    <active>true</active>
+    <description>Prevent users from selecting old dates.
+
+Example:
+
+Yesterday
+Last week
+Old date
+
+Not allowed.</description>
+    <errorConditionFormula>AND(
+
+    ISNEW(),
+
+    Appointment_Date__c &lt; TODAY()
+)</errorConditionFormula>
+    <errorDisplayField>Appointment_Date__c</errorDisplayField>
+    <errorMessage>Appointment date cannot be in the past.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,29 @@
+:host {
+  --color-primary: #0B5C75;
+  --color-primary-light: #1789A8;
+  --color-primary-dark: #073C4E;
+  --color-accent: #2FBF9F;
+  --color-bg: #F4F8FA;
+  --color-surface: #FFFFFF;
+  --color-ink: #122B34;
+  --color-ink-soft: #5B7480;
+  --color-ink-faint: #93A8AF;
+  --color-border: #DCE7EA;
+  --color-warn: #D97742;
+  --color-warn-bg: #FCEEE3;
+  --color-danger: #C94C4C;
+  --color-danger-bg: #FBEAEA;
+  --color-success: #1F9D7C;
+  --color-success-bg: #E6F7F2;
+  --font-display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 2px rgba(18, 43, 52, 0.06);
+  --shadow-md: 0 6px 20px rgba(18, 43, 52, 0.08);
+  --shadow-lg: 0 16px 40px rgba(18, 43, 52, 0.16);
+  --transition-fast: 140ms ease;
+  --transition-med: 260ms cubic-bezier(.4,0,.2,1);
+}

@@ -1,0 +1,14 @@
+<template>
+    <lightning-card title="Lightning DataTable" icon-name="standard:account">
+
+        <template lwc:if={accountId}>
+            <lightning-button slot="actions" variant="destructive" label="Delete" icon-name="utility:delete"
+                onclick={handleClick}>
+            </lightning-button>
+        </template>
+
+        <lightning-datatable key-field="id" data={wiredAccounts.data} show-row-number-column max-row-selection="1"
+            columns={columnsList} onrowselection={handleRowSelection}>
+        </lightning-datatable>
+    </lightning-card>
+</template>

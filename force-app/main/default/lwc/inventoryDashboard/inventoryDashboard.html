@@ -1,0 +1,82 @@
+<template>
+    <lightning-card>
+        <div class="inv-root fade-in">
+
+            <!-- Header -->
+            <div class="inv-header">
+                <div class="inv-header-left">
+                    <button class="back-btn" onclick={handleClose}>
+                        <lightning-icon icon-name="utility:chevronleft" size="x-small"></lightning-icon>
+                        Back
+                    </button>
+                    <div>
+                        <h1 class="inv-title">Inventory Management</h1>
+                        <p class="inv-sub">Real-time stock levels, expiry tracking and supplier orders</p>
+                    </div>
+                </div>
+                <button class="refresh-btn" onclick={handleRefresh}>
+                    <lightning-icon icon-name="utility:refresh" size="x-small"></lightning-icon>
+                    Refresh
+                </button>
+            </div>
+
+            <!-- Summary stat cards -->
+            <template if:true={summaryLoaded}>
+                <div class="stat-grid">
+                    <div class="stat-card stat-card--danger" onclick={handleShowExpired}>
+                        <lightning-icon icon-name="utility:error" size="small" class="stat-icon-danger"></lightning-icon>
+                        <div>
+                            <p class="stat-num">{summary.totalExpired}</p>
+                            <p class="stat-label">Expired batches</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card--warning" onclick={handleShowExpiring}>
+                        <lightning-icon icon-name="utility:clock" size="small" class="stat-icon-warning"></lightning-icon>
+                        <div>
+                            <p class="stat-num">{summary.totalExpiring}</p>
+                            <p class="stat-label">Expiring in 30 days</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card--low" onclick={handleShowLow}>
+                        <lightning-icon icon-name="utility:warning" size="small" class="stat-icon-low"></lightning-icon>
+                        <div>
+                            <p class="stat-num">{summary.totalLow}</p>
+                            <p class="stat-label">Low / out of stock</p>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Tab bar -->
+            <div class="tab-bar">
+                <button class={allTabClass}     onclick={showAll}>All Stock</button>
+                <button class={alertTabClass}   onclick={showAlerts}>Alerts</button>
+            </div>
+
+            <!-- All stock view -->
+            <template if:true={isAllView}>
+                <c-inventory-table
+                    onorderrequest={handleOrderRequest}>
+                </c-inventory-table>
+            </template>
+
+            <!-- Alerts view -->
+            <template if:true={isAlertView}>
+                <c-inventory-alerts
+                    summary={summary}
+                    onorderrequest={handleOrderRequest}>
+                </c-inventory-alerts>
+            </template>
+
+            <!-- Order drawer -->
+            <template if:true={showOrderPanel}>
+                <c-supplier-order
+                    inventory-row={selectedRow}
+                    onordercomplete={handleOrderComplete}
+                    oncancel={handleOrderCancel}>
+                </c-supplier-order>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,6 @@
+{
+  "apiName" : "sign_up__c",
+  "type" : "sfdc_cms__route",
+  "path" : "routes",
+  "contentKey" : "MCJ2MNYAQCZVA4DGQX2676XSOS6E"
+}

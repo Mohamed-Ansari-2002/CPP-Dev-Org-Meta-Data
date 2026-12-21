@@ -1,0 +1,25 @@
+<template>
+    <lightning-tabset variant="scoped" active-tab-value={activeTab}>
+
+        <lightning-tab label="Account" value="Account" onactive={handleTabChange} icon-name="standard:account">
+            <c-account-child-component field-api-name={fieldApiName} search-value={searchValue}>
+            </c-account-child-component>
+        </lightning-tab>
+
+        <lightning-tab label="Contact" value="Contact" onactive={handleTabChange} icon-name="standard:contact">
+            <c-contact-child-component field-api-name={fieldApiName} search-value={searchValue}>
+            </c-contact-child-component>
+        </lightning-tab>
+
+        <lightning-tab label="Opportunity" value="Opportunity" onactive={handleTabChange} icon-name="standard:opportunity">
+            <c-opportunity-child-component field-api-name={fieldApiName} search-value={searchValue}>
+            </c-opportunity-child-component>
+        </lightning-tab>
+
+        <lightning-tab label="Case" value="Case" onactive={handleTabChange} icon-name="standard:case">
+            <c-case-child-component field-api-name={fieldApiName} search-value={searchValue}>
+            </c-case-child-component>
+        </lightning-tab>
+
+    </lightning-tabset>
+</template>

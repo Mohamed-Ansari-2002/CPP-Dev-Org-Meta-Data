@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <doesSendEmailToMembers>true</doesSendEmailToMembers>
+    <email>mohamedansari1410@gmail.com</email>
+    <name>US Sales Team</name>
+    <queueMembers>
+        <users>
+            <user>mohamedansari1410216@agentforce.com</user>
+            <user>epic.6d7e5733777c@orgfarm.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Lead</sobjectType>
+    </queueSobject>
+</Queue>

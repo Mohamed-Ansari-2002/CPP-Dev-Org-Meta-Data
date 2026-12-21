@@ -1,0 +1,15 @@
+<template>
+    <div class="slds-box">
+        Browser
+        <c-account-filter onfilter={handleFilter}></c-account-filter>
+
+        <lightning-tabset variant="scoped" active-tab-value="two">
+            <lightning-tab label="Gallery" value="one">
+                <c-contact-gallery con-list={contactList} oncontactclick={handleContactClick}></c-contact-gallery>
+            </lightning-tab>
+            <lightning-tab label="Grid" value="two">
+                <c-contact-grid con-list={contactList} oncontactclick={handleContactClick}></c-contact-grid>
+            </lightning-tab>
+        </lightning-tabset>
+    </div>
+</template>

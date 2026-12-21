@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Appointment</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Appointments</value>
+    </caseValues>
+    <startsWith>Vowel</startsWith>
+    <validationRules>
+        <errorMessage><!-- Appointment date cannot be in the past. --></errorMessage>
+        <name>No_Past_Appointment_Date</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Appointment_Date__c is required when Appointment_Status__c is Confirmed. --></errorMessage>
+        <name>Purpose_No_Past_Appointment_Da</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Appointment_Time__c field is required when Appointment_Status__c is Confirmed. --></errorMessage>
+        <name>Time_Required_When_Confirmed</name>
+    </validationRules>
+</CustomObjectTranslation>

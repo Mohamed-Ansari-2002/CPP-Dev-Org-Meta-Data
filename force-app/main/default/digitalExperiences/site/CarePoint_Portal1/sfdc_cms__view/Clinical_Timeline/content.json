@@ -1,0 +1,67 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "Clinical Timeline",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "componentSpacerSize" : "",
+            "layoutDirectionDesktop" : "row",
+            "layoutDirectionMobile" : "column",
+            "layoutDirectionTablet" : "column",
+            "maxContentWidth" : "",
+            "sectionColumnGutterWidth" : "",
+            "sectionConfig" : "{\"UUID\":\"13773a72-fa01-4d36-a65f-e82f658d1baa\",\"columns\":[{\"UUID\":\"b6163dff-4afe-4c63-9aad-ae8db2f58fe1\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":[]}]}",
+            "sectionMinHeight" : "",
+            "sectionVerticalAlign" : "flex-start"
+          },
+          "children" : [ {
+            "children" : [ {
+              "attributes" : { },
+              "definition" : "c:carePointTimeline",
+              "id" : "e17aaace-1c6b-40cd-a8aa-6d53cbc6471d",
+              "type" : "component"
+            } ],
+            "id" : "b6163dff-4afe-4c63-9aad-ae8db2f58fe1",
+            "name" : "col1",
+            "title" : "Column 1",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "13773a72-fa01-4d36-a65f-e82f658d1baa",
+          "type" : "component"
+        } ],
+        "id" : "30f0a82a-00a9-4665-bd06-8705f530532a",
+        "name" : "content",
+        "title" : "Content",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "customHeadTags" : "",
+            "description" : "",
+            "pageTitle" : "Clinical Timeline",
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "7816c9a6-71b8-4620-9496-79a068587c3f",
+          "type" : "component"
+        } ],
+        "id" : "8c6dd348-d25d-490a-a0ae-9594ebdcf750",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:sldsFlexibleLayout",
+      "id" : "edae1456-ed94-4e1f-98f3-68a56fb0f532",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "Inner",
+    "viewType" : "custom-clinical-timeline"
+  },
+  "urlName" : "clinical-timeline"
+}

@@ -1,0 +1,23 @@
+<template>
+    <div class="slds-grid slds-grid_align-center slds-grid_vertical-align-center slds-p-top_small">
+        
+        <lightning-button-icon 
+            icon-name="utility:chevronleft" 
+            onclick={handlePrevious} 
+            disabled={disablePrev}
+            alternative-text="Previous">
+        </lightning-button-icon>
+
+        <div class="slds-p-horizontal_small">
+            Page {pageNumber} of {totalPages}
+        </div>
+
+        <lightning-button-icon 
+            icon-name="utility:chevronright" 
+            onclick={handleNext} 
+            disabled={disableNext}
+            alternative-text="Next">
+        </lightning-button-icon>
+
+    </div>
+</template>

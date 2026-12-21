@@ -1,0 +1,38 @@
+<template>
+    <lightning-card title="Opportunity" icon-name="standard:opportunity">
+        <lightning-button-group slot="actions">
+            <lightning-button label="All Deals" onclick={loadAllDeals}></lightning-button>
+            <lightning-button label="Won Deals" onclick={loadWonDeals}></lightning-button>
+            <lightning-button label="Lost Deals" onclick={loadLostDeals}></lightning-button>
+        </lightning-button-group>
+
+        <template lwc:if={pagedData}>
+            <table class="slds-table slds-table_bordered slds-table_col-bordered slds-table_striped">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Stage Name</th>
+                        <th>Close Date</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <template for:each={pagedData} for:item="opp">
+                        <tr key={opp.Id}>
+                            <td>{opp.Name}</td>
+                            <td>{opp.StageName}</td>
+                            <td>{opp.CloseDate}</td>
+                            <td>{opp.Amount}</td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </template>
+
+        <c-pagination-component page-number={pageNumber} total-pages={totalPages} onprevious={handlePrevious}
+            onnext={handleNext}>
+        </c-pagination-component>
+
+    </lightning-card>
+</template>

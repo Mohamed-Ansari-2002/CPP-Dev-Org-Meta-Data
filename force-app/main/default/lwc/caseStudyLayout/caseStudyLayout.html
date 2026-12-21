@@ -1,0 +1,52 @@
+<template>
+    <lightning-card>
+        <lightning-layout>
+
+            <lightning-layout-item size="2" padding="around-small" small-device-size="1" medium-device-size="2"
+                large-device-size="2">
+                <c-case-study-navigation onnavigate={handleNavigate}></c-case-study-navigation>
+            </lightning-layout-item>
+
+            <template lwc:if={isBrowse}>
+                <lightning-layout-item size="6" padding="around-small" small-device-size="2" medium-device-size="4"
+                    large-device-size="6">
+                    <c-contact-browser></c-contact-browser>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="4" padding="around-small" small-device-size="1" medium-device-size="2"
+                    large-device-size="4">
+                    <c-contact-detail></c-contact-detail>
+                </lightning-layout-item>
+            </template>
+
+            <template lwc:if={isCalc}>
+                <lightning-layout-item size="6" padding="around-small" small-device-size="1" medium-device-size="2"
+                    large-device-size="6">
+                    <c-calculator-comp></c-calculator-comp>
+                </lightning-layout-item>
+            </template>
+
+            <template lwc:if={isReport}>
+                <lightning-layout-item size="9" padding="around-small" small-device-size="1" medium-device-size="2"
+                    large-device-size="9">
+                    <c-case-report></c-case-report>
+                </lightning-layout-item>
+            </template>
+
+            <template lwc:if={isDeal}>
+                <lightning-layout-item size="9" padding="around-small" small-device-size="1" medium-device-size="2"
+                    large-device-size="9">
+                    <c-opportunity-comp-three></c-opportunity-comp-three>
+                </lightning-layout-item>
+            </template>
+
+            <template lwc:if={isGraph}>
+                <lightning-layout-item size="10" padding="around-small" small-device-size="1" medium-device-size="2"
+                    large-device-size="10">
+                    <c-opportunity-graph></c-opportunity-graph>
+                </lightning-layout-item>
+            </template>
+
+        </lightning-layout>
+    </lightning-card>
+</template>

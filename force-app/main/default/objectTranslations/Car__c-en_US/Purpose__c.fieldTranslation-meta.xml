@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Purpose --></label>
+    <name>Purpose__c</name>
+    <picklistValues>
+        <masterLabel>Daily Commute</masterLabel>
+        <translation><!-- Daily Commute --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Driving Pleasure</masterLabel>
+        <translation><!-- Driving Pleasure --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Family Car</masterLabel>
+        <translation><!-- Family Car --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Outstation Travel</masterLabel>
+        <translation><!-- Outstation Travel --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Spouse / Parents</masterLabel>
+        <translation><!-- Spouse / Parents --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

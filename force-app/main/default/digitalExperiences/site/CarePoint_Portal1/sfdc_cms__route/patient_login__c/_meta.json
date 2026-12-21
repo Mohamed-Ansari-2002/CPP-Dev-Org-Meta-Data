@@ -1,0 +1,6 @@
+{
+  "apiName" : "patient_login__c",
+  "type" : "sfdc_cms__route",
+  "path" : "routes",
+  "contentKey" : "MCU4HSAPP7WJAOZOGSHXH64X7MAE"
+}

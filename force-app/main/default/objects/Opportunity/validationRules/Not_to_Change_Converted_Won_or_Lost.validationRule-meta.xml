@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Not_to_Change_Converted_Won_or_Lost</fullName>
+    <active>false</active>
+    <description>Once Converted to Closed Won or Lost it should not be able to change again.</description>
+    <errorConditionFormula>AND(
+  ISCHANGED(StageName),
+    ISPICKVAL( PRIORVALUE(StageName), &quot;Closed Won&quot;) ||
+    ISPICKVAL( PRIORVALUE(StageName), &quot;Closed Lost&quot;)
+   )</errorConditionFormula>
+    <errorDisplayField>StageName</errorDisplayField>
+    <errorMessage>Once Converted to Closed Won or Lost Means Not Allowed to Change.</errorMessage>
+</ValidationRule>

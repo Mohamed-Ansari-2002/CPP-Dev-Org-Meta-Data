@@ -1,0 +1,14 @@
+{
+  "required" : [ "patientAutoNumbers" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "patientAutoNumbers" : {
+      "title" : "patientAutoNumbers",
+      "description" : "Ask and Collect Patient Id.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Employee_Created_Status_Assignment</name>
+        <label>Employee Created Status Assignment</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>flowStatusForEmployee</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Employee Created Successfully with this Id: {!Create_Employee_Record.Name}</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Employee_Failure_Status_Assignment</name>
+        <label>Employee Failure Status Assignment</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>flowStatusForEmployee</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>While Creating Employee got an Error:  {!$Flow.FaultMessage}</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Loan_Application_Created_Status_Assignment</name>
+        <label>Loan Application Created Status Assignment</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>flowStatusForLoan</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Loan Application Created Successfully</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Loan_Application_Failure_Status_Assignment</name>
+        <label>Loan Application Failure Status Assignment</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>flowStatusForLoan</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>While Creating Loan Application got an Error:  {!$Flow.FaultMessage}</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <description>If employee exist create loan application, else create employee.</description>
+        <name>Employee_Exists</name>
+        <label>Employee Exists</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Create_Employee_Record</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Create Employee</defaultConnectorLabel>
+        <rules>
+            <name>Create_Loan_Application</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Employee</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Loan_Application_Record</targetReference>
+            </connector>
+            <label>Create Loan Application</label>
+        </rules>
+    </decisions>
+    <description>Create a Loan Application based on the salary and require loan amount.</description>
+    <environments>Default</environments>
+    <interviewLabel>Verify_Employee_And_Create_Loan {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Verify_Employee_And_Create_Loan</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Employee_Record</name>
+        <label>Create Employee Record</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Employee_Created_Status_Assignment</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Employee_Failure_Status_Assignment</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Employee_Name__c</field>
+            <value>
+                <elementReference>employeeName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Employer_Name__c</field>
+            <value>
+                <elementReference>employerName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Employment_Type__c</field>
+            <value>
+                <elementReference>employmentType</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Monthly_Income__c</field>
+            <value>
+                <elementReference>salaryAmount</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Employee_Detail__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Loan_Application_Record</name>
+        <label>Create Loan Application Record</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Loan_Application_Created_Status_Assignment</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Loan_Application_Failure_Status_Assignment</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Employee__c</field>
+            <value>
+                <elementReference>Get_Employee.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Loan_Amount__c</field>
+            <value>
+                <elementReference>loanAmount</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Draft</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tenure_Months__c</field>
+            <value>
+                <elementReference>tenureMonths</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Loan_Application__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Employee</name>
+        <label>Get Employee</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Employee_Exists</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>employeeId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Employee_Detail__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Employee</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Get the employee unique id from the user</description>
+        <name>employeeId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>ask and collect the employee name if the employee is does not exist which means new employee.</description>
+        <name>employeeName</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>ask and collect the employer name if the employee is does not exist which means new employee.</description>
+        <name>employerName</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>ask and collect the employment Type if the employee is does not exist which means new employee, like ask either &quot;Business&quot; or &quot;Salaried&quot; picklist values.</description>
+        <name>employmentType</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Display the flow status either success or failure in Employee Creation.</description>
+        <name>flowStatusForEmployee</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <description>Display the flow status either success or failure in Loan Application.</description>
+        <name>flowStatusForLoan</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <description>Ask and collect the Require Loan Amount from the user</description>
+        <name>loanAmount</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+    </variables>
+    <variables>
+        <description>Ask and Collect the monthly salary from the user</description>
+        <name>salaryAmount</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+    </variables>
+    <variables>
+        <description>ask and get the how many months they need to repay the loan amount which is tenure months.</description>
+        <name>tenureMonths</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+</Flow>

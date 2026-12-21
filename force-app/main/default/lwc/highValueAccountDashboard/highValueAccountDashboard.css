@@ -1,0 +1,28 @@
+/* The container for each account card */
+.account-card {
+    padding: 15px;
+    margin: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background-color: white;
+    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Styles dynamically assigned by JavaScript Logic */
+.status-green {
+    border-left: 5px solid #2e844a;
+    /* Green Bar */
+}
+
+.status-orange {
+    border-left: 5px solid #dd7a01;
+    /* Orange Bar */
+}
+
+.header-stat {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #0070d2;
+    text-align: center;
+    padding: 20px;
+}

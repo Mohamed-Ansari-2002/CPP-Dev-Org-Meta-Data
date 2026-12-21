@@ -1,0 +1,117 @@
+<template>
+    <main class="cp-shell fade-in">
+        <header class="cp-header">
+            <div class="cp-header-inner">
+                <div class="cp-header-badge">
+                    <span class="cp-badge-dot"></span>
+                    Locations &amp; Services
+                </div>
+                <p class="cp-header-sub">
+                    Find a CarePoint clinic near you or access our digital services from anywhere in the world.
+                </p>
+            </div>
+        </header>
+
+        <div class="cp-body">
+            <aside class="cp-left">
+
+                <div class="cp-card">
+                    <div class="cp-card-head">
+                        <span class="cp-card-icon" data-accent="amber">◈</span>
+                        <span class="cp-card-title">Select a Clinic</span>
+                    </div>
+                    <div class="cp-tabs">
+                        <template for:each={locationsList} for:item="loc">
+                            <button
+                                key={loc.value}
+                                class={loc.cardClass}
+                                data-value={loc.value}
+                                onclick={handleLocationSelect}
+                                type="button"
+                            >
+                                <span class="cp-tab-dot"></span>
+                                <span class="cp-tab-body">
+                                    <span class="cp-tab-name">{loc.title}</span>
+                                    <span class="cp-tab-addr">{loc.location.Street}, {loc.location.City}, {loc.location.State}</span>
+                                </span>
+                                <span class="cp-tab-chevron">›</span>
+                            </button>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- <div class="cp-card">
+                    <div class="cp-card-head">
+                        <span class="cp-card-icon" data-accent="teal">⬡</span>
+                        <span class="cp-card-title">Core Services</span>
+                    </div>
+                    <ul class="cp-service-list">
+                        <li class="cp-service-item">
+                            <span class="cp-dot" data-color="teal"></span>
+                            <span><strong>AI Screening</strong> — AI-powered dermatological analysis</span>
+                        </li>
+                        <li class="cp-service-item">
+                            <span class="cp-dot" data-color="indigo"></span>
+                            <span><strong>Secure Records</strong> — Centralized real-time clinical history</span>
+                        </li>
+                        <li class="cp-service-item">
+                            <span class="cp-dot" data-color="rose"></span>
+                            <span><strong>Emergency</strong> — 24/7 one-click ambulance dispatch</span>
+                        </li>
+                        <li class="cp-service-item">
+                            <span class="cp-dot" data-color="amber"></span>
+                            <span><strong>Community</strong> — Extended care via provider network</span>
+                        </li>
+                    </ul>
+                </div> -->
+
+                <!-- <div class="cp-card">
+                    <div class="cp-card-head">
+                        <span class="cp-card-icon" data-accent="indigo">◎</span>
+                        <span class="cp-card-title">Service Availability</span>
+                    </div>
+                    <p class="cp-card-text">
+                        Our AI analysis portal is available globally. In-person clinics and emergency dispatch currently
+                        serve:
+                    </p>
+                    <div class="cp-tags">
+                        <span class="cp-tag">Tamil nadu - Chennai</span>
+                        <span class="cp-tag">Maharashtra - Mumbai</span>
+                        <span class="cp-tag">Karnataka - Bengaluru</span>
+                        <span class="cp-tag">Andhra Pradesh - Visakhapatnam</span>
+                    </div>
+                </div> -->
+
+                
+            </aside>
+
+            <section class="cp-map-panel">
+                <div class="cp-map-head">
+                    <span class="cp-map-title">Interactive Clinic Map</span>
+                    <span class="cp-live-pill">
+                        <span class="cp-live-dot"></span>
+                    Live
+                    </span>
+                </div>
+
+                <div class="cp-selected-strip">
+                    <div class="cp-selected-name">{selectedClinic.title}</div>
+                    <div class="cp-selected-addr">
+                        {selectedClinic.location.Street}, {selectedClinic.location.City},
+                        {selectedClinic.location.State} {selectedClinic.location.PostalCode}
+                    </div>
+                    <div class="cp-selected-desc">{selectedClinic.description}</div>
+                </div>
+
+                <div class="cp-map-frame">
+                    <lightning-map 
+                        map-markers={mapMarkers} 
+                        selected-marker-value={selectedMarkerValue}
+                        zoom-level={zoomLevel} 
+                        list-view="hidden">
+                    </lightning-map>
+                </div>
+            </section>
+        </div>
+    </main>
+</template>

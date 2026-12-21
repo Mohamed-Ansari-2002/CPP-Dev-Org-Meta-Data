@@ -1,0 +1,14 @@
+{
+  "required" : [ "InputPatientId" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "InputPatientId" : {
+      "title" : "InputPatientId",
+      "description" : "Ask and Collect the PatientId.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

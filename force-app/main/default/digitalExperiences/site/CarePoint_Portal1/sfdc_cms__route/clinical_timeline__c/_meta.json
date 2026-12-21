@@ -1,0 +1,6 @@
+{
+  "apiName" : "clinical_timeline__c",
+  "type" : "sfdc_cms__route",
+  "path" : "routes",
+  "contentKey" : "MCR5EMKQBAUJB3ZNQ2SPC2ODMA4I"
+}

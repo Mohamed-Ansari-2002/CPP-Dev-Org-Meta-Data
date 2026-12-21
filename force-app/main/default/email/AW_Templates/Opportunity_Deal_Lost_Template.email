@@ -1,0 +1,9 @@
+Hi Lead,
+
+Unfortunately, we have lost the deal below.
+
+Deal Name : {!Opportunity.Name}
+Amount : {!Opportunity.Amount}
+Sales Rep Name : {!Opportunity.OwnerFullName}
+
+-Aw Team

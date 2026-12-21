@@ -1,0 +1,190 @@
+<template>
+    <main class="main-container fade-in">
+        <section class="hero-section">
+            <div class="hero-backgrounds">
+                <div class="bg-slide" style={bgStyle1}></div>
+                <div class="bg-slide" style={bgStyle2}></div>
+                <div class="bg-slide" style={bgStyle3}></div>
+                <div class="bg-slide" style={bgStyle4}></div>
+            </div>
+
+            <div class="hero-content slide-up-stagger">
+                <h1 class="hero-title">Advanced Care,<br/>Powered by Intelligence.</h1>
+                <p class="hero-subtitle">Experience the future of dermatology with instant, AI-driven image analysis and seamless physician collaboration.</p>
+
+                <div class="cta-group hero-button-group">
+                    <template if:false={isLoggedIn}>
+                        <button class="cta-button" onclick={goLogin}>Login to Upload Image</button>
+                    </template>
+
+                    <template if:true={isLoggedIn}>
+                        <button class="cta-button pulse-glow" onclick={openModal}>Upload Skin Image</button>
+                        <template if:true={hasHistory}>
+                            <button class="cta-button pulse-glow" onclick={goTimeline}>Previous History</button>
+                        </template>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section">
+            <div class="feature-block scroll-reveal">
+                <div class="feature-bg" style={featureStyle1}></div>
+                <div class="feature-content">
+                    <h2 class="feature-title">Human Touch & Empathy</h2>
+                    <p class="feature-desc">Compassionate care tailored to you. We blend cutting-edge technology with the warmth of human connection to provide care that truly understands and supports your journey.</p>
+                </div>
+            </div>
+            <div class="feature-block alt-layout scroll-reveal">
+                <div class="feature-bg" style={featureStyle2}></div>
+                <div class="feature-content">
+                    <h2 class="feature-title">AI-Assisted Dermatology</h2>
+                    <p class="feature-desc">Precision intelligence at your fingertips. Harness the power of advanced AI algorithms to detect, analyze, and monitor skin conditions with unprecedented accuracy and speed.</p>
+                </div>
+            </div>
+            <div class="feature-block scroll-reveal">
+                <div class="feature-bg" style={featureStyle3}></div>
+                <div class="feature-content">
+                    <h2 class="feature-title">Scientific Foundation</h2>
+                    <p class="feature-desc">Evidence-based medicine. Rooted in rigorous clinical research and validated by top dermatologists, ensuring the insights you receive are reliable and the outcomes are ones you can trust.</p>
+                </div>
+            </div>
+            <div class="feature-block alt-layout scroll-reveal">
+                <div class="feature-bg" style={featureStyle4}></div>
+                <div class="feature-content">
+                    <h2 class="feature-title">Unified Health Network</h2>
+                    <p class="feature-desc">Seamless data portability. Powered by advanced FHIR standards and integrated with national health networks, your secure medical history travels with you. Authorized providers can instantly verify your past treatments, eliminating repetitive tests and accelerating your path to recovery.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="philosophy-section scroll-reveal">
+            <div class="quote-container">
+                <h2 class="proverb">"{currentProverb.text}"</h2>
+                <p class="proverb-author">— {currentProverb.author}</p>
+            </div>
+        </section>
+    </main>
+
+    <template if:true={isModalOpen}>
+        <div class="modal-backdrop fade-in-fast">
+            <div class="modal-container pop-in">
+                <button class="modal-close" onclick={closeModal}>&times;</button>
+
+                <h2 class="modal-title">Secure Image Analysis</h2>
+                <p class="modal-desc">Upload a photo or capture one now using your device camera.</p>
+
+                <div class="upload-mode-toggle">
+                    <button class={fileTabClass} onclick={switchToDevice}>📂 Device File</button>
+                    <button class={camTabClass} onclick={switchToCamera}>📸 Live Camera</button>
+                </div>
+
+                <template if:false={isCameraMode}>
+                    <template if:false={previewImageSrc}>
+                        <p class="modal-formats">Supported formats: JPG, PNG, JPEG (Max 3MB)</p>
+                        <div class="file-drop-area">
+                            <input type="file" id="modalFileInput" accept=".png, .jpg, .jpeg" class="hidden-input" onchange={handleFileChange}>
+                            <label for="modalFileInput" class="upload-trigger-btn">Select Image File</label>
+                        </div>
+                    </template>
+                    
+                    <template if:true={previewImageSrc}>
+                        <div class="preview-workspace">
+                            <img src={previewImageSrc} class="captured-preview" alt="Selected File Preview"/>
+                            <div class="camera-controls single-control">
+                                <button class="retake-action-btn" onclick={removeFile}>🗑️ Remove File</button>
+                            </div>
+                        </div>
+                        <div class="file-ready-box">
+                            <span class="file-name">{fileName}</span>
+                        </div>
+                    </template>
+                </template>
+
+                <template if:true={isCameraMode}>
+                    <div class="camera-workspace">
+                        <template if:true={isVideoActive}>
+                            <div class="video-container">
+                                <video class={videoClass} autoplay playsinline></video>
+                                <div class="camera-controls">
+                                    <button class="flip-action-btn" onclick={flipCamera} title="Switch Camera">🔄</button>
+                                    <button class="capture-action-btn" onclick={capturePhoto}>📸 Snap Photo</button>
+                                </div>
+                            </div>
+                        </template>
+
+                        <template if:false={isVideoActive}>
+                            <template if:true={capturedImageSrc}>
+                                <div class="video-container">
+                                    <img src={capturedImageSrc} class="captured-preview" alt="Captured Photo Preview"/>
+                                    <div class="camera-controls single-control">
+                                        <button class="retake-action-btn" onclick={retakePhoto}>🔄 Retake Photo</button>
+                                    </div>
+                                </div>
+                            </template>
+                        </template>
+                        <canvas class="camera-canvas" style="display:none;"></canvas>
+                    </div>
+                </template>
+
+                <template if:true={errorMsg}>
+                    <p class="error-text-modal">{errorMsg}</p>
+                </template>
+
+                <div class="modal-actions">
+                    <button class="cancel-btn" onclick={closeModal} disabled={isUploading}>Cancel</button>
+                    <button class="submit-ai-btn" onclick={uploadToSalesforce} disabled={isUploading}>
+                        {uploadStatus}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template if:true={isAnalyzing}>
+        <div class="loading-overlay fade-in">
+            <lightning-spinner alternative-text="Analyzing Image..." size="large"></lightning-spinner>
+            <h2 class="loading-title">AI is processing your scan...</h2>
+            <p class="loading-text">This usually takes about 15-30 seconds. Please do not close this window.</p>
+        </div>
+    </template>
+
+    <template if:true={analysisResult}>
+        <div class="custom-backdrop fade-in-fast">
+            <div class="modal-card fade-in-up">
+                <header class="modal-header">
+                    <h2 class="modal-title">AI Analysis Complete</h2>
+                    <button class="close-btn" onclick={closeAnalysisModal} title="Close">✕</button>
+                </header>
+
+                <div class="modal-body">
+                    <div class="result-header">
+                        <div>
+                            <p class="label-text">Detected Condition</p>
+                            <h3 class="condition-text">{analysisResult.Condition__c}</h3>
+                        </div>
+                        <span class={riskLevelClass}>{analysisResult.Risk_Level__c} Risk</span>
+                    </div>
+
+                    <div class="data-group">
+                        <p class="label-text">Potential Causes</p>
+                        <p class="value-text">{analysisResult.Causes__c}</p>
+                    </div>
+
+                    <div class="data-group">
+                        <p class="label-text">Recommended Solution</p>
+                        <p class="value-text">{analysisResult.Solution__c}</p>
+                    </div>
+                </div>
+
+                <footer class="modal-footer appointment-section">
+                    <p class="appointment-question">Based on these results, would you like to schedule an appointment with a Dermatologist?</p>
+                    <div class="button-group">
+                        <button class="btn-secondary" data-value="no" onclick={handleAppointment}>No, I'm fine</button>
+                        <button class="btn-primary" data-value="yes" onclick={handleAppointment}>Yes, Request Appointment</button>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </template>
+</template>

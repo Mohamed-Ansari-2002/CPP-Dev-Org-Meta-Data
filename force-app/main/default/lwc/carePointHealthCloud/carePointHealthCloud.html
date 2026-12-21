@@ -1,0 +1,773 @@
+<template>
+    <div class="sf-wrap">
+        <!-- ===== HEADER ===== -->
+        <div class="sf-header">
+            <div class="logo">
+                <img src={logoUrl} alt="CarePoint Logo" class="custom-logo" />
+                <span>CarePoint Portal</span>
+            </div>
+            <div class="search-wrap">
+                <lightning-icon icon-name="utility:search" size="xx-small" alternative-text="search"></lightning-icon>
+                <input type="text" placeholder="Search patients, conditions…" onchange={handleSearch} class="search-input" />
+            </div>
+            <div class="hdr-right">
+                <!-- Analytics Agent Button -->
+                <button class="hdr-btn agent-trigger-btn" onclick={toggleAgentPanel}>
+                    <lightning-icon icon-name="utility:einstein" size="xx-small" alternative-text="Agent"></lightning-icon>
+                    Analytics Agent
+                    <template if:true={hasAgentUnread}>
+                        <span class="agent-unread-badge">{agentUnread}</span>
+                    </template>
+                </button>
+                <div class="hdr-notif" onclick={openNotifications}>
+                    <lightning-icon icon-name="utility:notification" size="small" alternative-text="notif"></lightning-icon>
+                    <template if:true={hasNotifications}>
+                        <span class="notif-badge">{notificationCount}</span>
+                    </template>
+                </div>
+                <div class="hdr-user">
+                    <div class="hdr-avatar">{userInitials}</div>
+                    <span>{loggedInUser.Name}</span>
+                </div>
+                <div class="hdr-clock">{currentTime}</div>
+            </div>
+        </div>
+
+        <!-- ===== NAV ===== -->
+        <div class="sf-nav">
+            <div class={navDashboardClass} onclick={handleNavDashboard}>
+                <lightning-icon icon-name="utility:home" size="x-small" alternative-text="dash"></lightning-icon>Dashboard
+            </div>
+            <!-- <div class={navPatientsClass} onclick={handleNavPatients}>
+                <lightning-icon icon-name="utility:people" size="x-small" alternative-text="patients"></lightning-icon>Patients
+            </div>
+            <div class={navApptsClass} onclick={handleNavAppointments}>
+                <lightning-icon icon-name="utility:event" size="x-small" alternative-text="appts"></lightning-icon>Appointments
+            </div>
+            <div class={navDoctorsClass} onclick={handleNavDoctors}>
+                <lightning-icon icon-name="utility:user" size="x-small" alternative-text="doctors"></lightning-icon>Doctors
+            </div>
+            <div class={navRecordsClass} onclick={handleNavRecords}>
+                <lightning-icon icon-name="utility:file" size="x-small" alternative-text="records"></lightning-icon>Medical Records
+            </div> -->
+            <div class={navFutureAnalyticsClass} onclick={handleNavFutureAnalytics}>
+                <lightning-icon icon-name="utility:chart" size="x-small" alternative-text="analytics"></lightning-icon>Future Analytics
+            </div>
+        </div>
+
+        <!-- ===== BODY ===== -->
+        <div class="sf-body">
+            <template if:true={isLoading}>
+                <div class="loading-wrap">
+                    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:false={isLoading}>
+
+                <template if:true={isDashboardTab}><!-- Current Analytics Starts here -->
+                    <!-- KPI SECTION LABEL -->
+                    <div class="section-label">
+                        <lightning-icon icon-name="utility:trending" size="xx-small" alternative-text="kpi"></lightning-icon>
+                        Key Performance Indicators
+                    </div>
+
+                    <!-- KPI GRID -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card kc1">
+                            <div class="kpi-bg-icon"><lightning-icon icon-name="utility:event" size="large" alternative-text="appts"></lightning-icon></div>
+                            <div class="kpi-label">Total Appointments</div>
+                            <div class="kpi-val">{totalAppointments}</div>
+                            <div class="kpi-sub"><lightning-icon icon-name="utility:database" size="xx-small" alternative-text="all"></lightning-icon>All time</div>
+                            <div class="kpi-bar"><div class="kpi-bar-fill" style={totalApptBarStyle}></div></div>
+                        </div>
+                        <div class="kpi-card kc2">
+                            <div class="kpi-bg-icon"><lightning-icon icon-name="utility:people" size="large" alternative-text="patients"></lightning-icon></div>
+                            <div class="kpi-label">Total Patients</div>
+                            <div class="kpi-val">{totalPatients}</div>
+                            <div class="kpi-sub"><lightning-icon icon-name="utility:arrowup" size="xx-small" alternative-text="up"></lightning-icon>Registered</div>
+                            <div class="kpi-bar"><div class="kpi-bar-fill" style="width:78%"></div></div>
+                        </div>
+                        <div class="kpi-card kc3">
+                            <div class="kpi-bg-icon"><lightning-icon icon-name="utility:moneybag" size="large" alternative-text="revenue"></lightning-icon></div>
+                            <div class="kpi-label">Total Revenue</div>
+                            <div class="kpi-val kpi-val-sm">{totalRevenue}</div>
+                            <div class="kpi-sub"><lightning-icon icon-name="utility:arrowup" size="xx-small" alternative-text="up"></lightning-icon>Cash + Card + UPI</div>
+                            <div class="kpi-bar"><div class="kpi-bar-fill" style="width:70%"></div></div>
+                        </div>
+                        <div class="kpi-card kc4">
+                            <div class="kpi-bg-icon"><lightning-icon icon-name="utility:today" size="large" alternative-text="today"></lightning-icon></div>
+                            <div class="kpi-label">Today's Appointments</div>
+                            <div class="kpi-val">{todayAppointmentCount}</div>
+                            <div class="kpi-sub"><lightning-icon icon-name="utility:clock" size="xx-small" alternative-text="time"></lightning-icon>Scheduled today</div>
+                            <div class="kpi-bar"><div class="kpi-bar-fill" style={todayApptBarStyle}></div></div>
+                        </div>
+                        <div class="kpi-card kc5">
+                            <div class="kpi-bg-icon"><lightning-icon icon-name="utility:error" size="large" alternative-text="severe"></lightning-icon></div>
+                            <div class="kpi-label">Total Severe Cases</div>
+                            <div class="kpi-val">{severeRiskCount}</div>
+                            <div class="kpi-sub"><lightning-icon icon-name="utility:priority" size="xx-small" alternative-text="alert"></lightning-icon>Immediate attention</div>
+                            <div class="kpi-bar"><div class="kpi-bar-fill" style={severeBarStyle}></div></div>
+                        </div>
+                        <div class="kpi-card kc6">
+                            <div class="kpi-bg-icon"><lightning-icon icon-name="utility:cases" size="large" alternative-text="needed"></lightning-icon></div>
+                            <div class="kpi-label">Total Doctor Needed</div>
+                            <div class="kpi-val">{doctorNeededCount}</div>
+                            <div class="kpi-sub"><lightning-icon icon-name="utility:warning" size="xx-small" alternative-text="warn"></lightning-icon>Awaiting booking</div>
+                            <div class="kpi-bar"><div class="kpi-bar-fill" style={doctorNeededBarStyle}></div></div>
+                        </div>
+                        <div class="kpi-card kc7">
+                            <div class="kpi-bg-icon"><lightning-icon icon-name="utility:check" size="large" alternative-text="done"></lightning-icon></div>
+                            <div class="kpi-label">Completed Diagnoses</div>
+                            <div class="kpi-val">{completedAppointmentCount}</div>
+                            <div class="kpi-sub"><lightning-icon icon-name="utility:arrowup" size="xx-small" alternative-text="up"></lightning-icon>Doctor diagnosis done</div>
+                            <div class="kpi-bar"><div class="kpi-bar-fill" style={completedBarStyle}></div></div>
+                        </div>
+                        <div class="kpi-card kc8">
+                            <div class="kpi-bg-icon"><lightning-icon icon-name="utility:einstein" size="large" alternative-text="AI"></lightning-icon></div>
+                            <div class="kpi-label">AI Analysis Cases</div>
+                            <div class="kpi-val">{aiAnalysisCount}</div>
+                            <div class="kpi-sub"><lightning-icon icon-name="utility:arrowup" size="xx-small" alternative-text="up"></lightning-icon>Images analysed</div>
+                            <div class="kpi-bar"><div class="kpi-bar-fill" style={aiBarStyle}></div></div>
+                        </div>
+                        <div class="kpi-card kc9">
+                            <div class="kpi-bg-icon"><lightning-icon icon-name="utility:user" size="large" alternative-text="doctors"></lightning-icon></div>
+                            <div class="kpi-label">Active Doctors On Duty</div>
+                            <div class="kpi-val">{activeDoctorCount}</div>
+                            <div class="kpi-sub"><lightning-icon icon-name="utility:check" size="xx-small" alternative-text="check"></lightning-icon>On duty now</div>
+                            <div class="kpi-bar"><div class="kpi-bar-fill" style={doctorBarStyle}></div></div>
+                        </div>
+                        <div class="kpi-card kc10">
+                            <div class="kpi-bg-icon"><lightning-icon icon-name="utility:close" size="large" alternative-text="missed"></lightning-icon></div>
+                            <div class="kpi-label">Missed Appointments</div>
+                            <div class="kpi-val">{missedAppointmentCount}</div>
+                            <div class="kpi-sub"><lightning-icon icon-name="utility:arrowdown" size="xx-small" alternative-text="down"></lightning-icon>Today no-shows</div>
+                            <div class="kpi-bar"><div class="kpi-bar-fill" style={missedBarStyle}></div></div>
+                        </div>
+                        <div class="kpi-card kc11">
+                            <div class="kpi-bg-icon"><lightning-icon icon-name="utility:einstein" size="large" alternative-text="AI"></lightning-icon></div>
+                            <div class="kpi-label">AI Accuracy</div>
+                            <div class="kpi-val">{aiAccuracy}%</div>
+                            <div class="kpi-sub"><lightning-icon icon-name="utility:check" size="xx-small" alternative-text="AI"></lightning-icon>AI vs Doctor Match</div>
+                            <div class="kpi-bar"><div class="kpi-bar-fill" style={aiAccuracyBarStyle}></div></div>
+                        </div>
+                    </div>
+
+                    <!-- DOCTOR AVAILABILITY -->
+                    <div class="two-col">
+                        <div class="right-col">
+                            <div class="section-label">
+                                <lightning-icon icon-name="utility:user" size="xx-small" alternative-text="doctors"></lightning-icon>Doctor Availability
+                            </div>
+                            <div class="sf-card">
+                                <div class="sf-card-hdr">
+                                    <span class="card-title">On Duty Doctors</span>
+                                    <span class="badge-pill bp-green">{activeDoctorCount} On Duty</span>
+                                </div>
+                                <div class="sf-card-body">
+                                    <template for:each={availableDoctors} for:item="doc">
+                                        <div key={doc.Id} class="doctor-card">
+                                            <div class="doc-ava" style={doc.avatarStyle}>{doc.initials}</div>
+                                            <div class="doc-info">
+                                                <div class="doc-name">{doc.Name}</div>
+                                                <div class="doc-spec">Dermatologist</div>
+                                                <div class="doc-status">
+                                                    <span class="status-dot sd-avail"></span>
+                                                    <span class="status-text-avail">{doc.Availability_Status__c}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </template>
+                                    <template if:false={hasDoctors}>
+                                        <p class="empty-msg">No doctors on duty</p>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WORKFLOW TRACKER -->
+                    <template if:true={hasWorkflowCase}>
+                        <div class="section-label">
+                            <lightning-icon icon-name="utility:flow" size="xx-small" alternative-text="wf"></lightning-icon>
+                            Workflow Tracker — {selectedWorkflowCase.patientFullName}
+                        </div>
+                        <div class="sf-card">
+                            <div class="sf-card-hdr">
+                                <span class="card-title">Workflow Progress</span>
+                                <span class="ai-chip">
+                                    <lightning-icon icon-name="utility:einstein" size="xx-small" alternative-text="AI"></lightning-icon>
+                                    {selectedWorkflowCase.Condition__c}
+                                </span>
+                            </div>
+                            <div class="workflow-wrap">
+                                <div class="wf-progress-bar"><div class="wf-progress-fill" style={workflowProgressStyle}></div></div>
+                                <div class="wf-pct">Progress: {workflowProgress}% — {workflowStageLabel}</div>
+                                <div class="workflow-steps">
+                                    <template for:each={workflowSteps} for:item="step">
+                                        <div key={step.id} class={step.cssClass}>
+                                            <div class="wf-icon"><lightning-icon icon-name={step.icon} size="x-small" alternative-text={step.label}></lightning-icon></div>
+                                            <div class="wf-label">{step.label}</div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                            <div class="mini-stat-row">
+                                <div class="mini-stat"><div class="ms-val">{selectedWorkflowCase.Condition__c}</div><div class="ms-lbl">AI Condition</div></div>
+                                <div class="mini-stat"><div class="ms-val">{workflowProgress}%</div><div class="ms-lbl">Completion</div></div>
+                                <div class="mini-stat"><div class="ms-val">{selectedWorkflowCase.Risk_Level__c}</div><div class="ms-lbl">Risk Level</div></div>
+                                <div class="mini-stat"><div class="ms-val">{selectedWorkflowCase.patientPhone}</div><div class="ms-lbl">Contact</div></div>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- ANALYTICS SECTION -->
+                    <div class="section-label">
+                        <lightning-icon icon-name="utility:chart" size="xx-small" alternative-text="analytics"></lightning-icon>
+                        Analytics &amp; Insights
+                    </div>
+
+                    <div class="chart-row">
+                        <div class="sf-card">
+                            <div class="sf-card-hdr"><span class="card-title">Patient by Disease</span><span class="badge-pill bp-blue">Donut</span></div>
+                            <div class="sf-card-body"><div class="chart-container"><canvas class="chart-canvas" lwc:ref="diseaseChart"></canvas></div></div>
+                        </div>
+                        <div class="sf-card">
+                            <div class="sf-card-hdr"><span class="card-title">Patient by Gender</span><span class="badge-pill bp-blue">Donut</span></div>
+                            <div class="sf-card-body"><div class="chart-container"><canvas class="chart-canvas" lwc:ref="genderChart"></canvas></div></div>
+                        </div>
+                    </div>
+                    <div class="chart-row" style="margin-top:14px">
+                        <div class="sf-card">
+                            <div class="sf-card-hdr"><span class="card-title">Patient by Age Group</span><span class="badge-pill bp-green">Bar</span></div>
+                            <div class="sf-card-body"><div class="chart-container"><canvas class="chart-canvas" lwc:ref="ageChart"></canvas></div></div>
+                        </div>
+                        <div class="sf-card">
+                            <div class="sf-card-hdr"><span class="card-title">Patient by City</span><span class="badge-pill bp-orange">Pie</span></div>
+                            <div class="sf-card-body"><div class="chart-container"><canvas class="chart-canvas" lwc:ref="cityChart"></canvas></div></div>
+                        </div>
+                    </div>
+                    <div class="chart-row" style="margin-top:14px">
+                        <div class="sf-card">
+                            <div class="sf-card-hdr"><span class="card-title">Appointment Trends (6 months)</span><span class="badge-pill bp-blue">Grouped Bar</span></div>
+                            <div class="sf-card-body"><div class="chart-container"><canvas class="chart-canvas" lwc:ref="apptTrendsChart"></canvas></div></div>
+                        </div>
+                        <div class="sf-card">
+                            <div class="sf-card-hdr" style="display:flex;justify-content:space-between;align-items:center;">
+                                <span class="card-title">Revenue by Payment Mode</span>
+                                <div>
+                                    <button class="badge-pill predict-btn" data-type="Revenue" onclick={handleAIPrediction}>
+                                        <lightning-icon icon-name="utility:einstein" size="xx-small" variant="inverse"></lightning-icon>
+                                        Predict Next Month
+                                    </button>
+                                    <span class="badge-pill bp-green">Donut</span>
+                                </div>
+                            </div>
+                            <div class="sf-card-body">
+                                <div class="analytics-legend">
+                                    <span class="leg-item"><span class="leg-sq" style="background:#0070d2"></span>Cash</span>
+                                    <span class="leg-item"><span class="leg-sq" style="background:#27ae60"></span>Card</span>
+                                    <span class="leg-item"><span class="leg-sq" style="background:#e67e22"></span>UPI</span>
+                                </div>
+                                <div class="chart-container"><canvas class="chart-canvas" lwc:ref="revenueChart"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-row" style="margin-top:14px">
+                        <div class="sf-card">
+                            <div class="sf-card-hdr"><span class="card-title">Doctor Performance</span><span class="badge-pill bp-green">Bar</span></div>
+                            <div class="sf-card-body"><div class="chart-container"><canvas class="chart-canvas" lwc:ref="docPerfChart"></canvas></div></div>
+                        </div>
+                        <div class="sf-card">
+                            <div class="sf-card-hdr"><span class="card-title">Workflow Stage Distribution</span><span class="badge-pill bp-orange">Horizontal Bar</span></div>
+                            <div class="sf-card-body"><div class="chart-container"><canvas class="chart-canvas" lwc:ref="workflowChart"></canvas></div></div>
+                        </div>
+                    </div>
+
+                    <!-- GEO SECTION -->
+                    <!-- <div class="section-label" style="margin-top:14px">
+                        <lightning-icon icon-name="utility:world" size="xx-small" alternative-text="geo"></lightning-icon>
+                        Enterprise Geographic Analytics
+                    </div>
+                    <div class="geo-grid">
+                        <div class="sf-card geo-card">
+                            <div class="sf-card-hdr"><span class="card-title">Patients by District</span><span class="badge-pill bp-blue">District Analytics</span></div>
+                            <div class="sf-card-body"><div class="chart-container"><canvas class="chart-canvas" lwc:ref="districtChart"></canvas></div></div>
+                        </div>
+                        <div class="sf-card geo-card">
+                            <div class="sf-card-hdr"><span class="card-title">Disease Spread by Area</span><span class="badge-pill bp-orange">Heat Analytics</span></div>
+                            <div class="sf-card-body"><div class="chart-container"><canvas class="chart-canvas" lwc:ref="diseaseSpreadChart"></canvas></div></div>
+                        </div>
+                        <div class="sf-card geo-card">
+                            <div class="sf-card-hdr"><span class="card-title">Severe Cases by District</span><span class="badge-pill bp-red">Critical Zones</span></div>
+                            <div class="sf-card-body"><div class="chart-container"><canvas class="chart-canvas" lwc:ref="severeDistrictChart"></canvas></div></div>
+                        </div>
+                        <div class="sf-card geo-card geo-map-card">
+                            <div class="sf-card-hdr"><span class="card-title">Tamil Nadu Interactive Map</span><span class="badge-pill bp-green">Live Geo</span></div>
+                            <div class="sf-card-body">
+                                <div class="tn-map-wrap">
+                                    <svg viewBox="0 0 600 700" class="tn-svg">
+                                        <path class="district" data-city="Chennai"    d="M480 80  L530 80  L530 130 L480 130 Z"></path>
+                                        <path class="district" data-city="Coimbatore" d="M120 300 L190 300 L190 370 L120 370 Z"></path>
+                                        <path class="district" data-city="Salem"      d="M280 240 L350 240 L350 310 L280 310 Z"></path>
+                                        <path class="district" data-city="Madurai"    d="M260 500 L340 500 L340 580 L260 580 Z"></path>
+                                        <path class="district" data-city="Trichy"     d="M300 400 L380 400 L380 470 L300 470 Z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+
+                    <!-- RECENT ACTIVITY -->
+                    <div class="section-label" style="margin-top:14px">
+                        <lightning-icon icon-name="utility:activity" size="xx-small" alternative-text="activity"></lightning-icon>
+                        Recent Activity Feed
+                    </div>
+                    <div class="sf-card">
+                        <div class="sf-card-hdr"><span class="card-title">Latest Updates</span><span class="badge-pill bp-blue">Live</span></div>
+                        <div class="sf-card-body">
+                            <template for:each={recentActivity} for:item="act">
+                                <div key={act.id} class="timeline-item">
+                                    <div class="tl-dot" style={act.dotStyle}></div>
+                                    <div class="tl-text">{act.text}</div>
+                                    <div class="tl-time">{act.time}</div>
+                                </div>
+                            </template>
+                            <template if:false={hasActivity}>
+                                <p class="empty-msg">No recent activity</p>
+                            </template>
+                        </div>
+                    </div>
+                </template><!-- Current Analytics ends here -->
+
+                <template if:true={isFutureAnalyticsTab}><!-- Future Analytics Starts here -->
+
+                    <!-- Loading state -->
+                    <template if:true={futureLoading}>
+                        <div class="loading-wrap">
+                            <lightning-spinner alternative-text="Calculating predictions…" size="medium"></lightning-spinner>
+                            <p class="future-loading-msg">Analysing historical data and calculating forecasts…</p>
+                        </div>
+                    </template>
+
+                    <template if:false={futureLoading}>
+
+                        <!-- ── Header bar ── -->
+                        <div class="future-header-bar">
+                            <div class="future-header-left">
+                                <lightning-icon icon-name="utility:einstein" size="small" alternative-text="AI"></lightning-icon>
+                                <div>
+                                    <div class="future-title">Predictive Intelligence Dashboard</div>
+                                    <div class="future-subtitle">Forecasts calculated dynamically from your live Salesforce data · Auto-updates when current data changes</div>
+                                </div>
+                            </div>
+                            <!-- Horizon toggle -->
+                            <div class="horizon-toggle">
+                                <button class={horizon6BtnClass}  data-horizon="6m"  onclick={handleHorizonChange}>6 Months</button>
+                                <button class={horizon12BtnClass} data-horizon="12m" onclick={handleHorizonChange}>12 Months</button>
+                            </div>
+                        </div>
+
+                        <!-- ── AI Revenue Insight Banner ── -->
+                        <template if:true={forecastKpiInsight}>
+                            <div class="revenue-insight-banner">
+                                <lightning-icon icon-name="utility:einstein" size="x-small"></lightning-icon>
+                                <span>{forecastKpiInsight}</span>
+                                <span class="insight-refresh">Last updated via AI Flow</span>
+                            </div>
+                        </template>
+
+                        <!-- ── Revenue Forecast KPI Cards ── -->
+                        <div class="section-label" style="margin-top:16px">
+                            <lightning-icon icon-name="utility:moneybag" size="xx-small"></lightning-icon>
+                            AI Revenue Forecast — Live from Patient Bills
+                        </div>
+                        <div class="revenue-kpi-row">
+                            <div class="rev-kpi-card rev-blue">
+                                <div class="rev-kpi-label">Total Revenue (So Far)</div>
+                                <div class="rev-kpi-value">{forecastKpiTotal}</div>
+                                <div class="rev-kpi-sub">Actual billed amount</div>
+                            </div>
+                            <div class="rev-kpi-card rev-teal">
+                                <div class="rev-kpi-label">Avg Monthly Revenue</div>
+                                <div class="rev-kpi-value">{forecastKpiAvg}</div>
+                                <div class="rev-kpi-sub">Per month average</div>
+                            </div>
+                            <div class="rev-kpi-card rev-purple">
+                                <div class="rev-kpi-label">Projected Full Year</div>
+                                <div class="rev-kpi-value">{forecastKpiProjected}</div>
+                                <div class="rev-kpi-sub">AI projected annual</div>
+                            </div>
+                            <div class="rev-kpi-card rev-green">
+                                <div class="rev-kpi-label">Growth Rate</div>
+                                <div class="rev-kpi-value">{forecastKpiGrowth}</div>
+                                <div class="rev-kpi-sub">{forecastKpiTrend}</div>
+                            </div>
+                        </div>
+
+                        <!-- ── 5-Year Forecast Chart ── -->
+                        <div class="section-label" style="margin-top:16px">
+                            <lightning-icon icon-name="utility:chart" size="xx-small"></lightning-icon>
+                            5-Year Revenue Forecast Chart
+                        </div>
+                        <div class="sf-card">
+                            <div class="sf-card-hdr">
+                                <span class="card-title">Revenue Prediction — Next Years</span>
+                                <!-- Year filter buttons -->
+                                <div class="forecast-yr-btns">
+                                    <button class={forecastYear1Class} data-years="1" onclick={handleForecastYearFilter}>1Y</button>
+                                    <button class={forecastYear2Class} data-years="2" onclick={handleForecastYearFilter}>2Y</button>
+                                    <button class={forecastYear3Class} data-years="3" onclick={handleForecastYearFilter}>3Y</button>
+                                    <button class={forecastYear4Class} data-years="4" onclick={handleForecastYearFilter}>4Y</button>
+                                    <button class={forecastYear5Class} data-years="5" onclick={handleForecastYearFilter}>5Y</button>
+                                </div>
+                                <span class="badge-pill bp-blue">Trading Chart</span>
+                            </div>
+                            <div class="sf-card-body">
+                                <div class="chart-container chart-tall">
+                                    <canvas class="chart-canvas" lwc:ref="revenueForecastChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ── Per-Year Forecast Cards ── -->
+                        <div class="section-label" style="margin-top:16px">
+                            <lightning-icon icon-name="utility:einstein" size="xx-small"></lightning-icon>
+                            Year-by-Year Breakdown
+                        </div>
+                        <div class="forecast-year-cards">
+                            <template for:each={filteredForecast} for:item="f">
+                                <div key={f.year} class="forecast-yr-card">
+                                    <div class="fyr-year">{f.year}</div>
+                                    <div class="fyr-revenue">{f.revenue}</div>
+                                    <div class="fyr-splits">
+                                        <span>Pharmacy</span>
+                                        <span>{f.pharmacy}</span>
+                                    </div>
+                                    <div class="fyr-splits">
+                                        <span>Consultation</span>
+                                        <span>{f.consultation}</span>
+                                    </div>
+                                    <div class="fyr-confidence">{f.confidence}</div>
+                                </div>
+                            </template>
+                        </div>
+                        <!-- ── Monthly Deviation Chart ── -->
+                        <div class="section-label" style="margin-top:16px">
+                            <lightning-icon icon-name="utility:chart" size="xx-small"></lightning-icon>
+                            Monthly Profit / Loss Deviation — Select Year
+                        </div>
+                        <div class="sf-card">
+                            <div class="sf-card-hdr">
+                                <span class="card-title">
+                                    Monthly Deviation for {selectedForecastYear}
+                                </span>
+                                <!-- Year selector buttons -->
+                                <div class="forecast-yr-btns">
+                                    <template for:each={forecastData.forecast} for:item="f">
+                                        <button 
+                                            key={f.year} 
+                                            class="forecast-yr-btn"
+                                            data-year={f.year}
+                                            onclick={handleYearSelect}>
+                                            {f.year}
+                                        </button>
+                                    </template>
+                                </div>
+                                <span class="badge-pill bp-blue">Deviation Chart</span>
+                            </div>
+                            <!-- Deviation summary row -->
+                            <div class="deviation-summary">
+                                <div class="dev-item dev-base">
+                                    <span class="dev-dot" style="background:#0070d2"></span>
+                                    Base Prediction
+                                </div>
+                                <div class="dev-item dev-profit">
+                                    <span class="dev-dot" style="background:#27ae60"></span>
+                                    Profit Scenario (+15%)
+                                </div>
+                                <div class="dev-item dev-loss">
+                                    <span class="dev-dot" style="background:#e74c3c"></span>
+                                    Loss Scenario (-15%)
+                                </div>
+                            </div>
+                            <div class="sf-card-body">
+                                <div class="chart-container chart-tall">
+                                    <canvas class="chart-canvas" lwc:ref="deviationChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- ── 4 KPI forecast cards ── -->
+                        <div class="future-kpi-grid">
+
+                            <!-- Revenue forecast -->
+                            <div class="future-kpi-card fkc-blue">
+                                <div class="fkc-icon">
+                                    <lightning-icon icon-name="utility:moneybag" size="large" alternative-text="revenue"></lightning-icon>
+                                </div>
+                                <div class="fkc-label">Revenue Forecast</div>
+                                <div class="fkc-horizon">{horizonLabel}</div>
+                                <div class="fkc-value">{fRevTotal}</div>
+                                <div class="fkc-growth">
+                                    <lightning-icon icon-name="utility:arrowup" size="xx-small" alternative-text="growth"></lightning-icon>
+                                    {fGrowthRev} growth rate
+                                </div>
+                            </div>
+
+                            <!-- Patient forecast -->
+                            <div class="future-kpi-card fkc-green">
+                                <div class="fkc-icon">
+                                    <lightning-icon icon-name="utility:people" size="large" alternative-text="patients"></lightning-icon>
+                                </div>
+                                <div class="fkc-label">New Patient Registrations</div>
+                                <div class="fkc-horizon">{horizonLabel}</div>
+                                <div class="fkc-value">{fPatTotal}</div>
+                                <div class="fkc-growth">
+                                    <lightning-icon icon-name="utility:arrowup" size="xx-small" alternative-text="growth"></lightning-icon>
+                                    {fGrowthPat} growth rate
+                                </div>
+                            </div>
+
+                            <!-- Appointment forecast -->
+                            <div class="future-kpi-card fkc-amber">
+                                <div class="fkc-icon">
+                                    <lightning-icon icon-name="utility:event" size="large" alternative-text="appt"></lightning-icon>
+                                </div>
+                                <div class="fkc-label">Total Appointments</div>
+                                <div class="fkc-horizon">{horizonLabel}</div>
+                                <div class="fkc-value">{fApptTotal}</div>
+                                <div class="fkc-growth">
+                                    <lightning-icon icon-name="utility:arrowup" size="xx-small" alternative-text="growth"></lightning-icon>
+                                    {fGrowthAppt} growth rate
+                                </div>
+                            </div>
+
+                            <!-- Doctor recommendation -->
+                            <div class="future-kpi-card fkc-purple">
+                                <div class="fkc-icon">
+                                    <lightning-icon icon-name="utility:user" size="large" alternative-text="doctors"></lightning-icon>
+                                </div>
+                                <div class="fkc-label">Recommended Doctors</div>
+                                <div class="fkc-horizon">By end of forecast period</div>
+                                <div class="fkc-value">{recommendedDoctors}</div>
+                                <div class="fkc-growth">
+                                    <lightning-icon icon-name="utility:info" size="xx-small" alternative-text="info"></lightning-icon>
+                                    Based on projected demand
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- ── Charts row 1: Revenue + Patients ── -->
+                        <div class="chart-row" style="margin-top:16px">
+                            <div class="sf-card">
+                                <div class="sf-card-hdr">
+                                    <span class="card-title">Revenue Forecast — {horizonLabel}</span>
+                                    <span class="badge-pill bp-blue">Line</span>
+                                </div>
+                                <div class="sf-card-body">
+                                    <div class="chart-container chart-tall">
+                                        <canvas class="chart-canvas" lwc:ref="futureRevenueChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sf-card">
+                                <div class="sf-card-hdr">
+                                    <span class="card-title">Patient Growth Forecast — {horizonLabel}</span>
+                                    <span class="badge-pill bp-green">Line</span>
+                                </div>
+                                <div class="sf-card-body">
+                                    <div class="chart-container chart-tall">
+                                        <canvas class="chart-canvas" lwc:ref="futurePatientChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ── Charts row 2: Appointments + Disease ── -->
+                        <div class="chart-row" style="margin-top:14px">
+                            <div class="sf-card">
+                                <div class="sf-card-hdr">
+                                    <span class="card-title">Appointment Forecast — {horizonLabel}</span>
+                                    <span class="badge-pill bp-orange">Bar</span>
+                                </div>
+                                <div class="sf-card-body">
+                                    <div class="chart-container chart-tall">
+                                        <canvas class="chart-canvas" lwc:ref="futureAppointmentChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sf-card">
+                                <div class="sf-card-hdr">
+                                    <span class="card-title">Disease Trend Forecast — Current vs {horizonLabel}</span>
+                                    <span class="badge-pill bp-blue">Grouped Bar</span>
+                                </div>
+                                <div class="sf-card-body">
+                                    <div class="chart-container chart-tall">
+                                        <canvas class="chart-canvas" lwc:ref="futureDiseaseChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ── Disease projection table ── -->
+                        <div class="section-label" style="margin-top:16px">
+                            <lightning-icon icon-name="utility:table" size="xx-small" alternative-text="table"></lightning-icon>
+                            Disease Projection Breakdown — {horizonLabel}
+                        </div>
+                        <div class="sf-card">
+                            <div class="sf-card-hdr">
+                                <span class="card-title">Top Conditions — Current vs Forecasted Cases</span>
+                                <span class="badge-pill bp-purple">Predictive</span>
+                            </div>
+                            <div class="sf-card-body">
+                                <template if:true={hasDiseaseRows}>
+                                    <table class="future-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Condition</th>
+                                                <th>Current Cases</th>
+                                                <th>Forecasted Cases</th>
+                                                <th>Monthly Growth</th>
+                                                <th>Trend</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={futureDiseaseRows} for:item="row">
+                                                <tr key={row.id}>
+                                                    <td class="disease-name">{row.condition}</td>
+                                                    <td>{row.current}</td>
+                                                    <td class="forecast-val">{row.forecast}</td>
+                                                    <td>{row.growthRate}</td>
+                                                    <td><span class={row.trendClass}>{row.trend}</span></td>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- ── Einstein insights ── -->
+                        <div class="section-label" style="margin-top:16px">
+                            <lightning-icon icon-name="utility:einstein" size="xx-small" alternative-text="insights"></lightning-icon>
+                            Einstein AI Insights
+                        </div>
+                        <div class="sf-card">
+                            <div class="sf-card-hdr">
+                                <span class="card-title">Actionable Recommendations</span>
+                                <span class="badge-pill bp-purple">Auto-generated</span>
+                            </div>
+                            <div class="sf-card-body">
+                                <template if:true={hasFutureInsights}>
+                                    <ul class="insight-list">
+                                        <template for:each={futureInsights} for:item="insight">
+                                            <li key={insight} class="insight-item">{insight}</li>
+                                        </template>
+                                    </ul>
+                                </template>
+                            </div>
+                        </div>
+
+                    </template><!-- /if:false futureLoading -->
+
+                </template><!-- Future Analytics ends here -->
+
+            </template>
+        </div><!-- /sf-body -->
+
+        <!-- ===== FOOTER ===== -->
+        <div class="sf-footer">
+          
+        </div>
+
+        <!-- ===== TOAST ===== -->
+        <template if:true={showToast}>
+            <div class={toastClass}>
+                <lightning-icon icon-name={toastIcon} size="small" alternative-text="toast"></lightning-icon>
+                <span>{toastMessage}</span>
+            </div>
+        </template>
+
+        <!-- ===== AGENT FAB ===== -->
+        <div class="agent-fab" onclick={toggleAgentPanel}>
+            <lightning-icon icon-name="utility:einstein" size="small" alternative-text="Agent"></lightning-icon>
+            <template if:true={hasAgentUnread}>
+                <span class="agent-fab-badge">{agentUnread}</span>
+            </template>
+        </div>
+
+        <!-- ===== AGENT CHAT PANEL ===== -->
+        <template if:true={showAgentPanel}>
+            <div class="agent-overlay" onclick={closeAgentPanel}></div>
+            <div class="agent-panel">
+                <!-- Header -->
+                <div class="agent-panel-hdr">
+                    <div class="agent-hdr-left">
+                        <div class="agent-avatar-wrap">
+                            <lightning-icon icon-name="utility:einstein" size="small" alternative-text="Agent"></lightning-icon>
+                            <span class="agent-online-dot"></span>
+                        </div>
+                        <div class="agent-hdr-info">
+                            <div class="agent-hdr-name">CarePoint Analytics Agent</div>
+                            <div class="agent-hdr-status">● Online — Agentforce</div>
+                        </div>
+                    </div>
+                    <button class="agent-close-btn" onclick={closeAgentPanel}>
+                        <lightning-icon icon-name="utility:close" size="xx-small" alternative-text="Close"></lightning-icon>
+                    </button>
+                </div>
+
+                <!-- Messages -->
+                <div class="agent-messages" lwc:ref="agentMessages">
+                    <template for:each={agentConversation} for:item="msg">
+                        <div key={msg.id} class={msg.cssClass}>
+                            <template if:true={msg.isBot}>
+                                <div class="bot-avatar-sm">
+                                    <lightning-icon icon-name="utility:einstein" size="xx-small" alternative-text="bot"></lightning-icon>
+                                </div>
+                            </template>
+                            <div class="msg-bubble">
+                                <p class="msg-text">{msg.text}</p>
+                                <span class="msg-time">{msg.time}</span>
+                            </div>
+                        </div>
+                    </template>
+                    <template if:true={agentThinking}>
+                        <div class="agent-msg bot-msg">
+                            <div class="bot-avatar-sm">
+                                <lightning-icon icon-name="utility:einstein" size="xx-small" alternative-text="bot"></lightning-icon>
+                            </div>
+                            <div class="msg-bubble thinking-bubble">
+                                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Quick Chips -->
+                <div class="agent-chips">
+                    <template for:each={quickChips} for:item="chip">
+                        <button key={chip.id} class="chip-btn" data-msg={chip.msg} onclick={handleChipClick} disabled={agentThinking}>
+                            {chip.label}
+                        </button>
+                    </template>
+                </div>
+
+                <!-- Input -->
+                <div class="agent-input-row">
+                    <input type="text" class="agent-input"
+                           placeholder="Ask about KPIs, revenue, patients…"
+                           value={agentInputValue}
+                           onchange={handleAgentInputChange}
+                           onkeydown={handleAgentKeydown}
+                           disabled={agentThinking} />
+                    <button class="agent-send-btn" onclick={sendAgentMessage} disabled={agentThinking}>
+                        <lightning-icon icon-name="utility:send" size="xx-small" alternative-text="Send"></lightning-icon>
+                    </button>
+                </div>
+            </div>
+        </template>
+
+    </div><!-- /sf-wrap -->
+</template>

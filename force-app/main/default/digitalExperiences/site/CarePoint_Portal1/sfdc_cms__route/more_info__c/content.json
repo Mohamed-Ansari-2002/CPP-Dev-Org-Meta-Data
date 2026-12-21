@@ -1,0 +1,12 @@
+{
+  "type" : "sfdc_cms__route",
+  "title" : "More Info",
+  "contentBody" : {
+    "activeViewId" : "More_Info",
+    "configurationTags" : [ ],
+    "pageAccess" : "UseParent",
+    "routeType" : "custom-more-info",
+    "urlPrefix" : "more-info"
+  },
+  "urlName" : "more-info"
+}

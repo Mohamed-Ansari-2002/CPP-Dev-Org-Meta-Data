@@ -1,0 +1,67 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "About Us",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "componentSpacerSize" : "",
+            "layoutDirectionDesktop" : "row",
+            "layoutDirectionMobile" : "column",
+            "layoutDirectionTablet" : "column",
+            "maxContentWidth" : "",
+            "sectionColumnGutterWidth" : "",
+            "sectionConfig" : "{\"UUID\":\"df7988c9-e1a6-4dcc-8234-32130f7de1ed\",\"columns\":[{\"UUID\":\"5c9a2a51-de4b-451c-98e6-c24e626308bf\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":[]}]}",
+            "sectionMinHeight" : "",
+            "sectionVerticalAlign" : "flex-start"
+          },
+          "children" : [ {
+            "children" : [ {
+              "attributes" : { },
+              "definition" : "c:carePointAboutUs",
+              "id" : "289107fa-1a68-436b-b4bf-8c51224f98b6",
+              "type" : "component"
+            } ],
+            "id" : "5c9a2a51-de4b-451c-98e6-c24e626308bf",
+            "name" : "col1",
+            "title" : "Column 1",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "df7988c9-e1a6-4dcc-8234-32130f7de1ed",
+          "type" : "component"
+        } ],
+        "id" : "ac8fb769-5d53-440c-aafc-86ac523e623c",
+        "name" : "content",
+        "title" : "Content",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "customHeadTags" : "",
+            "description" : "",
+            "pageTitle" : "About Us",
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "ba70d2d4-a83b-4cb4-95a5-3d5d0c0f1130",
+          "type" : "component"
+        } ],
+        "id" : "7edbe076-f243-4f33-b49e-b934c36772e4",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:sldsFlexibleLayout",
+      "id" : "18cfa1e3-8ba1-425b-ac77-c70413b63bed",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "Inner",
+    "viewType" : "custom-about-us"
+  },
+  "urlName" : "about-us"
+}

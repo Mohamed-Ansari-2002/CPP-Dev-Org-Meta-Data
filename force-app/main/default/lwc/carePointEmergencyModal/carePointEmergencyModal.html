@@ -1,0 +1,127 @@
+<template>
+    <div class="modal-backdrop fade-in">
+        <div class="modal-container slide-down emergency-modal">
+            <button class="modal-close" onclick={closeModal}>&times;</button>
+            
+            <template if:false={isEmergencySubmitted}>
+                <div class="emergency-header">
+                    <span class="pulse-icon">
+                        <lightning-icon icon-name="utility:alert" variant="error" size="medium"></lightning-icon>
+                    </span>
+                    <h2 class="modal-title">Request Ambulance</h2>
+                    <p class="modal-desc">Please provide exact details for immediate dispatch.</p>
+                </div>
+
+                <div class="input-group text-left">
+                    <div class="location-header-row">
+                        <label>Exact Location / Landmark</label>
+
+                        <template if:true={isManualMode}>
+                            <button class="detect-btn" onclick={detectLocation} disabled={isLocating}>
+                                <template if:false={isLocating}>
+                                    <lightning-icon icon-name="utility:checkin" size="xx-small"></lightning-icon>
+                                    Auto-Detect
+                                </template>
+                                <template if:true={isLocating}>
+                                    <div class="spinner-mini"></div>
+                                    Locating...
+                                </template>
+                            </button>
+                        </template>
+
+                        <template if:false={isManualMode}>
+                            <button class="detect-btn" onclick={switchToManual}>
+                                <lightning-icon icon-name="utility:edit" size="xx-small"></lightning-icon>
+                                Enter Manually
+                            </button>
+                        </template>
+                    </div>
+
+                    <template if:true={isManualMode}>
+                        <textarea
+                            class="custom-input address-input"
+                            rows="3"
+                            data-field="emgLocation"
+                            onchange={handleEmgChange}
+                            placeholder="E.g., 123 Main St, near the central park...">
+                        </textarea>
+                    </template>
+
+                    <template if:false={isManualMode}>
+                        <template if:true={isLocating}>
+                            <div class="locating-indicator">
+                                <div class="spinner-mini"></div>
+                                <span>Detecting your location...</span>
+                            </div>
+                        </template>
+
+                        <template if:true={showMap}>
+                            <div class="map-container fade-in">
+                                <lightning-map
+                                    map-markers={mapMarkers}
+                                    zoom-level={zoomLevel}
+                                    center={mapCenter}
+                                    options={mapOptions}>
+                                </lightning-map>
+                            </div>
+                            <div class="detected-address-box">
+                                <lightning-icon icon-name="utility:location" size="xx-small"></lightning-icon>
+                                <span>{emgLocation}</span>
+                            </div>
+                        </template>
+                    </template>
+                </div>
+
+                <div class="input-group text-left">
+                    <label>Your Phone Number</label>
+                    <input
+                        type="tel"
+                        class="custom-input"
+                        value={emgPhone}
+                        data-field="emgPhone"
+                        oninput={handlePhoneChange}
+                        placeholder="Enter your contact number">
+                    
+                    <template if:true={phoneError}>
+                        <p class="inline-error-text">{phoneError}</p>
+                    </template>
+                </div>
+
+                <template if:true={emgError}>
+                    <div class="error-alert">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="alert-icon">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        <span>{emgError}</span>
+                    </div>
+                </template>
+
+                <button class="emergency-dispatch-btn" onclick={submitEmergency} disabled={isSubmitDisabled}>
+                    {dispatchBtnText}
+                </button>
+            </template>
+
+            <template if:true={isEmergencySubmitted}>
+                <div class="emergency-success">
+                    <div class="success-circle">
+                        <lightning-icon icon-name="utility:success" variant="success" size="large"></lightning-icon>
+                    </div>
+                    <h2 class="modal-title">Ambulance Dispatched</h2>
+                    <p class="modal-desc">Request ID: <span class="request-id-badge">{emgRequestId}</span></p>
+                    <p class="modal-desc">Help is on the way. Stay calm and keep your phone nearby.</p>
+                    <div class="call-action-box">
+                        <p>Need to speak with the dispatch center immediately?</p>
+                        <a href="tel:+18005559999" class="call-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            Call Dispatch Now
+                        </a>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

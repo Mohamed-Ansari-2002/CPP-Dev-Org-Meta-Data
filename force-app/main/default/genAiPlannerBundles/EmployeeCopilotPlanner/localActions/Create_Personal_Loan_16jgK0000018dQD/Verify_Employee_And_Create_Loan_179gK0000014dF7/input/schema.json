@@ -1,0 +1,56 @@
+{
+  "required" : [ "employeeId", "employeeName", "employerName", "employmentType", "loanAmount", "salaryAmount", "tenureMonths" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "employeeId" : {
+      "title" : "employeeId",
+      "description" : "Get the employee unique id from the user",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "employeeName" : {
+      "title" : "employeeName",
+      "description" : "ask and collect the employee name if the employee is does not exist which means new employee.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "employerName" : {
+      "title" : "employerName",
+      "description" : "ask and collect the employer name if the employee is does not exist which means new employee.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "employmentType" : {
+      "title" : "employmentType",
+      "description" : "ask and collect the employment Type if the employee is does not exist which means new employee, like ask either \"Business\" or \"Salaried\" picklist values.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "loanAmount" : {
+      "title" : "loanAmount",
+      "description" : "Ask and collect the Require Loan Amount from the user",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "salaryAmount" : {
+      "title" : "salaryAmount",
+      "description" : "Ask and Collect the monthly salary from the user",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "tenureMonths" : {
+      "title" : "tenureMonths",
+      "description" : "ask and get the how many months they need to repay the loan amount which is tenure months.",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

@@ -1,0 +1,70 @@
+<template>
+    <template lwc:if={isResolvingSession}>
+        <div class="session-loading">
+            <span class="session-spinner" aria-hidden="true"></span>
+            <p>Resolving session…</p>
+        </div>
+    </template>
+
+    <template lwc:else>
+        <div class="app-shell">
+            <c-doctor-header-bar
+                doctor-name={doctorName}
+                availability-status={availabilityStatus}
+                can-edit-availability
+                last-synced-seconds={lastSyncedSeconds}
+                onstatuschange={handleStatusChange}
+                onsignout={handleSignOut}
+            ></c-doctor-header-bar>
+
+            <template lwc:if={isListView}>
+                <c-appointment-tab-nav
+                    active-tab={activeTab}
+                    queue-count={queueAppointments.length}
+                    completed-count={completedAppointments.length}
+                    ontabchange={handleTabChange}
+                ></c-appointment-tab-nav>
+
+                <main class="main-area">
+                    <template lwc:if={isQueueTab}>
+                        <c-appointment-queue-list
+                            appointments={queueAppointments}
+                            is-loading={isLoadingQueue}
+                            onappointmentopen={handleAppointmentOpen}
+                        ></c-appointment-queue-list>
+                    </template>
+                    <template lwc:else>
+                        <c-completed-appointment-list
+                            appointments={completedAppointments}
+                            is-loading={isLoadingCompleted}
+                            onhistoryopen={handleHistoryOpen}
+                        ></c-completed-appointment-list>
+                    </template>
+                </main>
+            </template>
+
+            <template lwc:elseif={isWorkspaceView}>
+                <main class="main-area">
+                    <c-patient-workspace
+                        appointment-id={selectedAppointmentId}
+                        patient-id={selectedPatientId}
+                        onclose={handleWorkspaceClose}
+                        oncompleted={handleCompleted}
+                        onnotify={handleNotify}
+                    ></c-patient-workspace>
+                </main>
+            </template>
+
+            <template lwc:elseif={isHistoryView}>
+                <main class="main-area">
+                    <c-medical-history-view
+                        patient-id={historyPatientId}
+                        onclose={handleHistoryClose}
+                    ></c-medical-history-view>
+                </main>
+            </template>
+
+            <c-toast-stack toasts={toasts} ondismiss={handleDismissToast}></c-toast-stack>
+        </div>
+    </template>
+</template>

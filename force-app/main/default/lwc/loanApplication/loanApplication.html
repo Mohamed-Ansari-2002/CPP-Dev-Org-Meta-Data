@@ -1,0 +1,64 @@
+<template>
+    <div class="app-wrapper">
+        <div class="loan-card fade-in">
+            <header class="card-header">
+                <div class="logo-circle">
+                    <lightning-icon icon-name="utility:moneybag" variant="inverse" size="small"></lightning-icon>
+                </div>
+                <h1>SwiftLoan <span class="accent-text">Portal</span></h1>
+            </header>
+
+            <div class="progress-container">
+                <div class="progress-bar" style={progressStyle}></div>
+            </div>
+
+            <template if:true={isStepOne}>
+                <div class="step-content slide-up">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter your name" value={formData.name}>
+                    </div>
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="name@company.com" value={formData.email}>
+                    </div>
+                </div>
+            </template>
+
+            <template if:true={isStepTwo}>
+                <div class="step-content slide-up">
+                    <div class="amount-display">
+                        <span class="currency">$</span>
+                        <span class="amount-val">{formData.amount}</span>
+                    </div>
+                    <input type="range" min="500" max="25000" step="100"
+                           class="modern-slider" value={formData.amount} oninput={handleAmountChange}>
+                    <div class="slider-labels">
+                        <span>Min: $500</span>
+                        <span>Max: $25,000</span>
+                    </div>
+                </div>
+            </template>
+
+            <template if:true={isStepThree}>
+                <div class="step-content slide-up success-state">
+                    <div class="checkmark">✓</div>
+                    <h2>Almost there!</h2>
+                    <p>Agentforce is reviewing your <strong>${formData.amount}</strong> request.</p>
+                </div>
+            </template>
+
+            <footer class="card-footer">
+                <template if:false={isFirstStep}>
+                    <button class="btn-secondary fade-in" onclick={handleBack}>
+            Back
+        </button>
+                </template>
+
+                <button class="btn-primary" onclick={handleNext}>
+        {buttonLabel}
+    </button>
+            </footer>
+        </div>
+    </div>
+</template>

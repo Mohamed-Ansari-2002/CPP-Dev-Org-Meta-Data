@@ -1,0 +1,174 @@
+<template>
+    <div class="auth-wrapper fade-in">
+        <div class="auth-card signup-card">
+            
+            <div class="card-header">
+                <h2 class="auth-title">Create Account</h2>
+                <template if:false={successMsg}>
+                    <p class="auth-subtitle">Register to receive your unique CarePoint Patient ID.</p>
+                </template>
+            </div>
+
+            <template if:false={successMsg}>
+                
+                <div class="step-indicator-wrapper">
+                    <template if:true={isStepOne}>
+                        <div class="step-text">Step 1 of 3 <span class="step-title">- Personal Information</span></div>
+                        <div class="progress-track"><div class="progress-fill step-1"></div></div>
+                    </template>
+                    <template if:true={isStepTwo}>
+                        <div class="step-text">Step 2 of 3 <span class="step-title">- Contact Details</span></div>
+                        <div class="progress-track"><div class="progress-fill step-2"></div></div>
+                    </template>
+                    <template if:true={isStepThree}>
+                        <div class="step-text">Step 3 of 3 <span class="step-title">- Security Setup</span></div>
+                        <div class="progress-track"><div class="progress-fill step-3"></div></div>
+                    </template>
+                </div>
+
+                <div class="form-grid">
+
+                    <template if:true={isStepOne}>
+                        <div class="input-group">
+                            <label>First Name <span class="required-mark">*</span></label>
+                            <input type="text" data-field="First_Name__c" class="custom-input" value={patientData.First_Name__c} oninput={handleChange} />
+                        </div>
+                        <div class="input-group">
+                            <label>Last Name <span class="required-mark">*</span></label>
+                            <input type="text" data-field="Last_Name__c" class="custom-input" value={patientData.Last_Name__c} oninput={handleChange} />
+                        </div>
+                        <div class="input-group">
+                            <label>Gender <span class="required-mark">*</span></label>
+                            <div class="select-wrapper">
+                                <select data-field="Gender__c" class="custom-input" value={patientData.Gender__c} onchange={handleChange}>
+                                    <option value="" disabled hidden>Select gender...</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Date of Birth <span class="required-mark">*</span></label>
+                            <input type="date" data-field="Date_of_Birth__c" class="custom-input" value={patientData.Date_of_Birth__c} oninput={handleChange} />
+                        </div>
+
+                        <div class="input-group">
+                            <label>Blood Group</label>
+                            <div class="select-wrapper">
+                                <select data-field="Blood_Group__c" class="custom-input" value={patientData.Blood_Group__c} onchange={handleChange}>
+                                    <option value="" disabled hidden>Select blood group...</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                    <option value="Unknown">Unknown</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        
+
+                        <div class="input-group full-width">
+                            <label>Full Address</label>
+                            <textarea data-field="Address__c" class="custom-input address-input" rows="2" value={patientData.Address__c} oninput={handleChange} placeholder="Street address, city, state, and zip code..."></textarea>
+                        </div>
+                    </template>
+
+                    <template if:true={isStepTwo}>
+                        <div class="input-group full-width">
+                            <label>Email Address <span class="required-mark">*</span></label>
+                            <input type="email" data-field="Email__c" class="custom-input" value={patientData.Email__c} oninput={handleChange} placeholder="name@example.com" />
+                        </div>
+                        <div class="input-group full-width">
+                            <label>Phone Number <span class="required-mark">*</span></label>
+                            <input type="tel" data-field="Phone__c" class="custom-input" value={patientData.Phone__c} oninput={handlePhoneChange} maxlength="10" placeholder="e.g., 9876543210"/>
+                            <template if:true={phoneError}>
+                                <p class="inline-error-text">{phoneError}</p>
+                            </template>
+                        </div>
+                        <div class="input-group full-width">
+                            <label>Emergency Contact</label>
+                            <input type="tel" data-field="Emergency_Contact__c" class="custom-input" value={patientData.Emergency_Contact__c} oninput={handleEmergencyPhoneChange} maxlength="10" placeholder="e.g., 9876543210"/>
+                                <template if:true={emergencyPhoneError}>
+                                    <p class="inline-error-text">{emergencyPhoneError}</p>
+                                </template>
+                        </div>
+
+                    </template>
+
+                    <template if:true={isStepThree}>
+                        <div class="input-group full-width">
+                            <label>Create Username <span class="required-mark">*</span></label>
+                            <input type="text" data-auth="username" class="custom-input" value={username} placeholder="Choose a unique username" oninput={handleUsernameChange} required />
+                        </div>
+
+                        <div class="input-group full-width">
+                            <label>Password <span class="required-mark">*</span></label>
+                            <input type="password" data-auth="password" class="custom-input" value={password} placeholder="Minimum 8 characters" oninput={handlePasswordCheck} required />
+                            <div class="strength-meter-container">
+                                <div class={strengthBarClass}></div>
+                            </div>
+                            <p class={strengthTextClass}>{passwordStrengthText}</p>
+                        </div>
+
+                        <div class="input-group full-width">
+                            <label>Confirm Password <span class="required-mark">*</span></label>
+                            <input type="password" data-auth="confirm" class="custom-input" value={confirmPassword} placeholder="Re-enter your password" oninput={handleConfirmPasswordCheck} required />
+                            <template if:true={passwordMatchError}>
+                                <p class="inline-error-text">{passwordMatchError}</p>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+
+                <template if:true={errorMsg}>
+                    <div class="error-alert">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="alert-icon"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        <span>{errorMsg}</span>
+                    </div>
+                </template>
+
+                <div class="action-footer">
+                    <template if:true={isStepOne}>
+                        <button class="primary-btn btn-block" onclick={goToStepTwo}>Continue to Details</button>
+                    </template>
+
+                    <template if:true={isStepTwo}>
+                        <button class="secondary-btn" onclick={goToStepOne}>Back</button>
+                        <button class="primary-btn" onclick={goToStepThree} disabled={isCheckingEmail}>{stepTwoBtnText}</button>
+                    </template>
+
+                    <template if:true={isStepThree}>
+                        <button class="secondary-btn" onclick={goToStepTwoBack}>Back</button>
+                        <button class="primary-btn" onclick={handleSignup} disabled={isLoading}>{buttonText}</button>
+                    </template>
+                </div>
+
+                <div class="auth-divider"></div>
+                <p class="switch-auth">Already have an account? <a onclick={goLogin}>Log in</a></p>
+            </template>
+
+            <template if:true={successMsg}>
+                <div class="success-box pop-in">
+                    <div class="success-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                            <polyline points="22 4 12 14.01 9 11.01" />
+                        </svg>
+                    </div>
+                    <h3>Registration Complete</h3>
+                    <p class="success-desc">Your account has been securely created. Your unique Patient ID is:</p>
+                    <div class="patient-id-display">{newPatientId}</div>
+                    <p class="success-subtext">Please save this ID in a secure location.</p>
+                </div>
+                <button class="primary-btn btn-block" onclick={goLogin}>Proceed to Portal</button>
+            </template>
+
+        </div>
+    </div>
+</template>

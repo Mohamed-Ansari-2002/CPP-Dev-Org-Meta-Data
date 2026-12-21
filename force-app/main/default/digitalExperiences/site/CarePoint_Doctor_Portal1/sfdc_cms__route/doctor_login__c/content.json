@@ -1,0 +1,12 @@
+{
+  "type" : "sfdc_cms__route",
+  "title" : "Doctor Login",
+  "contentBody" : {
+    "activeViewId" : "Doctor_Login",
+    "configurationTags" : [ ],
+    "pageAccess" : "UseParent",
+    "routeType" : "custom-doctor-login",
+    "urlPrefix" : "doctor-login"
+  },
+  "urlName" : "doctor-login"
+}

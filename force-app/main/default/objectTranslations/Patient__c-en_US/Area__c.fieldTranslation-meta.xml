@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Area --></label>
+    <name>Area__c</name>
+    <picklistValues>
+        <masterLabel>Adyar</masterLabel>
+        <translation><!-- Adyar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Anna Nagar</masterLabel>
+        <translation><!-- Anna Nagar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Chrompet</masterLabel>
+        <translation><!-- Chrompet --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Guindy</masterLabel>
+        <translation><!-- Guindy --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Medavakkam</masterLabel>
+        <translation><!-- Medavakkam --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>OMR</masterLabel>
+        <translation><!-- OMR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Porur</masterLabel>
+        <translation><!-- Porur --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>T Nagar</masterLabel>
+        <translation><!-- T Nagar --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tambaram</masterLabel>
+        <translation><!-- Tambaram --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Velachery</masterLabel>
+        <translation><!-- Velachery --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

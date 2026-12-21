@@ -1,0 +1,24 @@
+<template>
+    <lightning-card title="Simple Calculator" icon-name="utility:add">
+
+        <lightning-button-group slot="actions">
+            <lightning-button variant="neutral" label="Addition" onclick={add}></lightning-button>
+            <lightning-button variant="neutral" label="Subtraction" onclick={sub}></lightning-button>
+            <lightning-button variant="neutral" label="Multiplication" onclick={mult}></lightning-button>
+            <lightning-button variant="neutral" label="Division" onclick={div}></lightning-button>
+        </lightning-button-group>
+
+        <div class="slds-box slds-theme_shade">
+            <lightning-input onblur={handleFirstNumberBlur} type="number" label="First Number" value={firstNumber}>
+            </lightning-input>
+            <lightning-input onblur={handleSecondNumberBlur} type="number" label="Second Number" value={secondNumber}>
+            </lightning-input>
+        </div>
+
+        <template lwc:if={hasValue}> 
+            <div class="slds-box slds-theme_shade">
+                Result: <lightning-badge class="slds-theme_success" label={result}></lightning-badge>
+            </div>
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,16 @@
+<apex:page standardController="Contact" extensions="ContactPageController" >
+    <apex:form >
+        <apex:pageBlock title="New Contact">
+            <apex:pageBlockButtons >
+                <apex:commandButton value="Next" action="{!moveToPage4}" />
+                <apex:commandButton value="Previous" action="{!moveToPage2}" />
+            </apex:pageBlockButtons>
+            
+            <apex:pageBlockSection title="Additional Information">
+                <apex:inputField value="{! Contact.Languages__c}" />
+                <apex:inputField value="{! Contact.Level__c}" />
+            </apex:pageBlockSection>
+            
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>a9d0YIhtpUvH8IS3WzLVQiAQ4UNyeThq0QgTniwh7qU=_1</activeVersionIdentifier>
+    <developerName>Predict_Future_Trends</developerName>
+    <masterLabel>Predict Future Trends</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are a backend predictive analytics engine for a healthcare dashboard. Analyze the following historical patient records: {!$Input:HistoricalData}
+CRITICAL RULES:
+You do not converse, greet, or explain your reasoning.
+You must output STRICTLY in a JSON array format.
+Forecast the case volume for the next 4 weeks.
+Your output must exactly match this format: [{&quot;label&quot;:&quot;Week 1&quot;, &quot;value&quot;:10}, {&quot;label&quot;:&quot;Week 2&quot;, &quot;value&quot;:14}]
+If you cannot make a prediction, output [{&quot;label&quot;:&quot;Error&quot;, &quot;value&quot;:0}].
+
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>HistoricalData</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>HistoricalData</masterLabel>
+            <referenceName>Input:HistoricalData</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>a9d0YIhtpUvH8IS3WzLVQiAQ4UNyeThq0QgTniwh7qU=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

@@ -1,0 +1,19 @@
+<apex:page standardController="Contact">
+    <apex:pageMessages ></apex:pageMessages>
+    
+    <apex:form >
+        <apex:pageBlock title="Contact Edit">
+            <apex:pageBlockButtons >
+                <apex:commandButton value="Update" action="{! save}" /> <!-- Save, Update is a standard method -->
+            </apex:pageBlockButtons>
+            
+            <apex:pageBlockSection title="Contact Information" collapsible="true">
+                <apex:inputField value="{! Contact.Email}" />
+                <apex:inputField value="{! Contact.Phone}" />
+                <apex:inputField value="{! Contact.LastName}" />
+            </apex:pageBlockSection>
+            
+        </apex:pageBlock>
+        <apex:detail />
+    </apex:form>
+</apex:page>

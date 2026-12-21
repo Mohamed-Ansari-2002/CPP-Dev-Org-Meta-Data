@@ -1,0 +1,24 @@
+<apex:page standardController="Contact" extensions="ContactPageController" >
+    <apex:form >
+        <apex:pageBlock title="New Contact">
+            <apex:pageBlockButtons >
+                <apex:commandButton value="Next" action="{!moveToPage3}" />
+                <apex:commandButton value="Previous" action="{!moveToPage1}" />
+            </apex:pageBlockButtons>
+            
+            <apex:pageBlockSection title="Address Information">
+                <apex:inputField value="{! Contact.MailingCountry}" />
+                <apex:inputField value="{! Contact.MailingStreet}" />
+                <apex:inputField value="{! Contact.MailingCity}" />
+                <apex:inputField value="{! Contact.MailingPostalCode}" />
+                <apex:inputField value="{! Contact.MailingState}" />
+                <apex:inputField value="{! Contact.OtherCountry}" />
+                <apex:inputField value="{! Contact.OtherStreet}" />
+                <apex:inputField value="{! Contact.OtherCity}" />
+                <apex:inputField value="{! Contact.OtherPostalCode}" />
+                <apex:inputField value="{! Contact.OtherState}" />
+            </apex:pageBlockSection>
+            
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

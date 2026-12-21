@@ -1,0 +1,31 @@
+<template>
+    <lightning-card title="Search Filter" variant="scoped" icon-name="standard:filter">
+
+        <div class="slds-p-around_medium">
+            <div class="slds-grid slds-gutters">
+
+                <div class="slds-col">
+                    <lightning-combobox label="Select Field" value={selectedField} options={fieldOptions}
+                        onchange={handleFieldChange}>
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col">
+                    <lightning-input label="Enter Text" value={searchInput} onchange={handleInputChange}>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col slds-m-top_large">
+                    <lightning-button label="Search" variant="brand" onclick={handleSearch} icon-name="utility:search">
+                    </lightning-button>
+                </div>
+
+            </div>
+        </div>
+
+    </lightning-card>
+
+    <c-child-component active-tab={selectedObject} onobjectchange={handleObjectFromChild}
+        object-api-name={selectedObject} field-api-name={selectedField} search-value={searchText}>
+    </c-child-component>
+</template>

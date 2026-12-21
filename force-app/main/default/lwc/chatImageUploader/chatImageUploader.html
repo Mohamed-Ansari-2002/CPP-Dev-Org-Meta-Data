@@ -1,0 +1,26 @@
+<template>
+    <template if:true={value}>
+        <div class="slds-box slds-theme_default slds-m-vertical_small">
+            <p class="slds-m-bottom_small"><strong>{value.promptMessage}</strong></p>
+            
+            <template if:true={value.patientId}>
+                <lightning-file-upload
+                    label="Attach Skin Image"
+                    name="fileUploader"
+                    accept=".png, .jpg, .jpeg"
+                    record-id={value.patientId}
+                    onuploadfinished={handleUploadFinished}
+                    multiple="false">
+                </lightning-file-upload>
+            </template>
+
+            <template if:false={value.patientId}>
+                <p class="slds-text-color_error slds-m-top_small">Error: Could not locate Patient ID in the database. Please try again.</p>
+            </template>
+
+            <template if:true={isUploaded}>
+                <p class="slds-text-color_success slds-m-top_small">✅ Image successfully attached to your file!</p>
+            </template>
+        </div>
+    </template>
+</template>

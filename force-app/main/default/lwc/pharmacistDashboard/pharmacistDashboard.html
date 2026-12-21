@@ -1,0 +1,28 @@
+<template>
+    <div class="pharma-root">
+
+        <template if:false={selectedPrescriptionId}>
+            <template if:false={showInventory}>
+                <c-prescription-list onviewprescription={handleViewPrescription} onopeninventory={handleOpenInventory}>
+                </c-prescription-list>
+            </template>
+
+            <template if:true={showInventory}>
+                <c-inventory-dashboard onclose={handleCloseInventory}>
+                </c-inventory-dashboard>
+            </template>
+        </template>
+
+        <template if:true={showDispenser}>
+            <c-medication-dispenser prescription-id={selectedPrescriptionId}
+                prescription-name={selectedPrescriptionName} onback={handleBack} ondispensed={handleDispensed}>
+            </c-medication-dispenser>
+        </template>
+
+        <template if:true={showCashier}>
+            <c-cashier-panel dispensing-order-id={dispensingOrderId} onpaymentcomplete={handlePaymentComplete}>
+            </c-cashier-panel>
+        </template>
+
+    </div>
+</template>

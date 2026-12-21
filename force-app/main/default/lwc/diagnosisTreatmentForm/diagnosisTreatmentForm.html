@@ -1,0 +1,48 @@
+<template>
+    <div class="panel">
+        <div class="panel-header">
+            <span class="eyebrow">Clinical Notes</span>
+            <h2 class="panel-title">Diagnosis &amp; Treatment</h2>
+        </div>
+
+        <div class="field-group">
+            <div class="field-label-row">
+                <label for="diagnosis">Doctor's Diagnosis</label>
+                <span class="char-count">{diagnosisCount}</span>
+            </div>
+            <textarea
+                id="diagnosis"
+                class="field-input"
+                rows="4"
+                maxlength={maxLen}
+                placeholder="Describe clinical findings and diagnosis summary…"
+                value={diagnosisText}
+                oninput={handleDiagnosisInput}
+                disabled={disabled}
+            ></textarea>
+            <template lwc:if={diagnosisInvalid}>
+                <p class="field-error">Diagnosis summary is required.</p>
+            </template>
+        </div>
+
+        <div class="field-group">
+            <div class="field-label-row">
+                <label for="treatment">Treatment Plan</label>
+                <span class="char-count">{treatmentCount}</span>
+            </div>
+            <textarea
+                id="treatment"
+                class="field-input"
+                rows="4"
+                maxlength={maxLen}
+                placeholder="Outline the recommended treatment plan…"
+                value={treatmentText}
+                oninput={handleTreatmentInput}
+                disabled={disabled}
+            ></textarea>
+            <template lwc:if={treatmentInvalid}>
+                <p class="field-error">Treatment plan is required.</p>
+            </template>
+        </div>
+    </div>
+</template>

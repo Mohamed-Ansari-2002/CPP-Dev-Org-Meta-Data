@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Expire_Date_is_must_for_support_plan</fullName>
+    <active>false</active>
+    <description>Expire Date is must for support plan</description>
+    <errorConditionFormula>Has_Support_Plan__c  &amp;&amp;  ISBLANK( Support_Plan_Expiration_Date__c )</errorConditionFormula>
+    <errorDisplayField>Support_Plan_Expiration_Date__c</errorDisplayField>
+    <errorMessage>Expiration Date is mandatory for a support plan</errorMessage>
+</ValidationRule>

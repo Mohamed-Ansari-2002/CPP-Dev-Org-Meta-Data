@@ -1,0 +1,18 @@
+<template>
+    <article class="appt-card" tabindex="0" role="button" onclick={handleActivate} onkeydown={handleKeydown}>
+        <span class="status-bar" style={barStyle} aria-hidden="true"></span>
+        <div class="card-body">
+            <div class="card-top">
+                <h3 class="patient-name">{title}</h3>
+                <span class="status-pill" style={pillStyle}>{statusLabel}</span>
+            </div>
+            <p class="card-subtitle">{subtitle}</p>
+            <template lwc:if={hasMeta}>
+                <p class="card-meta">{meta}</p>
+            </template>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </article>
+</template>

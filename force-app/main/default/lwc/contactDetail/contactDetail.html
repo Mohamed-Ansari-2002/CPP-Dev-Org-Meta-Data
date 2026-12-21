@@ -1,0 +1,36 @@
+<template>
+    <template lwc:if={selectedContactId}>
+        
+        <div class="slds-box">
+            <lightning-card title="Contact Detail">
+
+
+                <lightning-button-group slot="actions">
+                    <lightning-button label="View" onclick={viewRecord}></lightning-button>
+                    <lightning-button label="Edit" onclick={editRecord}></lightning-button>
+                </lightning-button-group>
+
+
+                <!-- Using LDS -->
+                <lightning-record-view-form record-id={selectedContactId} object-api-name="Contact">
+                    <!-- Dynamic Schema -->
+                    <div class="slds-box slds-theme_default">
+                        <lightning-output-field field-name="Name"></lightning-output-field>
+                        <lightning-output-field field-name="Phone"></lightning-output-field>
+                        <lightning-output-field field-name="Email"></lightning-output-field>
+                        <lightning-output-field field-name="Birthdate"></lightning-output-field>
+                        <lightning-output-field field-name="LeadSource"></lightning-output-field>
+                    </div>
+
+                    <!-- Static Schema -->
+                    <div class="slds-box slds-theme_default">
+                        <lightning-output-field field-name={city}></lightning-output-field>
+                        <lightning-output-field field-name={country}></lightning-output-field>
+                    </div>
+                </lightning-record-view-form>
+
+                <c-contact-map contact-id={selectedContactId}></c-contact-map>
+            </lightning-card>
+        </div>
+    </template>
+</template>

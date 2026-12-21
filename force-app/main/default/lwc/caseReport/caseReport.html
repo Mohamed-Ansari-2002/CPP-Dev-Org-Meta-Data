@@ -1,0 +1,39 @@
+<template>
+
+    <lightning-card title="Case" icon-name="standard:case">
+        <lightning-button-group slot="actions">
+            <lightning-button label="All Cases" onclick={loadAllCases}></lightning-button>
+            <lightning-button label="New Cases" onclick={loadNewStatus}></lightning-button>
+            <lightning-button label="Closed Cases" onclick={loadClosedStatus}></lightning-button>
+        </lightning-button-group>
+
+        <c-account-filter onfilter={handleFilter}></c-account-filter>
+
+        <template lwc:if={pagedData}>
+            <table class="slds-table slds-table_bordered slds-table_col-bordered slds-table_striped">
+                <thead>
+                    <tr>
+                        <th>Case Number</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <template for:each={pagedData} for:item="caseRecord">
+                        <tr key={caseRecord.Id}>
+                            <td>{caseRecord.CaseNumber}</td>
+                            <td>{caseRecord.Status}</td>
+                            <td>{caseRecord.Priority}</td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </template>
+
+        <c-pagination-component page-number={pageNumber} total-pages={totalPages} onprevious={handlePrevious}
+            onnext={handleNext}>
+        </c-pagination-component>
+
+    </lightning-card>
+</template>

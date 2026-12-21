@@ -1,0 +1,31 @@
+<template>
+    <div class="lsc-card">
+        <div class={lscIconWrapClass}>
+            <lightning-icon icon-name="utility:warning" size="small" class="lsc-icon"></lightning-icon>
+        </div>
+
+        <div class="lsc-info">
+            <p class="lsc-name">{row.batch.Medicine__r.Name}</p>
+            <p class="lsc-meta">
+                {row.batch.Medicine__r.Dosage_Form__c} ·
+                <span class="lsc-batch">{row.batch.Batch_Number__c}</span> ·
+                {supplierName}
+            </p>
+        </div>
+
+        <div class="lsc-stock-wrap">
+            <p class={lscStockClass}>{row.batch.Stock_Quantity__c}</p>
+            <p class="lsc-stock-label">{stockLabel}</p>
+        </div>
+
+        <template if:true={row.canOrder}>
+            <button class="lsc-order-btn" onclick={handleOrder} title="Place reorder with supplier">
+                <lightning-icon icon-name="utility:upload" size="x-small" class="lsc-icon-arrow"></lightning-icon>
+                Order
+            </button>
+        </template>
+        <template if:false={row.canOrder}>
+            <span class="lsc-no-supplier">No supplier</span>
+        </template>
+    </div>
+</template>

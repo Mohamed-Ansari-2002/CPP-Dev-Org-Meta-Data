@@ -1,0 +1,45 @@
+<template>
+    <div class="pharma-container fade-in">
+        <div class="header-section flex-row">
+            <button class="back-btn" onclick={handleBack}>
+                <lightning-icon icon-name="utility:chevronleft" size="x-small"></lightning-icon>
+                Back
+            </button>
+            <h4 class="page-title">Dispensing: {prescriptionName}</h4>
+        </div>
+
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading medications" size="medium"></lightning-spinner>
+        </template>
+
+        <template if:false={isLoading}>
+            <template if:false={showCart}>
+                <div class="medication-list">
+                    <template for:each={medications} for:item="med">
+                        <c-med-card
+                            key={med.Id}
+                            medication={med}
+                            onchecked={handleMedChecked}>
+                        </c-med-card>
+                    </template>
+                </div>
+
+                <template if:true={hasCheckedMeds}>
+                    <div class="review-action-bar fade-in">
+                        <button class="primary-btn" onclick={handleReviewCart}>
+                            Review Order ({checkedCount} Items)
+                        </button>
+                    </div>
+                </template>
+            </template>
+
+            <template if:true={showCart}>
+                <c-cart-summary
+                    checked-medications={checkedMedications}
+                    prescription-id={prescriptionId}
+                    ondispensed={handleDispensed}>
+                </c-cart-summary>
+            </template>
+        </template>
+    </div>
+</template>

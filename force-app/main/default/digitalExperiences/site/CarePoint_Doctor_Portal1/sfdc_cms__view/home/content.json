@@ -1,0 +1,90 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "Home",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "componentSpacerSize" : "",
+            "layoutDirectionDesktop" : "row",
+            "layoutDirectionMobile" : "column",
+            "layoutDirectionTablet" : "column",
+            "maxContentWidth" : "",
+            "sectionColumnGutterWidth" : "",
+            "sectionConfig" : "{\"UUID\":\"70cb9f32-22dc-4257-9a42-27a9643c51f7\",\"columns\":[{\"UUID\":\"6cba535c-9b29-465f-91ff-b9691e2734b1\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":null}]}",
+            "sectionMinHeight" : "",
+            "sectionVerticalAlign" : "flex-start"
+          },
+          "children" : [ {
+            "children" : [ {
+              "attributes" : { },
+              "definition" : "c:doctorPortalApp",
+              "id" : "1b6026a6-c7c3-447f-b1fd-2318f845654a",
+              "type" : "component"
+            }, {
+              "attributes" : { },
+              "definition" : "c:doctorPortalApp",
+              "id" : "975ceccb-78b0-46f3-9390-9d460eb55556",
+              "type" : "component"
+            }, {
+              "attributes" : { },
+              "definition" : "c:doctorPortalApp",
+              "id" : "58431bf4-f224-49ae-ab95-9c45238a8a24",
+              "type" : "component"
+            }, {
+              "attributes" : { },
+              "definition" : "c:doctorPortalApp",
+              "id" : "76b1287f-0bc2-43de-91ab-16099311b61c",
+              "type" : "component"
+            }, {
+              "attributes" : {
+                "imageInfos" : "",
+                "richTextValue" : "<div style=\"display: flex; justify-content: center; align-items: center; margin: 50px 0; flex-direction: column; text-align: center;\"><div style=\"background-image: url(assets/img/desert.svg) !important; background-size: cover; background-position: center; height: 300px; width: 100%; max-width: 600px; min-width: 300px;\"></div><h1 class=\"slds-text-heading_medium slds-p-bottom_x-small\">Start Building Your Page</h1> <div>Drag and drop a component into the content slots.</div></div>"
+              },
+              "definition" : "community_builder:htmlEditor",
+              "id" : "c748e95b-1cde-4e79-9c24-19a0da9ac0af",
+              "type" : "component"
+            } ],
+            "id" : "6cba535c-9b29-465f-91ff-b9691e2734b1",
+            "name" : "col1",
+            "title" : "Column 1",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "70cb9f32-22dc-4257-9a42-27a9643c51f7",
+          "type" : "component"
+        } ],
+        "id" : "3a5b714b-209d-47c9-94d6-f649e2f1595d",
+        "name" : "content",
+        "title" : "Content",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "customHeadTags" : "",
+            "description" : "",
+            "pageTitle" : "Home",
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "f6b1b5ad-d243-45b1-9565-93ecaf022220",
+          "type" : "component"
+        } ],
+        "id" : "62058287-4b45-430d-af88-fa5dc0605301",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:sldsFlexibleLayout",
+      "id" : "0c0e8a6c-6613-4fa0-9659-cd73823df73d",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "Inner",
+    "viewType" : "home"
+  },
+  "urlName" : "home"
+}

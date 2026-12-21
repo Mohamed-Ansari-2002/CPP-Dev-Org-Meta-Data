@@ -1,0 +1,10 @@
+<template>
+    <div class="slds-p-around_small">
+        <lightning-datatable key-field="Id" data={pagedData} columns={columns} hide-checkbox-column>
+        </lightning-datatable>
+
+        <c-pagination-component page-number={pageNumber} total-pages={totalPages} onprevious={handlePrevious}
+            onnext={handleNext}>
+        </c-pagination-component>
+    </div>
+</template>

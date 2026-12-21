@@ -1,0 +1,47 @@
+<template>
+    <div class="table-wrap">
+        <div class="table-toolbar">
+            <div class="search-wrapper">
+                <lightning-icon icon-name="utility:search" size="x-small" class="search-icon"></lightning-icon>
+                <input type="text" class="search-input"
+                    placeholder="Search medicine, batch or supplier..."
+                    onkeyup={handleSearch}/>
+            </div>
+        </div>
+
+        <template if:true={isLoading}>
+            <div class="spinner-wrap">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+            <div class="table-container">
+                <div class="inv-grid">
+                    <div class="inv-grid-header">
+                        <span>Medicine</span>
+                        <span>Batch</span>
+                        <span>Supplier</span>
+                        <span>Stock</span>
+                        <span>MRP</span>
+                        <span>Expiry</span>
+                        <span>Status</span>
+                        <span class="col-action">Action</span>
+                    </div>
+
+                    <template for:each={rows} for:item="row">
+                        <c-inventory-row key={row.batch.Id} row={row} onorderrequest={handleOrder}>
+                        </c-inventory-row>
+                    </template>
+                </div>
+
+                <template if:true={isEmpty}>
+                    <div class="empty-state">
+                        <lightning-icon icon-name="utility:inventory" size="large"></lightning-icon>
+                        <p>No inventory records found.</p>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

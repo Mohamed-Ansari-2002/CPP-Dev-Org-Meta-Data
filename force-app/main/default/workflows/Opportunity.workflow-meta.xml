@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Lost_Deal_Notification_Alter</fullName>
+        <description>Lost Deal Notification Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>mohamedansari1410216@agentforce.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>AW_Templates/Opportunity_Deal_Lost_Template</template>
+    </alerts>
+</Workflow>

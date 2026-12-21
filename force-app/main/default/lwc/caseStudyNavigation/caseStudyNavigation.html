@@ -1,0 +1,27 @@
+<template>
+    <div class="slds-box slds-theme_shade">
+        <lightning-vertical-navigation onselect={handleSelect}>
+            <!-- Event Bubbling -->
+            <lightning-vertical-navigation-section label="Browse">
+                <lightning-vertical-navigation-item-icon label="Contact Browse" name="browse"
+                    icon-name="standard:people">
+                </lightning-vertical-navigation-item-icon>
+
+                <lightning-vertical-navigation-item-icon label="Calculator" name="calc"
+                    icon-name="standard:calculated_measure">
+                </lightning-vertical-navigation-item-icon>
+
+                <lightning-vertical-navigation-item-icon label="Case Reports" name="report" icon-name="standard:report">
+                </lightning-vertical-navigation-item-icon>
+            </lightning-vertical-navigation-section>
+
+            <lightning-vertical-navigation-section label="Deals">
+                <lightning-vertical-navigation-item-icon label="All Deals" name="deal" icon-name="standard:opportunity">
+                </lightning-vertical-navigation-item-icon>
+
+                <lightning-vertical-navigation-item-icon label="Graph Deal" name="graph" icon-name="standard:lightning_usage">
+                </lightning-vertical-navigation-item-icon>
+            </lightning-vertical-navigation-section>
+        </lightning-vertical-navigation>
+    </div>
+</template>

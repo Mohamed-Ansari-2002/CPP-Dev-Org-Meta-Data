@@ -1,0 +1,35 @@
+<template>
+    <footer class="footer-container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2 class="brand-name">CarePoint</h2>
+                <p class="brand-tagline">Pioneering AI in Dermatology.</p>
+            </div>
+
+            <div class="footer-links">
+                <a onclick={goHome} class="footer-link">Home</a>
+                <a onclick={goAbout} class="footer-link">About Us</a>
+                <a onclick={goMoreInfo} class="footer-link">Locations & More Info</a>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <div class="contact-detail">
+                    <lightning-icon icon-name="utility:checkin" size="xx-small"></lightning-icon>
+                    <span> Lotus Quantum Towers, Block C<br/>Sanjeevani Cyber Park, Neo-OMR<br/>Chennai, Tamil Nadu 600130</span>
+                </div>
+                <div class="contact-detail">
+                    <lightning-icon icon-name="utility:call" size="xx-small" class="contact-icon"></lightning-icon>
+                    <a href="tel:+919876510101" class="contact-link"> +91 98765 10101</a>
+                </div>
+                <div class="contact-detail">
+                    <lightning-icon icon-name="utility:email" size="xx-small" class="contact-icon"></lightning-icon>
+                    <a href="mailto:mohamedansari1410@gmail.com" class="contact-link"> mohamedansari1410@gmail.com</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CarePoint Systems. All rights reserved.</p>
+        </div>
+    </footer>
+</template>

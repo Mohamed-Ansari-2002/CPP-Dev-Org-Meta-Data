@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Time_Required_When_Confirmed</fullName>
+    <active>true</active>
+    <description>If appointment status is Confirmed, time must be entered.</description>
+    <errorConditionFormula>AND( 
+  ISPICKVAL(Appointment_Status__c,&quot;Confirmed&quot;),
+  ISBLANK(TEXT(Appointment_Time__c))
+)</errorConditionFormula>
+    <errorDisplayField>Appointment_Time__c</errorDisplayField>
+    <errorMessage>Appointment_Time__c field is required when Appointment_Status__c is Confirmed.</errorMessage>
+</ValidationRule>

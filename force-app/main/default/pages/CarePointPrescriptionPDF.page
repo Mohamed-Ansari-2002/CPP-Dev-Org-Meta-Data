@@ -1,0 +1,564 @@
+<apex:page controller="CarePointPDFController" renderAs="pdf" applyBodyTag="false" showHeader="false">
+    <head>
+        <style>
+            /* ─── Page Setup ─────────────────────────────── */
+            @page {
+                size: A4;
+                margin: 12mm 14mm 50mm 14mm;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+                color: #1e293b;
+                font-size: 12px;
+                line-height: 1.5;
+                margin: 0;
+                padding: 0;
+                background: #ffffff;
+            }
+
+            /* ─── Header ─────────────────────────────────── */
+            .header-wrap {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 0;
+            }
+
+            .header-wrap td {
+                padding: 0;
+                vertical-align: middle;
+            }
+
+            .header-inner {
+                width: 100%;
+                border-collapse: collapse;
+                border-bottom: 3px solid #0ea5e9;
+                padding-bottom: 12px;
+                margin-bottom: 0;
+            }
+
+            .header-inner td {
+                padding-bottom: 12px;
+                vertical-align: middle;
+            }
+
+            .brand-name {
+                font-size: 26px;
+                font-weight: 900;
+                color: #0f172a;
+                letter-spacing: -0.5px;
+                line-height: 1;
+            }
+
+            .brand-accent {
+                color: #0ea5e9;
+            }
+
+            .brand-tagline {
+                font-size: 10px;
+                color: #94a3b8;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                margin-top: 3px;
+            }
+
+            /* ─── Document Title Banner ───────────────────── */
+            .title-banner {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 16px 0 20px 0;
+            }
+
+            .title-banner td {
+                background-color: #0f172a;
+                color: #ffffff;
+                text-align: center;
+                font-size: 13px;
+                font-weight: 700;
+                letter-spacing: 3px;
+                padding: 9px 12px;
+                text-transform: uppercase;
+            }
+
+            .title-accent-bar {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            .title-accent-bar td {
+                height: 3px;
+                background-color: #0ea5e9;
+                padding: 0;
+            }
+
+            /* ─── Patient / Doctor Info Cards ─────────────── */
+            .info-grid {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 24px;
+            }
+
+            .info-grid td {
+                padding: 0;
+                vertical-align: top;
+            }
+
+            .info-card {
+                width: 100%;
+                border-collapse: collapse;
+                border: 1px solid #e2e8f0;
+            }
+
+            .info-card-header td {
+                background-color: #f1f5f9;
+                color: #475569;
+                font-size: 9px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                font-weight: 700;
+                padding: 5px 10px;
+                border-bottom: 1px solid #e2e8f0;
+            }
+
+            .info-card-body td {
+                padding: 8px 10px;
+                vertical-align: top;
+            }
+
+            .info-label {
+                font-size: 9px;
+                color: #94a3b8;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                display: block;
+                margin-bottom: 2px;
+            }
+
+            .info-value {
+                font-size: 13px;
+                font-weight: 700;
+                color: #0f172a;
+            }
+
+            .info-sub {
+                font-size: 11px;
+                color: #64748b;
+                font-weight: 400;
+            }
+
+            /* ─── Rx Symbol ───────────────────────────────── */
+            .rx-row {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 10px;
+            }
+
+            .rx-row td {
+                padding: 0;
+                vertical-align: middle;
+            }
+
+            .rx-symbol {
+                font-size: 32px;
+                font-weight: 900;
+                color: #0ea5e9;
+                font-family: Georgia, 'Times New Roman', serif;
+                line-height: 1;
+            }
+
+            .rx-divider {
+                height: 1px;
+                background-color: #e2e8f0;
+            }
+
+            /* ─── Medication Table ────────────────────────── */
+            .med-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 28px;
+            }
+
+            .med-table th {
+                background-color: #0f172a;
+                color: #ffffff;
+                font-size: 10px;
+                font-weight: 700;
+                padding: 10px 12px;
+                text-align: left;
+                border: 1px solid #0f172a;
+                text-transform: uppercase;
+                letter-spacing: 0.8px;
+            }
+
+            .med-table td {
+                padding: 11px 12px;
+                border: 1px solid #e2e8f0;
+                vertical-align: top;
+            }
+
+            .med-table tr.odd td {
+                background-color: #f8fafc;
+            }
+
+            .med-table tr.even td {
+                background-color: #ffffff;
+            }
+
+            .med-name {
+                font-size: 14px;
+                font-weight: 800;
+                color: #0f172a;
+                display: block;
+                margin-bottom: 4px;
+            }
+
+            .med-route-wrap {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 3px;
+            }
+
+            .med-route-wrap td {
+                padding: 2px 6px;
+                background-color: #e0f2fe;
+                color: #0369a1;
+                font-size: 10px;
+                font-weight: 600;
+                border: 1px solid #bae6fd;
+            }
+
+            .instructions-wrap {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 7px;
+            }
+
+            .instructions-wrap td {
+                padding: 5px 8px;
+                background-color: #fef2f2;
+                border-left: 3px solid #ef4444;
+                color: #b91c1c;
+                font-size: 11px;
+                border-top: 1px solid #fecaca;
+                border-right: 1px solid #fecaca;
+                border-bottom: 1px solid #fecaca;
+            }
+
+            .dosage-val {
+                font-size: 15px;
+                font-weight: 800;
+                color: #0f172a;
+            }
+
+            .freq-val {
+                font-size: 12px;
+                color: #334155;
+            }
+
+            .duration-val {
+                font-size: 12px;
+                font-weight: 700;
+                color: #0f172a;
+            }
+
+            .timing-val {
+                font-size: 10px;
+                color: #64748b;
+                margin-top: 3px;
+                display: block;
+            }
+
+            /* ─── Footer (table-based, PDF-safe) ─────────── */
+            div.footer {
+                position: fixed;
+                bottom: 0;
+                left: 14mm;
+                right: 14mm;
+                font-size: 10px;
+                color: #64748b;
+            }
+
+            .footer-top-bar {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 0;
+            }
+
+            .footer-top-bar td {
+                height: 3px;
+                background-color: #0ea5e9;
+                padding: 0;
+            }
+
+            .footer-main {
+                width: 100%;
+                border-collapse: collapse;
+                background-color: #f8fafc;
+                border: 1px solid #e2e8f0;
+                border-top: none;
+            }
+
+            .footer-main td {
+                padding: 10px 14px;
+                vertical-align: top;
+            }
+
+            .footer-col-divider {
+                width: 1px;
+                background-color: #e2e8f0;
+                padding: 0 !important;
+            }
+
+            .footer-section-label {
+                font-size: 9px;
+                font-weight: 700;
+                color: #0f172a;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                display: block;
+                margin-bottom: 5px;
+                padding-bottom: 4px;
+                border-bottom: 1px solid #e2e8f0;
+            }
+
+            .footer-link {
+                color: #0ea5e9;
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+            .footer-bottom-strip {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            .footer-bottom-strip td {
+                background-color: #0f172a;
+                color: #94a3b8;
+                text-align: center;
+                font-size: 9px;
+                padding: 6px 12px;
+                font-style: italic;
+            }
+
+            .footer-icon {
+                color: #0ea5e9;
+                font-weight: 700;
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <!-- ═══════════════ HEADER ═══════════════ -->
+        <table class="header-inner" style="width:100%; border-collapse:collapse; border-bottom: 3px solid #0ea5e9; margin-bottom: 16px;">
+            <tr>
+                <td style="vertical-align:middle; padding-bottom:12px;" width="15%">
+                    <apex:image url="{!$Resource.prescription_logo}" style="width:70px; height:auto; display:block;"/>
+                </td>
+                <td style="vertical-align:middle; padding-bottom:12px;" width="85%">
+                    <table style="width:100%; border-collapse:collapse;">
+                        <tr>
+                            <td style="vertical-align:middle;">
+                                <div class="brand-name">
+                                    Care<span class="brand-accent">Point</span> Portal
+                                </div>
+                                <div class="brand-tagline">Advanced Clinical Care &nbsp;&#8226;&nbsp; Trusted. Precise. Compassionate.</div>
+                            </td>
+                            <td style="text-align:right; vertical-align:middle;">
+                                <table style="border-collapse:collapse; float:right;">
+                                    <tr>
+                                        <td style="background-color:#f0f9ff; border:1px solid #bae6fd; padding:5px 10px; font-size:10px; color:#0369a1; font-weight:700; text-align:center;">
+                                            LICENSED MEDICAL FACILITY<br/>
+                                            <span style="font-size:9px; font-weight:400; color:#64748b;">Reg. No: TN/MED/2024/00891</span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+        <!-- ═══════════════ TITLE BANNER ═══════════════ -->
+        <table class="title-banner">
+            <tr><td>&#9670; &nbsp; ELECTRONIC PRESCRIPTION &nbsp; &#9670;</td></tr>
+        </table>
+        <table class="title-accent-bar" style="margin-bottom:20px;">
+            <tr><td></td></tr>
+        </table>
+
+        <!-- ═══════════════ PATIENT + DOCTOR INFO ═══════════════ -->
+        <table class="info-grid" style="margin-bottom:24px;">
+            <tr>
+                <!-- Patient Card -->
+                <td width="49%" style="padding-right:6px;">
+                    <table class="info-card" style="width:100%;">
+                        <tr class="info-card-header">
+                            <td colspan="2">&#9632; &nbsp; PATIENT INFORMATION</td>
+                        </tr>
+                        <tr class="info-card-body">
+                            <td width="55%" style="border-right:1px solid #e2e8f0;">
+                                <span class="info-label">Full Name</span>
+                                <span class="info-value"><apex:outputText value="{!patientFullName}"/></span>
+                            </td>
+                            <td width="45%">
+                                <span class="info-label">Patient ID &nbsp;/&nbsp; Age</span>
+                                <span class="info-value">
+                                    <apex:outputText value="{!patientId}"/>
+                                </span>
+                                <span class="info-sub">&nbsp;/&nbsp; <apex:outputText value="{!patientAge}"/> Yrs</span>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+
+                <!-- Doctor Card -->
+                <td width="49%" style="padding-left:6px;">
+                    <table class="info-card" style="width:100%;">
+                        <tr class="info-card-header">
+                            <td colspan="2">&#9632; &nbsp; PRESCRIPTION DETAILS</td>
+                        </tr>
+                        <tr class="info-card-body">
+                            <td width="55%" style="border-right:1px solid #e2e8f0;">
+                                <span class="info-label">Care Provider</span>
+                                <span class="info-value"><apex:outputText value="{!doctorName}"/></span>
+                            </td>
+                            <td width="45%">
+                                <span class="info-label">Ref &nbsp;/&nbsp; Date</span>
+                                <span class="info-value" style="font-size:11px;">
+                                    <apex:outputText value="{!prescName}"/>
+                                </span><br/>
+                                <span class="info-sub">
+                                    <apex:outputText value="{0,date,MMM dd, yyyy}">
+                                        <apex:param value="{!prescDateTime}"/>
+                                    </apex:outputText>
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+        <!-- ═══════════════ Rx SYMBOL ═══════════════ -->
+        <table class="rx-row" style="margin-bottom:10px;">
+            <tr>
+                <td width="40px">
+                    <span class="rx-symbol">&#8478;</span>
+                </td>
+                <td style="vertical-align:middle;">
+                    <table style="width:100%; border-collapse:collapse;">
+                        <tr>
+                            <td style="border-bottom:1px dashed #cbd5e1; height:1px; padding:0;"></td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+        <!-- ═══════════════ MEDICATION TABLE ═══════════════ -->
+        <table class="med-table">
+            <thead>
+                <tr>
+                    <th width="36%">Medication &amp; Route</th>
+                    <th width="16%">Dosage</th>
+                    <th width="20%">Frequency</th>
+                    <th width="28%">Duration &amp; Timing</th>
+                </tr>
+            </thead>
+            <tbody>
+                <apex:repeat value="{!medications}" var="med">
+                    <tr>
+                        <td>
+                            <span class="med-name">{!med.Medicine__r.Name}</span>
+                            <table class="med-route-wrap">
+                                <tr><td>{!med.Route__c}</td></tr>
+                            </table>
+                            <apex:outputPanel rendered="{!NOT(ISBLANK(med.Patient_Instructions__c))}">
+                                <table class="instructions-wrap">
+                                    <tr><td>&#9888; &nbsp;{!med.Patient_Instructions__c}</td></tr>
+                                </table>
+                            </apex:outputPanel>
+                        </td>
+                        <td>
+                            <span class="dosage-val">{!med.Dosage__c}</span>
+                        </td>
+                        <td>
+                            <span class="freq-val">{!med.Frequency__c}</span>
+                        </td>
+                        <td>
+                            <span class="duration-val">{!med.Duration__c}</span>
+                            <span class="timing-val">{!med.Food_Timing__c}</span>
+                        </td>
+                    </tr>
+                </apex:repeat>
+            </tbody>
+        </table>
+
+        <!-- ═══════════════ FOOTER (PDF-safe table layout) ═══════════════ -->
+        <div class="footer">
+
+            <!-- Top accent bar -->
+            <table class="footer-top-bar">
+                <tr><td></td></tr>
+            </table>
+
+            <!-- Main footer columns -->
+            <table class="footer-main">
+                <tr>
+                    <!-- Col 1: Headquarters -->
+                    <td width="50%">
+                        <span class="footer-section-label">&#9632; Location</span>
+                        <strong style="color:#0f172a;">CarePoint Portal</strong><br/>
+                        Lotus Quantum Towers, Block C<br/>
+                        Sanjeevani Cyber Park, Neo-OMR<br/>
+                        Chennai, Tamil Nadu 600130
+                    </td>
+
+                    <!-- Divider -->
+                    <td class="footer-col-divider" width="1px">&nbsp;</td>
+
+                    <!-- Col 2: Contact -->
+                    <td width="50%">
+                        <span class="footer-section-label">&#9632; Contact &amp; Support</span>
+                        <span style="color:#475569;">Phone:</span>
+                        <a href="tel:+919876510101" class="footer-link">+91 98765 10101</a><br/>
+                        <span style="color:#475569;">Email:</span>
+                        <a href="mailto:mohamedansari1410@gmail.com" class="footer-link">mohamedansari1410@gmail.com</a><br/>
+                        <span style="color:#475569;">Web:</span>
+                        <a href="#" class="footer-link">www.carepoint.com</a>
+                    </td>
+
+                    <!-- Divider -->
+                    <td class="footer-col-divider" width="1px">&nbsp;</td>
+
+                    <!-- Col 3: Doctor Signature -->
+                    
+                </tr>
+            </table>
+
+            <!-- Bottom strip -->
+            <table class="footer-bottom-strip">
+                <tr>
+                    <td>
+                        <span class="footer-icon">&#9679;</span>
+                        This is an electronically generated prescription and does not require a physical signature.
+                        &nbsp;&#124;&nbsp; Generated on:
+                        <apex:outputText value="{0,date,MMM dd, yyyy hh:mm a}">
+                            <apex:param value="{!prescDateTime}"/>
+                        </apex:outputText>
+                        <span class="footer-icon"> &#9679;</span>
+                    </td>
+                </tr>
+            </table>
+
+        </div>
+
+    </body>
+</apex:page>

@@ -1,0 +1,515 @@
+<apex:page standardController="Patient_Bill__c"
+           extensions="CarePointBillPDFController"
+           renderAs="pdf"
+           applyHtmlTag="false"
+           showHeader="false"
+           contentType="application/pdf"
+           cache="false">
+    
+    <head>
+        <style>
+            
+            /* ── Page Setup ────────────────────────────────────────────── */
+            @page {
+                size: A4;
+                margin: 18mm 18mm 22mm 18mm;
+            }
+            
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 12px;
+                color: #1e293b;
+                background: #ffffff;
+                line-height: 1.5;
+            }
+            
+            /* ── Header ────────────────────────────────────────────────── */
+            .header-table {
+                width: 100%;
+                border-collapse: collapse;
+                border-bottom: 2.5px solid #1d4ed8;
+                padding-bottom: 14px;
+                margin-bottom: 24px;
+            }
+            
+            .header-table td {
+                vertical-align: middle;
+                padding-bottom: 14px;
+            }
+            
+            .header-logo-cell {
+                width: 55%;
+                text-align: left;
+            }
+            
+            .header-invoice-cell {
+                width: 45%;
+                text-align: right;
+            }
+            
+            .logo-img {
+                height: 44px;
+                width: auto;
+            }
+            
+            .clinic-name {
+                font-size: 18px;
+                font-weight: bold;
+                color: #1d4ed8;
+                display: block;
+                line-height: 1.2;
+            }
+            
+            .clinic-sub {
+                font-size: 10px;
+                color: #64748b;
+                display: block;
+                margin-top: 3px;
+                letter-spacing: 0.3px;
+            }
+            
+            .invoice-label {
+                font-size: 30px;
+                font-weight: bold;
+                color: #0f172a;
+                letter-spacing: 2px;
+                display: block;
+                line-height: 1;
+            }
+            
+            .invoice-number {
+                font-size: 11px;
+                color: #64748b;
+                display: block;
+                margin-top: 4px;
+                letter-spacing: 0.3px;
+            }
+            
+            /* ── Status Badge ───────────────────────────────────────────── */
+            .status-badge {
+                display: inline-block;
+                font-size: 9px;
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                padding: 3px 10px;
+                border-radius: 20px;
+                margin-top: 5px;
+            }
+            
+            .badge-paid {
+                background-color: #dcfce7;
+                color: #166534;
+                border: 1px solid #bbf7d0;
+            }
+            
+            .badge-pending {
+                background-color: #fff7ed;
+                color: #9a3412;
+                border: 1px solid #fed7aa;
+            }
+            
+            /* ── Section Label ──────────────────────────────────────────── */
+            .section-label {
+                font-size: 9px;
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: 1.2px;
+                color: #94a3b8;
+                margin-bottom: 8px;
+                display: block;
+            }
+            
+            /* ── Meta Info Block ────────────────────────────────────────── */
+            .meta-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 24px;
+                background: #f8fafc;
+                border: 1px solid #e2e8f0;
+                border-radius: 6px;
+            }
+            
+            .meta-table td {
+                width: 50%;
+                vertical-align: top;
+                padding: 14px 16px;
+            }
+            
+            .meta-divider {
+                border-left: 1px solid #e2e8f0;
+            }
+            
+            .meta-field {
+                margin-bottom: 12px;
+            }
+            
+            .meta-field:last-child {
+                margin-bottom: 0;
+            }
+            
+            .meta-label {
+                font-size: 9px;
+                color: #94a3b8;
+                text-transform: uppercase;
+                letter-spacing: 0.8px;
+                display: block;
+                margin-bottom: 2px;
+            }
+            
+            .meta-value {
+                font-size: 12px;
+                font-weight: bold;
+                color: #0f172a;
+                display: block;
+            }
+            
+            /* ── Items Table ────────────────────────────────────────────── */
+            table.items {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 24px;
+                border: 1px solid #e2e8f0;
+                border-radius: 6px;
+            }
+            
+            table.items thead tr {
+                background-color: #f1f5f9;
+            }
+            
+            table.items th {
+                font-size: 9px;
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: 0.8px;
+                color: #475569;
+                padding: 9px 11px;
+                text-align: left;
+                border-bottom: 1.5px solid #cbd5e1;
+            }
+            
+            table.items th.col-right {
+                text-align: right;
+            }
+            
+            table.items td {
+                padding: 9px 11px;
+                border-bottom: 1px solid #f1f5f9;
+                font-size: 11px;
+                color: #334155;
+                vertical-align: middle;
+            }
+            
+            table.items td.col-right {
+                text-align: right;
+            }
+            
+            table.items tbody tr:last-child td {
+                border-bottom: none;
+            }
+            
+            table.items tbody tr.alt td {
+                background-color: #f8fafc;
+            }
+            
+            .medicine-name {
+                font-weight: bold;
+                color: #0f172a;
+                display: block;
+            }
+            
+            .tax-sub {
+                font-size: 9px;
+                color: #94a3b8;
+                display: block;
+                margin-top: 1px;
+            }
+            
+            /* ── Totals Block ───────────────────────────────────────────── */
+            .totals-outer {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 24px;
+            }
+            
+            .totals-outer td.totals-spacer {
+                width: 55%;
+                vertical-align: top;
+            }
+            
+            .totals-outer td.totals-cell {
+                width: 45%;
+                vertical-align: top;
+            }
+            
+            .totals-box {
+                width: 100%;
+                border-collapse: collapse;
+                border: 1px solid #e2e8f0;
+                border-radius: 6px;
+            }
+            
+            .totals-box tr td {
+                padding: 8px 13px;
+                font-size: 11px;
+                border-bottom: 1px solid #f1f5f9;
+                vertical-align: middle;
+            }
+            
+            .totals-box tr:last-child td {
+                border-bottom: none;
+            }
+            
+            .totals-box .t-label {
+                color: #475569;
+                text-align: left;
+            }
+            
+            .totals-box .t-value {
+                color: #0f172a;
+                font-weight: bold;
+                text-align: right;
+            }
+            
+            .totals-box tr.row-subtotal td {
+                background-color: #f8fafc;
+            }
+            
+            .totals-box tr.row-discount td {
+                background-color: #fff5f5;
+            }
+            
+            .totals-box tr.row-discount .t-label,
+            .totals-box tr.row-discount .t-value {
+                color: #dc2626;
+            }
+            
+            .totals-box tr.row-grand td {
+                background-color: #f0fdf4;
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+            
+            .totals-box tr.row-grand .t-label,
+            .totals-box tr.row-grand .t-value {
+                font-size: 13px;
+                font-weight: bold;
+                color: #166534;
+            }
+            
+            /* ── PAID Stamp ─────────────────────────────────────────────── */
+            .stamp-wrap {
+                text-align: right;
+                margin-top: 10px;
+            }
+            
+            .paid-stamp {
+                display: inline-block;
+                border: 2.5px solid #059669;
+                color: #059669;
+                font-size: 14px;
+                font-weight: bold;
+                padding: 6px 18px;
+                letter-spacing: 5px;
+            }
+            
+            /* ── Footer ─────────────────────────────────────────────────── */
+            .footer {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                text-align: center;
+                font-size: 9px;
+                color: #94a3b8;
+                border-top: 1px solid #e2e8f0;
+                padding-top: 10px;
+                letter-spacing: 0.3px;
+            }
+            
+            .footer-divider {
+                margin: 0 6px;
+                color: #cbd5e1;
+            }
+            
+        </style>
+    </head>
+    
+    <body>
+        
+        <table class="header-table" cellpadding="0" cellspacing="0">
+            <tr>
+                <td class="header-logo-cell">
+                    <apex:image value="{!URLFOR($Resource.prescription_logo)}"
+                                styleClass="logo-img"
+                                alt="CarePoint Portal"/>
+                    <span class="clinic-name" style="margin-top:6px">CarePoint Portal</span>
+                    <span class="clinic-sub">Patient Bill &amp; Invoice</span>
+                </td>
+                
+                <td class="header-invoice-cell">
+                    <span class="invoice-label">INVOICE</span>
+                    <span class="invoice-number">{!bill.Name}</span>
+                    <span class="status-badge badge-paid">&#10003; Paid</span>
+                </td>
+            </tr>
+        </table>
+        
+        <table class="meta-table" cellpadding="0" cellspacing="0">
+            <tr>
+                <td>
+                    <div class="meta-field">
+                        <span class="meta-label">Patient Name</span>
+                        <span class="meta-value">
+                            {!bill.Patient__r.First_Name__c}&#160;{!bill.Patient__r.Last_Name__c}
+                        </span>
+                    </div>
+                    <div class="meta-field">
+                        <span class="meta-label">Appointment</span>
+                        <span class="meta-value">{!bill.Appointment__r.Name}</span>
+                    </div>
+                    <div class="meta-field">
+                        <span class="meta-label">Consulting Doctor</span>
+                        <span class="meta-value">{!bill.Appointment__r.Dermatologist__r.Name}</span>
+                    </div>
+                </td>
+                
+                <td class="meta-divider">
+                    <div class="meta-field">
+                        <span class="meta-label">Invoice Number</span>
+                        <span class="meta-value">{!bill.Name}</span>
+                    </div>
+                    <div class="meta-field">
+                        <span class="meta-label">Invoice Date</span>
+                        <span class="meta-value">
+                            <apex:outputText value="{0,date,dd MMM yyyy}">
+                                <apex:param value="{!TODAY()}"/>
+                            </apex:outputText>
+                        </span>
+                    </div>
+                    <div class="meta-field">
+                        <span class="meta-label">Payment Method</span>
+                        <span class="meta-value">
+                            {!IF(ISBLANK(bill.Payment_Mode__c), '—', bill.Payment_Mode__c)}
+                        </span>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        
+        <span class="section-label">Prescription Items</span>
+        
+        <table class="items" cellpadding="0" cellspacing="0">
+            <thead>
+                <tr>
+                    <th style="width:34%">Medicine</th>
+                    <th style="width:8%">Qty</th>
+                    <th style="width:14%">Unit Price</th>
+                    <th style="width:10%">GST %</th>
+                    <th style="width:14%" class="col-right">Tax (&#8377;)</th>
+                    <th style="width:20%" class="col-right">Total (&#8377;)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <apex:repeat value="{!lines}" var="line">
+                    <tr>
+                        <td>
+                            <span class="medicine-name">{!line.Medicine__r.Name}</span>
+                        </td>
+                        <td>{!line.Quantity__c}</td>
+                        <td>&#8377;{!line.Unit_Price__c}</td>
+                        <td>{!line.Applied_GST__c}%</td>
+                        <td class="col-right">&#8377;{!line.Line_Tax_Amount__c}</td>
+                        <td class="col-right">
+                            <strong>&#8377;{!line.Total_Line_Amount__c}</strong>
+                        </td>
+                    </tr>
+                </apex:repeat>
+            </tbody>
+        </table>
+        
+        <table class="totals-outer" cellpadding="0" cellspacing="0">
+            <tr>
+                <td class="totals-spacer"></td>
+                <td class="totals-cell">
+                    <table class="totals-box" cellpadding="0" cellspacing="0">
+                        <tbody>
+                            
+                            <tr class="row-subtotal">
+                                <td class="t-label">Consultation Fee</td>
+                                <td class="t-value">
+                                    &#8377;<apex:outputText value="{0,number,#,##0.00}">
+                                        <apex:param value="{!bill.Consultation_Fee__c}"/>
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td class="t-label">Pharmacy Subtotal</td>
+                                <td class="t-value">
+                                    &#8377;<apex:outputText value="{0,number,#,##0.00}">
+                                        <apex:param value="{!bill.Pharmacy_Total__c}"/>
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+                            
+                            <tr class="row-subtotal">
+                                <td class="t-label">GST Included</td>
+                                <td class="t-value">
+                                    &#8377;<apex:outputText value="{0,number,#,##0.00}">
+                                        <apex:param value="{!totalTax}"/>
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+                            
+                            <tr class="{!IF(NOT(ISNULL(bill.Discount_Amount_Percentage__c)) && bill.Discount_Amount_Percentage__c > 0, 'row-discount', 'row-hidden')}">
+                                <td class="t-label">
+                                    <apex:outputText value="Discount Applied"
+                                        rendered="{!NOT(ISNULL(bill.Discount_Amount_Percentage__c)) && bill.Discount_Amount_Percentage__c > 0}"/>
+                                </td>
+                                <td class="t-value">
+                                    <apex:outputText rendered="{!NOT(ISNULL(bill.Discount_Amount_Percentage__c)) && bill.Discount_Amount_Percentage__c > 0}"
+                                        value="-&#8377;{0,number,#,##0.00}">
+                                        <apex:param value="{!bill.Discount_Amount_Percentage__c}"/>
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+                            
+                            <tr class="row-grand">
+                                <td class="t-label">Net Payable</td>
+                                <td class="t-value">
+                                    &#8377;<apex:outputText value="{0,number,#,##0.00}">
+                                        <apex:param value="{!bill.Net_Payable__c}"/>
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+                            
+                        </tbody>
+                    </table>
+                    
+                    <apex:outputPanel rendered="{!NOT(ISNULL(bill.Payment_Status__c)) && bill.Payment_Status__c == 'Paid'}" layout="none">
+                        <div class="stamp-wrap">
+                            <div class="paid-stamp">PAID</div>
+                        </div>
+                    </apex:outputPanel>
+                    
+                </td>
+            </tr>
+        </table>
+
+        <div class="footer">
+            CarePoint Portal
+            <span class="footer-divider">·</span>
+            Computer generated invoice — no physical signature required
+            <span class="footer-divider">·</span>
+            {!bill.Name}
+        </div>
+        
+    </body>
+</apex:page>

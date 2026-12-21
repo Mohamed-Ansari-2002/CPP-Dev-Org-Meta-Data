@@ -1,0 +1,92 @@
+.workspace { padding: 22px 28px 110px; }
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-primary);
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 18px;
+}
+
+.back-icon { width: 16px; height: 16px; }
+
+.workspace-grid {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 18px;
+    align-items: start;
+}
+
+.workspace-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.save-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    box-shadow: 0 -8px 24px rgba(18, 43, 52, 0.08);
+    padding: 14px 28px;
+    z-index: 15;
+}
+
+.save-hint {
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    color: var(--color-ink-soft);
+    margin: 0;
+}
+
+.save-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(120deg, var(--color-primary), var(--color-primary-light));
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 12px 26px;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    white-space: nowrap;
+}
+
+.save-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+.save-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+.spinner {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 900px) {
+    .workspace-grid { grid-template-columns: 1fr; }
+    .save-bar { flex-direction: column; align-items: stretch; }
+    .save-btn { width: 100%; justify-content: center; }
+}

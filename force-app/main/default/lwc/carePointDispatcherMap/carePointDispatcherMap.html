@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title="Emergency Location" icon-name="standard:location">
+        <div class="slds-p-horizontal_medium">
+            <template if:true={hasLocation}>
+                <lightning-map 
+                    map-markers={mapMarkers} 
+                    zoom-level="16"
+                    list-view="hidden">
+                </lightning-map>
+            </template>
+            <template if:false={hasLocation}>
+                <p class="slds-text-color_weak slds-m-bottom_medium">Waiting for GPS coordinates...</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

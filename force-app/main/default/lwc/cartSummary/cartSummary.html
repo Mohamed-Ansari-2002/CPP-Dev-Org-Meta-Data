@@ -1,0 +1,205 @@
+<template>
+    <div class="cart-panel fade-in">
+
+        <template if:true={isLoading}>
+            <div class="spinner-wrap">
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+
+            <template if:false={showHandover}>
+                <div class="cart-header">
+                    <h2 class="cart-title">Order Summary</h2>
+                    <span class="cart-badge">{cartLines.length} item(s)</span>
+                </div>
+
+                <!-- <div class="cart-lines">
+                    <template for:each={displayLines} for:item="line">
+                        <div key={line.id} class="cart-line">
+                            <div class="cart-line-info">
+                                <p class="cart-line-name">{line.medicineName}</p>
+                                <p class="cart-line-meta">{line.dosage} · {line.frequency}</p>
+                            </div>
+                            <div class="cart-line-unit-price">
+                                <span class="mrp-label">MRP</span>
+                                <span class="mrp-value">₹{line.unitPrice}</span>
+                            </div>
+                            <div class="cart-line-qty">
+                                <button class="qty-btn" data-id={line.id} data-op="dec" onclick={handleQty}>−</button>
+                                <span class="qty-value">{line.qty}</span>
+                                <button class="qty-btn" data-id={line.id} data-op="inc" onclick={handleQty}>+</button>
+                            </div>
+                            <div class="cart-line-price">
+                                <p class="price-base">₹{line.lineTotal}</p>
+                                <p class="price-gst">+{line.gstPct}% GST</p>
+                            </div>
+                        </div>
+                    </template>
+                </div> -->
+
+                <div class="cart-lines">
+                    <template for:each={displayLines} for:item="line">
+                        <div key={line.id} class="cart-line">
+
+                            <div class="cart-line-info">
+                                <p class="cart-line-name">{line.medicineName}</p>
+                                <div class="cart-line-tags">
+                                    <span class="tag-form">{line.dosageForm}</span>
+                                    <span class="tag-freq">{line.frequency}</span>
+                                    <span class="tag-dose">{line.duration}</span>
+                                </div>
+                                <p class="cart-line-strength">{line.dosage}</p>
+                            </div>
+
+                            <div class="cart-line-unit-price">
+                                <span class="mrp-label">MRP</span>
+                                <span class="mrp-value">₹{line.unitPrice}</span>
+                            </div>
+
+                            <div class="qty-control">
+                                <div class="qty-hint">
+                                    <template if:true={line.isCountBased}>
+                                        <span class="qty-auto-label">Prescribed: {line.autoQty}</span>
+                                    </template>
+                                    <template if:false={line.isCountBased}>
+                                        <span class="qty-auto-label">Unit qty</span>
+                                    </template>
+                                </div>
+                                <div class="qty-row">
+                                    <button class="qty-btn" data-id={line.id} data-op="dec" onclick={handleQty}>−</button>
+                                    <input
+                        type="number"
+                        class="qty-input"
+                        min="1"
+                        value={line.qty}
+                        data-id={line.id}
+                        onchange={handleManualQty}/>
+                                    <button class="qty-btn" data-id={line.id} data-op="inc" onclick={handleQty}>+</button>
+                                </div>
+                            </div>
+
+                            <div class="cart-line-price">
+                                <p class="price-base">₹{line.lineTotal}</p>
+                                <p class="price-gst">+{line.gstPct}% GST</p>
+                            </div>
+
+                        </div>
+                    </template>
+                </div>
+
+                <div class="cart-totals">
+                    <div class="total-row">
+                        <span>Subtotal</span><span>₹{subtotal}</span>
+                    </div>
+                    <div class="total-row">
+                        <span>GST Total</span><span>₹{totalGst}</span>
+                    </div>
+                    <div class="total-row total-row--grand">
+                        <span>Grand Total</span><span>₹{grandTotal}</span>
+                    </div>
+                </div>
+
+                <button class="confirm-btn" onclick={handleProceedToHandover} disabled={isSaving}>
+                    <template if:false={isSaving}>
+                        Proceed to Handover →
+                    </template>
+                    <template if:true={isSaving}>
+                        Preparing Order...
+                    </template>
+                </button>
+            </template>
+
+            <template if:true={showHandover}>
+
+                <div class="handover-topbar">
+                    <button class="back-link" onclick={handleBackToCart}>
+                        <lightning-icon icon-name="utility:chevronleft" size="x-small"></lightning-icon>
+                        Back to Cart
+                    </button>
+                    <div class="step-bar">
+                        <span class="step-done">Cart</span>
+                        <span class="step-sep">›</span>
+                        <span class="step-active">Hand Over</span>
+                        <span class="step-sep">›</span>
+                        <span class="step-next">Payment</span>
+                    </div>
+                </div>
+
+                <template if:false={showModal}>
+                    <div class="warning-banner">
+                        <lightning-icon icon-name="utility:warning" size="x-small" variant="warning"></lightning-icon>
+                        <span>Physically hand each item to the patient, then tick it below. This cannot be undone.</span>
+                    </div>
+
+                    <div class="handover-card">
+                        <div class="handover-card-header">
+                            <span class="handover-title">Items to hand over</span>
+                            <span class="progress-pill">{verifiedCount} / {totalCount} verified</span>
+                        </div>
+
+                        <template for:each={handoverLines} for:item="line">
+                            <div key={line.id} class={line.rowClass}>
+                                <div class="tick-box" data-id={line.id} onclick={handleHandoverTick}>
+                                    <template if:true={line.verified}>
+                                        <lightning-icon icon-name="utility:check" size="x-small" class="tick-icon">
+                                        </lightning-icon>
+                                    </template>
+                                </div>
+                                <div class="handover-med-info">
+                                    <p class="handover-med-name">{line.medicineName}</p>
+                                    <p class="handover-med-meta">{line.dosage} · {line.frequency}</p>
+                                </div>
+                                <div class="handover-right">
+                                    <span class="qty-chip">Qty: {line.qty}</span>
+                                    <span class="price-chip">₹{line.unitPrice}</span>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <div class="total-summary-bar">
+                        <span class="total-label">Total payable</span>
+                        <span class="total-amount">₹{grandTotal}</span>
+                    </div>
+
+                    <button
+                        class={dispenseBtnClass}
+                        onclick={handleDispenseClick}
+                        disabled={dispenseDisabled}>
+                        {dispenseBtnLabel}
+                    </button>
+                </template>
+
+                <template if:true={showModal}>
+                    <div class="modal-backdrop">
+                        <div class="modal-box">
+                            <div class="modal-warn-icon">
+                                <lightning-icon icon-name="utility:warning" size="small" variant="warning">
+                                </lightning-icon>
+                            </div>
+                            <h3 class="modal-title">Confirm dispense?</h3>
+                            <p class="modal-body">
+                                Stock will be deducted and a bill of
+                                <strong>₹{grandTotal}</strong> will be raised for this patient.
+                                This action cannot be reversed.
+                            </p>
+                            <div class="modal-actions">
+                                <button class="modal-btn modal-btn--cancel" onclick={handleModalCancel}>
+                                    Cancel
+                                </button>
+                                <button class="modal-btn modal-btn--confirm" onclick={handleModalConfirm} disabled={isSaving}>
+                                    <template if:false={isSaving}>Yes, dispense</template>
+                                    <template if:true={isSaving}>Processing...</template>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+            </template>
+
+        </template>
+    </div>
+</template>

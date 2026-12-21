@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExternalClientApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <contactEmail>mohamedzahir2504@gmail.com</contactEmail>
+    <distributionState>Local</distributionState>
+    <isProtected>false</isProtected>
+    <label>MuleSoft Integration</label>
+    <orgScopedExternalApp>00DgK000005oQMG:MuleSoft_Integration</orgScopedExternalApp>
+</ExternalClientApplication>

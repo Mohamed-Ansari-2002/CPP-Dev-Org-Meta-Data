@@ -1,0 +1,32 @@
+<template>
+    <div class="exc-card">
+        <div class="exc-icon-wrap">
+            <lightning-icon icon-name="utility:clock" size="small" class="exc-icon"></lightning-icon>
+        </div>
+
+        <div class="exc-info">
+            <p class="exc-name">{row.batch.Medicine__r.Name}</p>
+            <p class="exc-meta">
+                {row.batch.Medicine__r.Dosage_Form__c} ·
+                <span class="exc-batch">{row.batch.Batch_Number__c}</span> ·
+                {supplierName}
+            </p>
+        </div>
+
+        <div class="exc-countdown-wrap">
+            <p class="exc-days">{row.daysToExpiry}d</p>
+            <p class="exc-days-label">Remaining</p>
+            <p class="exc-date">{formattedExpiry}</p>
+        </div>
+
+        <template if:true={row.canOrder}>
+            <button class="exc-order-btn" onclick={handleOrder} title="Place reorder with supplier">
+                <lightning-icon icon-name="utility:upload" size="x-small" class="exc-icon-arrow"></lightning-icon>
+                Order
+            </button>
+        </template>
+        <template if:false={row.canOrder}>
+            <span class="exc-no-supplier">No supplier</span>
+        </template>
+    </div>
+</template>

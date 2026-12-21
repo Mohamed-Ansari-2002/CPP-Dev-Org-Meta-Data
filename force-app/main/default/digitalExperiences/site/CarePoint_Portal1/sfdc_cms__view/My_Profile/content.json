@@ -1,0 +1,67 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "My Profile",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "componentSpacerSize" : "",
+            "layoutDirectionDesktop" : "row",
+            "layoutDirectionMobile" : "column",
+            "layoutDirectionTablet" : "column",
+            "maxContentWidth" : "",
+            "sectionColumnGutterWidth" : "",
+            "sectionConfig" : "{\"UUID\":\"54bfd2d9-4a6b-49b1-a2d4-9a501a2d2aff\",\"columns\":[{\"UUID\":\"c18bd11f-60fe-46bd-bebf-28fd6b93eca5\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":[]}]}",
+            "sectionMinHeight" : "",
+            "sectionVerticalAlign" : "flex-start"
+          },
+          "children" : [ {
+            "children" : [ {
+              "attributes" : { },
+              "definition" : "c:carePointProfile",
+              "id" : "7a9f3d1e-8462-44b8-b4f8-ed05b51cecd5",
+              "type" : "component"
+            } ],
+            "id" : "c18bd11f-60fe-46bd-bebf-28fd6b93eca5",
+            "name" : "col1",
+            "title" : "Column 1",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "54bfd2d9-4a6b-49b1-a2d4-9a501a2d2aff",
+          "type" : "component"
+        } ],
+        "id" : "0aa72559-60ad-4908-a913-9b4f34d3d324",
+        "name" : "content",
+        "title" : "Content",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "customHeadTags" : "",
+            "description" : "",
+            "pageTitle" : "My Profile",
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "1cf690ac-9f01-4c7b-8898-64ae3e963729",
+          "type" : "component"
+        } ],
+        "id" : "b1d8717b-5c4d-41b5-bc76-4d766c8dc875",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:sldsFlexibleLayout",
+      "id" : "65f4babd-1c98-4216-9ff1-01584e5beeb0",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "Inner",
+    "viewType" : "custom-my-profile"
+  },
+  "urlName" : "my-profile"
+}

@@ -1,0 +1,323 @@
+<template>
+    <main class="timeline-wrapper fade-in">
+        <div class="timeline-header">
+            <h1>Clinical History</h1>
+            <template if:true={hasData}>
+                <p>Select a date to view your images, AI analyses, and complete medical details.</p>
+            </template>
+        </div>
+
+        <template if:false={hasData}>
+            <div class="empty-state">
+                <p>No clinical history found.</p>
+            </div>
+        </template>
+
+        <div class="timeline-feed">
+            <template for:each={timelineRecords} for:item="feedItem">
+                <div key={feedItem.record.Id} class="feed-card slide-up">
+
+                    <div class="feed-left">
+                        <div class="date-marker" onclick={toggleDetails} data-id={feedItem.record.Id}>
+                            <span class="date-text">
+                                {feedItem.formattedDate} 
+                                <lightning-icon icon-name={feedItem.toggleIconName} size="xx-small" variant="inverse" class="toggle-icon"></lightning-icon>
+                            </span>
+                        </div>
+                    </div>
+
+                    <template if:true={feedItem.isExpanded}>
+                        <div class="feed-right fade-in-fast">
+
+                            <div class="metadata-grid">
+
+                                <div class="meta-item-container">
+                                    <div class="meta-item-header" onclick={toggleInner} data-id={feedItem.record.Id}
+                                        data-section="isDermOpen">
+                                        <span class="meta-label">Dermatologist <lightning-icon icon-name={feedItem.dermIconName} size="xx-small" class="inner-icon"></lightning-icon></span>
+                                        <span class="meta-value">{feedItem.dermRef.Name}</span>
+                                    </div>
+                                    <template if:true={feedItem.isDermOpen}>
+                                        <div class="inner-details slide-down-fast">
+                                            <p><strong>Gender:</strong> {feedItem.dermRef.Gender__c}</p>
+                                            <p><strong>Phone:</strong> {feedItem.dermRef.Phone__c}</p>
+                                            <p><strong>Email:</strong> {feedItem.dermRef.Email__c}</p>
+                                        </div>
+                                    </template>
+                                </div>
+
+                                <div class="meta-item-container">
+                                    <div class="meta-item-header" onclick={toggleInner} data-id={feedItem.record.Id}
+                                        data-section="isApptOpen">
+                                        <span class="meta-label">Appointment <lightning-icon icon-name={feedItem.apptIconName} size="xx-small" class="inner-icon"></lightning-icon></span>
+                                        <span class="meta-value">{feedItem.apptRef.Name}</span>
+                                    </div>
+                                    <template if:true={feedItem.isApptOpen}>
+                                        <div class="inner-details slide-down-fast">
+                                            <p><strong>Date:</strong> {feedItem.formattedDate}</p>
+                                            <p><strong>Time:</strong> {feedItem.formattedTime}</p>
+                                        </div>
+                                    </template>
+                                </div>
+
+                                <!-- ------------- -->
+                                <template if:true={feedItem.hasBill}>
+                                    <div class="meta-item-container bill-container">
+
+                                        <div class="meta-item-header" onclick={toggleInner} data-id={feedItem.record.Id}
+                                            data-section="isBillOpen">
+                                            <span class="meta-label">Invoice & Billing <lightning-icon icon-name={feedItem.billIconName} size="xx-small" class="inner-icon"></lightning-icon></span>
+                                            <div style="display: flex; align-items: center; gap: 10px;">
+                                                <span class="meta-value">₹{feedItem.billRef.Net_Payable__c}</span>
+                                                <!-- <span class={feedItem.billStatusClass}>{feedItem.billRef.Payment_Status__c}</span> -->
+                                            </div>
+                                        </div>
+
+                                        <template if:true={feedItem.isBillOpen}>
+                                            <div class="inner-details slide-down-fast receipt-bg">
+
+                                                <div class="receipt-header">
+                                                    <span class="receipt-id">Ref: {feedItem.billRef.Name}</span>
+                                                    <span class="receipt-date">{feedItem.formattedBillDate}</span>
+                                                </div>
+
+                                                <template if:true={feedItem.hasBillLines}>
+                                                    <div class="table-responsive">
+                                                        <table class="bill-items-table">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Medicine</th>
+                                                                    <th>Qty</th>
+                                                                    <th>Unit Price</th>
+                                                                    <th>GST %</th>
+                                                                    <th class="col-right">Tax (₹)</th>
+                                                                    <th class="col-right">Total (₹)</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <template for:each={feedItem.billLines} for:item="line">
+                                                                    <tr key={line.Id}>
+                                                                        <td class="med-col">{line.medicineName}</td>
+                                                                        <td>{line.Quantity__c}</td>
+                                                                        <td>{line.Unit_Price__c}</td>
+                                                                        <td>{line.Applied_GST__c}%</td>
+                                                                        <td class="col-right">{line.Line_Tax_Amount__c}
+                                                                        </td>
+                                                                        <td class="col-right">
+                                                                            <strong>{line.Total_Line_Amount__c}</strong>
+                                                                        </td>
+                                                                    </tr>
+                                                                </template>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </template>
+
+                                                <div class="receipt-breakdown">
+                                                    <div class="receipt-row">
+                                                        <span class="receipt-label">Consultation Fee</span>
+                                                        <span class="receipt-value">{feedItem.billRef.Consultation_Fee__c}</span>
+                                                    </div>
+                                                    <div class="receipt-row">
+                                                        <span class="receipt-label">Pharmacy Subtotal</span>
+                                                        <span class="receipt-value">{feedItem.billRef.Pharmacy_Total__c}</span>
+                                                    </div>
+                                                    <div class="receipt-row">
+                                                        <span class="receipt-label">GST Included</span>
+                                                        <span class="receipt-value">{feedItem.totalTax}</span>
+                                                    </div>
+
+                                                    <div class="receipt-row receipt-gross">
+                                                        <span class="receipt-label">Gross Total</span>
+                                                        <span class="receipt-value">₹{feedItem.grossTotal}</span>
+                                                    </div>
+
+                                                    <template if:true={feedItem.hasDiscount}>
+                                                        <div class="receipt-row receipt-discount">
+                                                            <span class="receipt-label">Discount Applied</span>
+                                                            <span class="receipt-value">- {feedItem.billRef.Discount_Amount_Percentage__c}%</span>
+                                                        </div>
+                                                    </template>
+                                                </div>
+
+                                                <!-- <div class="receipt-net">
+                                                    <span class="net-label">Net Payable</span>
+                                                    <span class="net-value">₹{feedItem.billRef.Net_Payable__c}</span>
+                                                </div> -->
+
+                                                <div class="receipt-footer">
+                                                    <span>Paid via {feedItem.billRef.Payment_Mode__c}</span>
+                                                </div>
+
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+
+                                <!-- ------------- -->
+
+                                <div class="meta-item-container presc-container">
+                                    <div class="meta-item-header" onclick={toggleInner} data-id={feedItem.record.Id}
+                                        data-section="isPrescOpen">
+                                        <span class="meta-label">Prescription <lightning-icon icon-name={feedItem.prescIconName} size="xx-small" class="inner-icon"></lightning-icon></span>
+                                        <span class="meta-value">{feedItem.prescRef.Name}</span>
+                                    </div>
+
+                                    <template if:true={feedItem.isPrescOpen}>
+                                        <div class="inner-details slide-down-fast">
+
+                                            <template if:true={feedItem.hasMedications}>
+
+                                                <div class="action-bar" style="margin-bottom: 15px;">
+                                                    <button class="btn-primary" data-presc-id={feedItem.record.Prescription__c} onclick={handleDownloadPDF} disabled={feedItem.isDownloading}>
+                                                        {feedItem.downloadLabel}
+                                                    </button>
+                                                </div>
+                                                <template for:each={feedItem.medications} for:item="med">
+                                                    <div key={med.Id} class="modern-med-card">
+
+                                                        <div class="med-card-header">
+                                                            <h4 class="med-name">{med.medicineName}</h4>
+                                                        </div>
+
+                                                        <div class="med-details-grid">
+                                                            <div class="med-detail">
+                                                                <span class="med-label">Dosage</span>
+                                                                <span class="med-value">{med.Dosage__c}</span>
+                                                            </div>
+                                                            <div class="med-detail">
+                                                                <span class="med-label">Frequency</span>
+                                                                <span class="med-value">{med.Frequency__c}</span>
+                                                            </div>
+                                                            <div class="med-detail">
+                                                                <span class="med-label">Route</span>
+                                                                <span class="med-value">{med.Route__c}</span>
+                                                            </div>
+                                                            <div class="med-detail">
+                                                                <span class="med-label">Duration</span>
+                                                                <span class="med-value">{med.Duration__c}</span>
+                                                            </div>
+                                                            <div class="med-detail full-width">
+                                                                <span class="med-label">Food Timing</span>
+                                                                <span class="med-value timing-badge">{med.Food_Timing__c}</span>
+                                                            </div>
+                                                        </div>
+
+                                                        <template if:true={med.Patient_Instructions__c}>
+                                                            <div class="med-instructions">
+                                                                <strong>Patient Note: </strong>
+                                                                {med.Patient_Instructions__c}
+                                                            </div>
+                                                        </template>
+
+                                                    </div>
+                                                </template>
+                                            </template>
+
+                                            <template if:false={feedItem.hasMedications}>
+                                                <p>No medications recorded for this visit.</p>
+                                            </template>
+
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+
+                            <div class="content-split">
+
+                                <div class="image-gallery-wrapper">
+                                    <div class="box-header image-toggle-header" onclick={toggleInner}
+                                        data-id={feedItem.record.Id} data-section="isImagesOpen">
+                                        <span>Clinical Images</span>
+                                        <lightning-icon icon-name={feedItem.imagesIconName} size="xx-small">
+                                        </lightning-icon>
+                                    </div>
+
+                                    <template if:true={feedItem.isImagesOpen}>
+                                        <div class="image-gallery slide-down-fast">
+                                            <template if:true={feedItem.hasImage}>
+                                                <div class="image-frame">
+                                                    <img src={feedItem.singleImageUrl} alt="Clinical Submission" class="clinical-img"/>
+                                                </div>
+                                            </template>
+                                            <template if:false={feedItem.hasImage}>
+                                                <div class="no-image-box">No images uploaded for this visit.</div>
+                                            </template>
+                                        </div>
+                                    </template>
+                                </div>
+
+                                <div class="notes-section">
+
+                                    <div class="clinical-box human-box">
+
+                                        <div class="box-header image-toggle-header" onclick={toggleInner}
+                                            data-id={feedItem.record.Id} data-section="isHumanOpen"
+                                            style="cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                                            <span>Diagnosis & Treatment</span>
+                                            <lightning-icon icon-name={feedItem.humanIconName} size="xx-small">
+                                            </lightning-icon>
+                                        </div>
+
+                                        <template if:true={feedItem.isHumanOpen}>
+                                            <div class="slide-down-fast" style="padding-top: 10px;">
+                                                <div class="field-group">
+                                                    <h4>Diagnosis</h4>
+                                                    <p class="summary-text">
+                                                        {feedItem.record.Doctor_Diagnosis_Summary__c}</p>
+                                                </div>
+                                                <div class="field-group">
+                                                    <h4>Taken Treatment</h4>
+                                                    <p class="summary-text">{feedItem.record.Treatment__c}</p>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+
+                                    <div class="clinical-box ai-box">
+
+                                        <div class="box-header image-toggle-header" onclick={toggleInner}
+                                            data-id={feedItem.record.Id} data-section="isAiOpen"
+                                            style="cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                                            <div>
+                                                <span>AI Analysis</span>
+                                                <span class="record-id" style="margin-left: 10px;">Ref: {feedItem.record.Name}</span>
+                                            </div>
+                                            <lightning-icon icon-name={feedItem.aiIconName} size="xx-small">
+                                            </lightning-icon>
+                                        </div>
+
+                                        <template if:true={feedItem.isAiOpen}>
+                                            <div class="slide-down-fast" style="padding-top: 10px;">
+                                                <div class="field-group">
+                                                    <h4>Condition</h4>
+                                                    <p class="summary-text">
+                                                        {feedItem.record.Image_Analysis_Condition__c}</p>
+                                                </div>
+                                                <div class="field-group">
+                                                    <h4>Risk Level</h4>
+                                                    <p class="summary-text">
+                                                        {feedItem.record.Image_Analysis_Risk_Level__c}</p>
+                                                </div>
+                                                <div class="field-group">
+                                                    <h4>Causes</h4>
+                                                    <p class="summary-text">{feedItem.analysisRef.Causes__c}</p>
+                                                </div>
+                                                <div class="field-group">
+                                                    <h4>Suggested Solution</h4>
+                                                    <p class="summary-text">{feedItem.analysisRef.Solution__c}</p>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+
+                </div>
+            </template>
+        </div>
+    </main>
+</template>

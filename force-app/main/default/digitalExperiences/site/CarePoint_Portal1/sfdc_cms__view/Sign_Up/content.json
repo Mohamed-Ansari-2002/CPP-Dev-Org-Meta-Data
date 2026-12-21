@@ -1,0 +1,67 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "Sign Up",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "componentSpacerSize" : "",
+            "layoutDirectionDesktop" : "row",
+            "layoutDirectionMobile" : "column",
+            "layoutDirectionTablet" : "column",
+            "maxContentWidth" : "",
+            "sectionColumnGutterWidth" : "",
+            "sectionConfig" : "{\"UUID\":\"c477020e-4eeb-495b-a1bd-4b0180820391\",\"columns\":[{\"UUID\":\"dcae430b-7ff2-40cb-8f8d-784452731956\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":[]}]}",
+            "sectionMinHeight" : "",
+            "sectionVerticalAlign" : "flex-start"
+          },
+          "children" : [ {
+            "children" : [ {
+              "attributes" : { },
+              "definition" : "c:carePointSignup",
+              "id" : "a643634a-11e5-4435-b10e-18df91766bde",
+              "type" : "component"
+            } ],
+            "id" : "dcae430b-7ff2-40cb-8f8d-784452731956",
+            "name" : "col1",
+            "title" : "Column 1",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "c477020e-4eeb-495b-a1bd-4b0180820391",
+          "type" : "component"
+        } ],
+        "id" : "4995adcd-9d73-46e6-98a3-be1b59a87639",
+        "name" : "content",
+        "title" : "Content",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "customHeadTags" : "",
+            "description" : "",
+            "pageTitle" : "Sign Up",
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "69c7b670-2e7f-4d8a-9266-127f44442dc3",
+          "type" : "component"
+        } ],
+        "id" : "ad115da6-c1f8-4269-81d2-94369f2fd002",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:sldsFlexibleLayout",
+      "id" : "069baece-f836-4fa3-8a04-52da09900a20",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "Inner",
+    "viewType" : "custom-sign-up"
+  },
+  "urlName" : "sign-up"
+}

@@ -1,0 +1,148 @@
+<template>
+    <main class="profile-container fade-in">
+
+        <template if:true={toast.show}>
+            <div class={toastClass}>
+                <span class="toast-icon">{toastIcon}</span>
+                <span class="toast-message">{toast.message}</span>
+            </div>
+        </template>
+
+        <div class="profile-card">
+
+            <div class="profile-header">
+                <div class="avatar-circle">
+                    {userInitials}
+                </div>
+                <div class="header-info">
+                    <h1 class="patient-name">{patient.First_Name__c} {patient.Last_Name__c}</h1>
+                    <div class="badge-container">
+                        <span class="id-badge">ID: {patient.Name}</span>
+                        <span class="age-badge">Age: {patient.Age__c}</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <template if:false={isEditing}>
+                        <button class="danger-btn" onclick={openDeleteModal}>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                            Delete Profile
+                        </button>
+                        
+                        <button class="secondary-btn" onclick={toggleEdit}>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                            Edit Profile
+                        </button>
+                    </template>
+                    <template if:true={isEditing}>
+                        <button class="secondary-btn" onclick={cancelEdit} disabled={isSaving}>Cancel</button>
+                        <button class="primary-btn" onclick={saveProfile} disabled={isSaving}>{saveBtnText}</button>
+                    </template>
+                </div>
+            </div>
+
+            <hr class="divider" />
+
+            <div class="form-grid">
+                <div class="input-group">
+                    <label class="bold-label">First Name</label>
+                    <input type="text" data-field="First_Name__c" class={inputClass} value={patient.First_Name__c} onchange={handleChange} disabled={isNotEditing}>
+                </div>
+                
+                <div class="input-group">
+                    <label class="bold-label">Last Name</label>
+                    <input type="text" data-field="Last_Name__c" class={inputClass} value={patient.Last_Name__c} onchange={handleChange} disabled={isNotEditing}>
+                </div>
+
+                <div class="input-group">
+                    <label class="bold-label">Gender</label>
+                    <select data-field="Gender__c" class={inputClass} onchange={handleChange} disabled={isNotEditing}>
+                        <template for:each={genderOptions} for:item="opt">
+                            <option 
+                            key={opt.value} 
+                            value={opt.value} 
+                            selected={opt.selected} 
+                            disabled={opt.disabled}>
+                            {opt.label}
+                            </option>
+                        </template>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label class="bold-label">Date of Birth</label>
+                    <input type="date" data-field="Date_of_Birth__c" class={inputClass} value={patient.Date_of_Birth__c} onchange={handleChange} disabled={isNotEditing}>
+                </div>
+
+                <div class="input-group">
+                    <label class="bold-label">User Name</label>
+                    <input type="text" data-field="Username__c" class={inputClass} value={patient.Username__c} onchange={handleChange} disabled={isNotEditing}>
+                </div>
+                
+                <div class="input-group">
+                    <label class="bold-label">Email Address</label>
+                    <input type="email" data-field="Email__c" class={inputClass} value={patient.Email__c} onchange={handleChange} disabled={isNotEditing}>
+                </div>
+
+                <div class="input-group">
+                    <label class="bold-label">Phone Number</label>
+                    <input type="tel" data-field="Phone__c" class={inputClass} value={patient.Phone__c} onchange={handleChange} disabled={isNotEditing}>
+                </div>
+
+                <div class="input-group">
+                    <label class="bold-label">Emergency Contact</label>
+                        <input type="tel" data-field="Emergency_Contact__c" class={inputClass} value={patient.Emergency_Contact__c} oninput={handleChange} disabled={isNotEditing} maxlength="10" placeholder="10-digit number">
+                </div>
+
+                <div class="input-group">
+                    <label class="bold-label">Blood Group</label>
+                        <select data-field="Blood_Group__c" class={inputClass} onchange={handleChange} disabled={isNotEditing}>
+                            <template for:each={bloodGroupOptions} for:item="opt">
+                            <option 
+                                key={opt.value} 
+                                value={opt.value} 
+                                selected={opt.selected} 
+                                disabled={opt.disabled}>
+                                {opt.label}
+                            </option>
+                            </template>
+                        </select>
+                </div>
+
+                <div class="input-group hide-on-mobile"></div>
+                
+                <div class="input-group full-width">
+                    <label class="bold-label">Full Address</label>
+                    <textarea data-field="Address__c" class={textAreaClass} rows="3" onchange={handleChange} disabled={isNotEditing}>{patient.Address__c}</textarea>
+                </div>
+            </div>
+
+        </div>
+
+        <template if:true={showDeleteModal}>
+            <div class="modal-backdrop fade-in">
+                <div class="modal-box">
+                    <div class="modal-warn-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </div>
+                    <h3 class="modal-title">Delete Profile?</h3>
+                    <p class="modal-body">
+                        Are you sure you want to delete your profile in CarePoint? This action is permanent and cannot be undone.
+                    </p>
+                    <div class="modal-actions">
+                        <button class="modal-btn modal-btn--cancel" onclick={closeDeleteModal} disabled={isDeleting}>
+                            Cancel
+                        </button>
+                        <button class="modal-btn modal-btn--danger" onclick={confirmDelete} disabled={isDeleting}>
+                            <template if:false={isDeleting}>Yes, delete</template>
+                            <template if:true={isDeleting}>Deleting...</template>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </main>
+</template>

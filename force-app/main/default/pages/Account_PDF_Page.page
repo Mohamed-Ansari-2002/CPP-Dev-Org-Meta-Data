@@ -1,0 +1,13 @@
+<apex:page controller="AccountPDFController" renderAs="pdf">
+    <h1>Account PDF Report</h1>
+    
+    <apex:pageBlock title="Account Information">
+        <apex:pageBlockTable value="{!accounts}" var="acc">
+            <apex:column value="{!acc.Name}"/>
+            <apex:column value="{!acc.Phone}"/>
+            <apex:column value="{!acc.Industry}"/>
+            <apex:column value="{!acc.Website}"/>
+        </apex:pageBlockTable>
+    </apex:pageBlock>
+    
+</apex:page>

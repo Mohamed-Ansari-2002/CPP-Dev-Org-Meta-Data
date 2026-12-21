@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Care Point Portal Welcome Template</name>
+    <style>none</style>
+    <subject>Welcome to CarePoint: Your Secure Access is Ready</subject>
+    <textOnly>CarePoint - Advanced Dermatology
+
+Welcome, {!Patient__c.First_Name__c} {!Patient__c.Last_Name__c}!
+
+Thank you for creating your account. Your secure healthcare portal is now active. You can log in immediately to submit images for AI analysis, track your medical history, and manage appointments.
+
+------------------------------------------------
+YOUR OFFICIAL PATIENT ID
+------------------------------------------------
+ID: {!Patient__c.Name}
+Username: {!Patient__c.Username__c}
+Account Status: Verified
+------------------------------------------------
+
+Access Secure Portal:
+https://orgfarm-48cadac65d-dev-ed.develop.my.site.com/carepoint/login
+
+Security Notice: Please keep your login credentials secure. CarePoint will never ask for your password via email or text message.
+
+© 2026 CarePoint Healthcare Systems. All rights reserved.
+This is an automated transactional message.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,23 @@
+<template>
+    <template if:true={isDoctor}>
+        <c-care-provider-dashboard>
+        </c-care-provider-dashboard>
+    </template>
+
+    <template if:true={isReceptionist}>
+        <c-receptionist-dashboard>
+        </c-receptionist-dashboard>
+    </template>
+
+    <template if:true={isPharmacist}>
+        <c-pharmacist-dashboard></c-pharmacist-dashboard>
+    </template>
+
+    <template if:true={showError}>
+        <lightning-card title="Access Error">
+            <div class="slds-p-around_medium slds-text-color_error">
+                No dashboard assigned for this user.
+            </div>
+        </lightning-card>
+    </template>
+</template>

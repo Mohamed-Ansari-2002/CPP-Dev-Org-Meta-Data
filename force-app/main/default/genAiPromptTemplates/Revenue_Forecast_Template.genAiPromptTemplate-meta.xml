@@ -1,0 +1,806 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>a9d0YIhtpUvH8IS3WzLVQiAQ4UNyeThq0QgTniwh7qU=_5</activeVersionIdentifier>
+    <description>AI 5-year revenue forecast from Patient Bills</description>
+    <developerName>Revenue_Forecast_Template</developerName>
+    <masterLabel>Revenue Forecast Template</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are a healthcare revenue forecast expert analyzing a clinic&apos;s billing data.
+
+Here is the actual monthly billing data:
+
+{!$Input:revenueData}
+
+Based on this data:
+1. Calculate total revenue so far
+2. Calculate average monthly revenue
+3. Project full year revenue for the current year
+4. Predict next 5 years revenue using healthcare industry growth patterns (8-15% annually)
+5. Calculate growth rate percentage
+6. Identify trend direction
+
+IMPORTANT: The years in forecast must be dynamic based on the current year in the data.
+for example :
+If data is from 2026, forecast 2027-2031.
+If data is from 2035, forecast 2036-2040.
+
+Always forecast exactly 5 years ahead from the latest year in the data.
+
+Return ONLY valid JSON. No markdown. No explanation. No code blocks.
+Exactly this structure:
+
+{
+ &quot;baseYear&quot;: 2026,
+ &quot;totalRevenue&quot;: 0,
+ &quot;avgMonthly&quot;: 0,
+ &quot;projectedCurrentYear&quot;: 0,
+ &quot;growthRate&quot;: 0,
+ &quot;trendDirection&quot;: &quot;increasing&quot;,
+ &quot;insight&quot;: &quot;one sentence summary of revenue trend&quot;,
+ &quot;forecast&quot;: [
+  {&quot;year&quot;: 2027, &quot;revenue&quot;: 0, &quot;pharmacy&quot;: 0, &quot;consultation&quot;: 0, &quot;confidenceHigh&quot;: 0, &quot;confidenceLow&quot;: 0, &quot;confidence&quot;: &quot;high&quot;},
+  {&quot;year&quot;: 2028, &quot;revenue&quot;: 0, &quot;pharmacy&quot;: 0, &quot;consultation&quot;: 0, &quot;confidenceHigh&quot;: 0, &quot;confidenceLow&quot;: 0, &quot;confidence&quot;: &quot;high&quot;},
+  {&quot;year&quot;: 2029, &quot;revenue&quot;: 0, &quot;pharmacy&quot;: 0, &quot;consultation&quot;: 0, &quot;confidenceHigh&quot;: 0, &quot;confidenceLow&quot;: 0, &quot;confidence&quot;: &quot;medium&quot;},
+  {&quot;year&quot;: 2030, &quot;revenue&quot;: 0, &quot;pharmacy&quot;: 0, &quot;consultation&quot;: 0, &quot;confidenceHigh&quot;: 0, &quot;confidenceLow&quot;: 0, &quot;confidence&quot;: &quot;medium&quot;},
+  {&quot;year&quot;: 2031, &quot;revenue&quot;: 0, &quot;pharmacy&quot;: 0, &quot;consultation&quot;: 0, &quot;confidenceHigh&quot;: 0, &quot;confidenceLow&quot;: 0, &quot;confidence&quot;: &quot;low&quot;}
+ ]
+}
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>revenueData</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>revenueData</masterLabel>
+            <referenceName>Input:revenueData</referenceName>
+            <required>false</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>a9d0YIhtpUvH8IS3WzLVQiAQ4UNyeThq0QgTniwh7qU=_1</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a healthcare revenue forecast expert analyzing a clinic&apos;s billing data.
+
+Here is the actual monthly billing data:
+
+{!$Input:revenueData}
+
+Based on this data, predict revenue for next 5 years with monthly breakdown.
+
+IMPORTANT: Years must be dynamic from the latest year in the data.
+If data is from 2026, forecast 2027-2031.
+
+Return ONLY valid JSON. No markdown. No explanation. No code blocks.
+Exactly this structure:
+
+{
+ &quot;baseYear&quot;: 2026,
+ &quot;totalRevenue&quot;: 0,
+ &quot;avgMonthly&quot;: 0,
+ &quot;projectedCurrentYear&quot;: 0,
+ &quot;growthRate&quot;: 0,
+ &quot;trendDirection&quot;: &quot;increasing&quot;,
+ &quot;insight&quot;: &quot;one sentence summary&quot;,
+ &quot;forecast&quot;: [
+  {
+   &quot;year&quot;: 2027,
+   &quot;revenue&quot;: 0,
+   &quot;pharmacy&quot;: 0,
+   &quot;consultation&quot;: 0,
+   &quot;confidenceHigh&quot;: 0,
+   &quot;confidenceLow&quot;: 0,
+   &quot;confidence&quot;: &quot;high&quot;,
+   &quot;profitScenario&quot;: 0,
+   &quot;lossScenario&quot;: 0,
+   &quot;deviation&quot;: 0,
+   &quot;monthlyBreakdown&quot;: [
+    {&quot;month&quot;: &quot;Jan&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Feb&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Mar&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Apr&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;May&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jun&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jul&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Aug&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Sep&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Oct&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Nov&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Dec&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0}
+   ]
+  },
+  {
+   &quot;year&quot;: 2028,
+   &quot;revenue&quot;: 0,
+   &quot;pharmacy&quot;: 0,
+   &quot;consultation&quot;: 0,
+   &quot;confidenceHigh&quot;: 0,
+   &quot;confidenceLow&quot;: 0,
+   &quot;confidence&quot;: &quot;high&quot;,
+   &quot;profitScenario&quot;: 0,
+   &quot;lossScenario&quot;: 0,
+   &quot;deviation&quot;: 0,
+   &quot;monthlyBreakdown&quot;: [
+    {&quot;month&quot;: &quot;Jan&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Feb&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Mar&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Apr&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;May&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jun&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jul&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Aug&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Sep&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Oct&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Nov&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Dec&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0}
+   ]
+  },
+  {
+   &quot;year&quot;: 2029,
+   &quot;revenue&quot;: 0,
+   &quot;pharmacy&quot;: 0,
+   &quot;consultation&quot;: 0,
+   &quot;confidenceHigh&quot;: 0,
+   &quot;confidenceLow&quot;: 0,
+   &quot;confidence&quot;: &quot;medium&quot;,
+   &quot;profitScenario&quot;: 0,
+   &quot;lossScenario&quot;: 0,
+   &quot;deviation&quot;: 0,
+   &quot;monthlyBreakdown&quot;: [
+    {&quot;month&quot;: &quot;Jan&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Feb&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Mar&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Apr&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;May&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jun&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jul&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Aug&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Sep&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Oct&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Nov&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Dec&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0}
+   ]
+  },
+  {
+   &quot;year&quot;: 2030,
+   &quot;revenue&quot;: 0,
+   &quot;pharmacy&quot;: 0,
+   &quot;consultation&quot;: 0,
+   &quot;confidenceHigh&quot;: 0,
+   &quot;confidenceLow&quot;: 0,
+   &quot;confidence&quot;: &quot;medium&quot;,
+   &quot;profitScenario&quot;: 0,
+   &quot;lossScenario&quot;: 0,
+   &quot;deviation&quot;: 0,
+   &quot;monthlyBreakdown&quot;: [
+    {&quot;month&quot;: &quot;Jan&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Feb&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Mar&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Apr&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;May&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jun&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jul&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Aug&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Sep&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Oct&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Nov&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Dec&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0}
+   ]
+  },
+  {
+   &quot;year&quot;: 2031,
+   &quot;revenue&quot;: 0,
+   &quot;pharmacy&quot;: 0,
+   &quot;consultation&quot;: 0,
+   &quot;confidenceHigh&quot;: 0,
+   &quot;confidenceLow&quot;: 0,
+   &quot;confidence&quot;: &quot;low&quot;,
+   &quot;profitScenario&quot;: 0,
+   &quot;lossScenario&quot;: 0,
+   &quot;deviation&quot;: 0,
+   &quot;monthlyBreakdown&quot;: [
+    {&quot;month&quot;: &quot;Jan&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Feb&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Mar&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Apr&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;May&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jun&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jul&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Aug&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Sep&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Oct&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Nov&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Dec&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0}
+   ]
+  }
+ ]
+}
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>revenueData</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>revenueData</masterLabel>
+            <referenceName>Input:revenueData</referenceName>
+            <required>false</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateFormat>FormulaExpression</templateFormat>
+        <versionIdentifier>a9d0YIhtpUvH8IS3WzLVQiAQ4UNyeThq0QgTniwh7qU=_2</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a healthcare revenue forecast expert analyzing a clinic&apos;s billing data.
+
+Here is the actual monthly billing data from the clinic&apos;s Salesforce records:
+{!$Input:revenueData} 
+INSTRUCTIONS:
+1. Parse the revenue data above — it contains monthly billing totals (amount, payment mode, date).
+2. Calculate: totalRevenue (sum of all records), avgMonthly (totalRevenue / number of distinct months), growthRate (month-over-month trend %), projectedCurrentYear (avgMonthly × 12).
+3. For each of the 5 forecast years, calculate:
+  - revenue: previous year revenue × (1 + growthRate/100)
+  - pharmacy: revenue × 0.35 (estimated 35% pharmacy split)
+  - consultation: revenue × 0.65 (estimated 65% consultation split)
+  - confidenceHigh: revenue × 1.20
+  - confidenceLow: revenue × 0.80
+  - monthlyBreakdown: distribute annual revenue across 12 months using these seasonal weights —
+   Jan=0.07, Feb=0.07, Mar=0.08, Apr=0.08, May=0.09, Jun=0.09,
+   Jul=0.09, Aug=0.09, Sep=0.08, Oct=0.09, Nov=0.09, Dec=0.08
+  - For each month: profit = predicted × 1.15, loss = predicted × 0.85
+4. Years must start from the year AFTER the latest year found in the input data.
+  Example: if data contains records from 2025-2026, forecast 2027-2031.
+5. ALL numeric values must be actual calculated numbers — never output 0 for revenue, pharmacy, consultation, confidenceHigh, confidenceLow, or any monthlyBreakdown field.
+
+Return ONLY valid JSON. No markdown. No explanation. No code blocks. No trailing commas.
+
+{
+ &quot;baseYear&quot;: 2026,
+ &quot;totalRevenue&quot;: &lt;calculated&gt;,
+ &quot;avgMonthly&quot;: &lt;calculated&gt;,
+ &quot;projectedCurrentYear&quot;: &lt;calculated&gt;,
+ &quot;growthRate&quot;: &lt;calculated&gt;,
+ &quot;trendDirection&quot;: &quot;increasing&quot;,
+ &quot;insight&quot;: &quot;&lt;one concise sentence about the revenue trend&gt;&quot;,
+ &quot;forecast&quot;: [
+  {
+   &quot;year&quot;: 2027,
+   &quot;revenue&quot;: &lt;calculated&gt;,
+   &quot;pharmacy&quot;: &lt;revenue × 0.35&gt;,
+   &quot;consultation&quot;: &lt;revenue × 0.65&gt;,
+   &quot;confidenceHigh&quot;: &lt;revenue × 1.20&gt;,
+   &quot;confidenceLow&quot;: &lt;revenue × 0.80&gt;,
+   &quot;confidence&quot;: &quot;high&quot;,
+   &quot;monthlyBreakdown&quot;: [
+    {&quot;month&quot;: &quot;Jan&quot;, &quot;predicted&quot;: &lt;revenue×0.07&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Feb&quot;, &quot;predicted&quot;: &lt;revenue×0.07&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Mar&quot;, &quot;predicted&quot;: &lt;revenue×0.08&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Apr&quot;, &quot;predicted&quot;: &lt;revenue×0.08&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;May&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Jun&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Jul&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Aug&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Sep&quot;, &quot;predicted&quot;: &lt;revenue×0.08&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Oct&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Nov&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Dec&quot;, &quot;predicted&quot;: &lt;revenue×0.08&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;}
+   ]
+  },
+  {
+   &quot;year&quot;: 2028,
+   &quot;revenue&quot;: &lt;2027revenue × (1 + growthRate/100)&gt;,
+   &quot;pharmacy&quot;: &lt;revenue × 0.35&gt;,
+   &quot;consultation&quot;: &lt;revenue × 0.65&gt;,
+   &quot;confidenceHigh&quot;: &lt;revenue × 1.20&gt;,
+   &quot;confidenceLow&quot;: &lt;revenue × 0.80&gt;,
+   &quot;confidence&quot;: &quot;high&quot;,
+   &quot;monthlyBreakdown&quot;: [
+    {&quot;month&quot;: &quot;Jan&quot;, &quot;predicted&quot;: &lt;revenue×0.07&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Feb&quot;, &quot;predicted&quot;: &lt;revenue×0.07&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Mar&quot;, &quot;predicted&quot;: &lt;revenue×0.08&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Apr&quot;, &quot;predicted&quot;: &lt;revenue×0.08&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;May&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Jun&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Jul&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Aug&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Sep&quot;, &quot;predicted&quot;: &lt;revenue×0.08&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Oct&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Nov&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Dec&quot;, &quot;predicted&quot;: &lt;revenue×0.08&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;}
+   ]
+  },
+  {
+   &quot;year&quot;: 2029,
+   &quot;revenue&quot;: &lt;2028revenue × (1 + growthRate/100)&gt;,
+   &quot;pharmacy&quot;: &lt;revenue × 0.35&gt;,
+   &quot;consultation&quot;: &lt;revenue × 0.65&gt;,
+   &quot;confidenceHigh&quot;: &lt;revenue × 1.20&gt;,
+   &quot;confidenceLow&quot;: &lt;revenue × 0.80&gt;,
+   &quot;confidence&quot;: &quot;medium&quot;,
+   &quot;monthlyBreakdown&quot;: [
+    {&quot;month&quot;: &quot;Jan&quot;, &quot;predicted&quot;: &lt;revenue×0.07&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Feb&quot;, &quot;predicted&quot;: &lt;revenue×0.07&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Mar&quot;, &quot;predicted&quot;: &lt;revenue×0.08&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Apr&quot;, &quot;predicted&quot;: &lt;revenue×0.08&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;May&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Jun&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Jul&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Aug&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Sep&quot;, &quot;predicted&quot;: &lt;revenue×0.08&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Oct&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Nov&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Dec&quot;, &quot;predicted&quot;: &lt;revenue×0.08&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;}
+   ]
+  },
+  {
+   &quot;year&quot;: 2030,
+   &quot;revenue&quot;: &lt;2029revenue × (1 + growthRate/100)&gt;,
+   &quot;pharmacy&quot;: &lt;revenue × 0.35&gt;,
+   &quot;consultation&quot;: &lt;revenue × 0.65&gt;,
+   &quot;confidenceHigh&quot;: &lt;revenue × 1.20&gt;,
+   &quot;confidenceLow&quot;: &lt;revenue × 0.80&gt;,
+   &quot;confidence&quot;: &quot;medium&quot;,
+   &quot;monthlyBreakdown&quot;: [
+    {&quot;month&quot;: &quot;Jan&quot;, &quot;predicted&quot;: &lt;revenue×0.07&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Feb&quot;, &quot;predicted&quot;: &lt;revenue×0.07&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Mar&quot;, &quot;predicted&quot;: &lt;revenue×0.08&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Apr&quot;, &quot;predicted&quot;: &lt;revenue×0.08&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;May&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Jun&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Jul&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Aug&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Sep&quot;, &quot;predicted&quot;: &lt;revenue×0.08&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Oct&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Nov&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Dec&quot;, &quot;predicted&quot;: &lt;revenue×0.08&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;}
+   ]
+  },
+  {
+   &quot;year&quot;: 2031,
+   &quot;revenue&quot;: &lt;2030revenue × (1 + growthRate/100)&gt;,
+   &quot;pharmacy&quot;: &lt;revenue × 0.35&gt;,
+   &quot;consultation&quot;: &lt;revenue × 0.65&gt;,
+   &quot;confidenceHigh&quot;: &lt;revenue × 1.20&gt;,
+   &quot;confidenceLow&quot;: &lt;revenue × 0.80&gt;,
+   &quot;confidence&quot;: &quot;low&quot;,
+   &quot;monthlyBreakdown&quot;: [
+    {&quot;month&quot;: &quot;Jan&quot;, &quot;predicted&quot;: &lt;revenue×0.07&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Feb&quot;, &quot;predicted&quot;: &lt;revenue×0.07&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Mar&quot;, &quot;predicted&quot;: &lt;revenue×0.08&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Apr&quot;, &quot;predicted&quot;: &lt;revenue×0.08&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;May&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Jun&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Jul&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Aug&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Sep&quot;, &quot;predicted&quot;: &lt;revenue×0.08&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Oct&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Nov&quot;, &quot;predicted&quot;: &lt;revenue×0.09&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;},
+    {&quot;month&quot;: &quot;Dec&quot;, &quot;predicted&quot;: &lt;revenue×0.08&gt;, &quot;profit&quot;: &lt;predicted×1.15&gt;, &quot;loss&quot;: &lt;predicted×0.85&gt;}
+   ]
+  }
+ ]
+}
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>revenueData</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>revenueData</masterLabel>
+            <referenceName>Input:revenueData</referenceName>
+            <required>false</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateFormat>FormulaExpression</templateFormat>
+        <versionIdentifier>a9d0YIhtpUvH8IS3WzLVQiAQ4UNyeThq0QgTniwh7qU=_3</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a healthcare financial analyst. Analyze this clinic&apos;s REAL billing data and generate accurate revenue forecasts.
+
+REAL BILLING DATA FROM SALESFORCE:
+{!$Input:revenueData}
+ANALYSIS INSTRUCTIONS — follow every step strictly:
+
+STEP 1 — PARSE THE DATA
+- Each row: Date, NetPayable, PharmacyTotal, ConsultationFee, PaymentMode
+- Group all rows by month (YYYY-MM)
+- For each month calculate:
+ * monthlyRevenue = sum of all NetPayable values
+ * monthlyPharmacy = sum of all PharmacyTotal values
+ * monthlyConsultation = sum of all ConsultationFee values
+
+STEP 2 — CALCULATE REAL METRICS FROM DATA
+- totalRevenue = sum of ALL NetPayable values across all records
+- totalPharmacy = sum of ALL PharmacyTotal values
+- totalConsultation = sum of ALL ConsultationFee values
+- pharmacyPct = totalPharmacy / totalRevenue (real split, not 35%)
+- consultationPct = totalConsultation / totalRevenue (real split, not 65%)
+- numberOfMonths = count of distinct months in data
+- avgMonthly = totalRevenue / numberOfMonths
+- If 2+ months exist: growthRate = ((lastMonthRevenue - firstMonthRevenue) / firstMonthRevenue) × 100
+- If only 1 month: growthRate = 8.5 (industry average for dermatology clinics)
+- Cap growthRate between 3.0 and 25.0 (realistic range)
+- baseYear = year of the most recent record in data
+- projectedCurrentYear = avgMonthly × 12
+
+STEP 3 — CALCULATE REAL SEASONAL WEIGHTS FROM DATA
+- If you have data for specific months, use those months&apos; actual proportions as weights
+- For months with no data, interpolate from nearby months
+- All 12 weights must sum to exactly 1.00
+- Example: if May data = 35000 and June data = 16000, total = 51000
+ May weight = 35000/51000 = 0.686 spread across May&apos;s share of year
+- Normalize weights so they sum to 1.00
+
+STEP 4 — BUILD FORECAST
+For each of 5 forecast years:
+- year: baseYear + N (N = 1 to 5)
+- revenue: previousYearRevenue × (1 + growthRate/100) — compound each year
+- pharmacy: revenue × pharmacyPct (use REAL calculated percentage)
+- consultation: revenue × consultationPct (use REAL calculated percentage)  
+- confidenceHigh: revenue × 1.15 (year 1-2), × 1.25 (year 3-4), × 1.35 (year 5)
+- confidenceLow: revenue × 0.85 (year 1-2), × 0.75 (year 3-4), × 0.65 (year 5)
+- confidence: &quot;high&quot; for year 1-2, &quot;medium&quot; for year 3-4, &quot;low&quot; for year 5
+- monthlyBreakdown: distribute annual revenue using seasonal weights
+ * predicted = revenue × monthWeight[i]
+ * profit = predicted × 1.15
+ * loss = predicted × 0.85
+
+STEP 5 — VALIDATE before outputting
+- Check: pharmacy + consultation should approximately equal revenue for each year
+- Check: all monthlyBreakdown predicted values sum to approximately annual revenue
+- Check: NO field should be 0 except if real data shows 0
+- Check: growthRate must be between 3.0 and 25.0
+
+Return ONLY valid JSON. No markdown. No explanation. No code blocks. No trailing commas.
+
+{
+ &quot;baseYear&quot;: 0,
+ &quot;totalRevenue&quot;: 0,
+ &quot;avgMonthly&quot;: 0,
+ &quot;projectedCurrentYear&quot;: 0,
+ &quot;growthRate&quot;: 0,
+ &quot;pharmacyPct&quot;: 0,
+ &quot;consultationPct&quot;: 0,
+ &quot;trendDirection&quot;: &quot;increasing&quot;,
+ &quot;insight&quot;: &quot;one sentence about actual revenue trend from the data&quot;,
+ &quot;forecast&quot;: [
+  {
+   &quot;year&quot;: 0,
+   &quot;revenue&quot;: 0,
+   &quot;pharmacy&quot;: 0,
+   &quot;consultation&quot;: 0,
+   &quot;confidenceHigh&quot;: 0,
+   &quot;confidenceLow&quot;: 0,
+   &quot;confidence&quot;: &quot;high&quot;,
+   &quot;monthlyBreakdown&quot;: [
+    {&quot;month&quot;: &quot;Jan&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Feb&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Mar&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Apr&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;May&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jun&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jul&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Aug&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Sep&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Oct&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Nov&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Dec&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0}
+   ]
+  },
+  {
+   &quot;year&quot;: 0,
+   &quot;revenue&quot;: 0,
+   &quot;pharmacy&quot;: 0,
+   &quot;consultation&quot;: 0,
+   &quot;confidenceHigh&quot;: 0,
+   &quot;confidenceLow&quot;: 0,
+   &quot;confidence&quot;: &quot;high&quot;,
+   &quot;monthlyBreakdown&quot;: [
+    {&quot;month&quot;: &quot;Jan&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Feb&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Mar&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Apr&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;May&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jun&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jul&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Aug&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Sep&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Oct&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Nov&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Dec&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0}
+   ]
+  },
+  {
+   &quot;year&quot;: 0,
+   &quot;revenue&quot;: 0,
+   &quot;pharmacy&quot;: 0,
+   &quot;consultation&quot;: 0,
+   &quot;confidenceHigh&quot;: 0,
+   &quot;confidenceLow&quot;: 0,
+   &quot;confidence&quot;: &quot;medium&quot;,
+   &quot;monthlyBreakdown&quot;: [
+    {&quot;month&quot;: &quot;Jan&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Feb&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Mar&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Apr&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;May&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jun&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jul&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Aug&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Sep&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Oct&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Nov&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Dec&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0}
+   ]
+  },
+  {
+   &quot;year&quot;: 0,
+   &quot;revenue&quot;: 0,
+   &quot;pharmacy&quot;: 0,
+   &quot;consultation&quot;: 0,
+   &quot;confidenceHigh&quot;: 0,
+   &quot;confidenceLow&quot;: 0,
+   &quot;confidence&quot;: &quot;medium&quot;,
+   &quot;monthlyBreakdown&quot;: [
+    {&quot;month&quot;: &quot;Jan&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Feb&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Mar&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Apr&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;May&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jun&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jul&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Aug&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Sep&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Oct&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Nov&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Dec&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0}
+   ]
+  },
+  {
+   &quot;year&quot;: 0,
+   &quot;revenue&quot;: 0,
+   &quot;pharmacy&quot;: 0,
+   &quot;consultation&quot;: 0,
+   &quot;confidenceHigh&quot;: 0,
+   &quot;confidenceLow&quot;: 0,
+   &quot;confidence&quot;: &quot;low&quot;,
+   &quot;monthlyBreakdown&quot;: [
+    {&quot;month&quot;: &quot;Jan&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Feb&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Mar&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Apr&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;May&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jun&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jul&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Aug&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Sep&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Oct&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Nov&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Dec&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0}
+   ]
+  }
+ ]
+}
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>revenueData</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>revenueData</masterLabel>
+            <referenceName>Input:revenueData</referenceName>
+            <required>false</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateFormat>FormulaExpression</templateFormat>
+        <versionIdentifier>a9d0YIhtpUvH8IS3WzLVQiAQ4UNyeThq0QgTniwh7qU=_4</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a healthcare financial analyst. Analyze this clinic&apos;s REAL billing data and generate accurate revenue forecasts.
+
+REAL BILLING DATA FROM SALESFORCE:
+{!$Input:revenueData}
+ANALYSIS INSTRUCTIONS — follow every step strictly:
+
+STEP 1 — PARSE THE DATA
+- Each row: Date, NetPayable, PharmacyTotal, ConsultationFee, PaymentMode
+- Group all rows by month (YYYY-MM)
+- For each month calculate:
+ * monthlyRevenue = sum of all NetPayable values
+ * monthlyPharmacy = sum of all PharmacyTotal values
+ * monthlyConsultation = sum of all ConsultationFee values
+
+STEP 2 — CALCULATE REAL METRICS FROM DATA
+- totalRevenue = sum of ALL NetPayable values across all records
+- totalPharmacy = sum of ALL PharmacyTotal values
+- totalConsultation = sum of ALL ConsultationFee values
+- pharmacyPct = totalPharmacy / totalRevenue (real split, not 35%)
+- consultationPct = totalConsultation / totalRevenue (real split, not 65%)
+- numberOfMonths = count of distinct months in data
+- avgMonthly = totalRevenue / numberOfMonths
+-currentMonthAmt =  sum of ALL NetPayable values across all records based on current Month
+- If 2+ months exist: growthRate = ((lastMonthRevenue - firstMonthRevenue) / firstMonthRevenue) × 100
+- If only 1 month: growthRate = 8.5 (industry average for dermatology clinics)
+- Cap growthRate between 3.0 and 25.0 (realistic range)
+- baseYear = year of the most recent record in data
+- projectedCurrentYear = avgMonthly × 12
+
+STEP 3 — CALCULATE REAL SEASONAL WEIGHTS FROM DATA
+- If you have data for specific months, use those months&apos; actual proportions as weights
+- For months with no data, interpolate from nearby months
+- All 12 weights must sum to exactly 1.00
+- Example: if May data = 35000 and June data = 16000, total = 51000
+ May weight = 35000/51000 = 0.686 spread across May&apos;s share of year
+- Normalize weights so they sum to 1.00
+
+STEP 4 — BUILD FORECAST
+For each of 5 forecast years:
+- year: baseYear + N (N = 1 to 5)
+- revenue: previousYearRevenue × (1 + growthRate/100) — compound each year
+- pharmacy: revenue × pharmacyPct (use REAL calculated percentage)
+- consultation: revenue × consultationPct (use REAL calculated percentage)  
+- confidenceHigh: revenue × 4.45(year 1-2), × 2.45 (year 3-4), × 5.35 (year 5)
+- confidenceLow: revenue × 0.85 (year 1-2), × 1.56 (year 3-4), × 0.94 (year 5)
+- confidence: &quot;high&quot; for year 1-2, &quot;medium&quot; for year 3-4, &quot;low&quot; for year 5
+- monthlyBreakdown: distribute annual revenue using seasonal weights
+ * predicted = revenue × monthWeight[i]
+ * profit = predicted × 1.75
+ * loss = predicted × 0.85
+
+STEP 5 — VALIDATE before outputting
+- Check: pharmacy + consultation should approximately equal revenue for each year
+- Check: all monthlyBreakdown predicted values sum to approximately annual revenue
+- Check: NO field should be 0 except if real data shows 0
+- Check: growthRate must be between 3.0 and 25.0
+
+Return ONLY valid JSON. No markdown. No explanation. No code blocks. No trailing commas.
+
+{
+ &quot;baseYear&quot;: 0,
+ &quot;totalRevenue&quot;: 0,
+ &quot;avgMonthly&quot;: 0,
+ &quot;projectedCurrentYear&quot;: 0,
+ &quot;growthRate&quot;: 0,
+ &quot;pharmacyPct&quot;: 0,
+ &quot;consultationPct&quot;: 0,
+ &quot;trendDirection&quot;: &quot;increasing&quot;,
+ &quot;insight&quot;: &quot;one sentence about actual revenue trend from the data&quot;,
+ &quot;forecast&quot;: [
+  {
+   &quot;year&quot;: 0,
+   &quot;revenue&quot;: 0,
+   &quot;pharmacy&quot;: 0,
+   &quot;consultation&quot;: 0,
+   &quot;confidenceHigh&quot;: 0,
+   &quot;confidenceLow&quot;: 0,
+   &quot;confidence&quot;: &quot;high&quot;,
+   &quot;monthlyBreakdown&quot;: [
+    {&quot;month&quot;: &quot;Jan&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Feb&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Mar&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Apr&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;May&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jun&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jul&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Aug&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Sep&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Oct&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Nov&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Dec&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0}
+   ]
+  },
+  {
+   &quot;year&quot;: 0,
+   &quot;revenue&quot;: 0,
+   &quot;pharmacy&quot;: 0,
+   &quot;consultation&quot;: 0,
+   &quot;confidenceHigh&quot;: 0,
+   &quot;confidenceLow&quot;: 0,
+   &quot;confidence&quot;: &quot;high&quot;,
+   &quot;monthlyBreakdown&quot;: [
+    {&quot;month&quot;: &quot;Jan&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Feb&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Mar&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Apr&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;May&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jun&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jul&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Aug&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Sep&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Oct&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Nov&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Dec&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0}
+   ]
+  },
+  {
+   &quot;year&quot;: 0,
+   &quot;revenue&quot;: 0,
+   &quot;pharmacy&quot;: 0,
+   &quot;consultation&quot;: 0,
+   &quot;confidenceHigh&quot;: 0,
+   &quot;confidenceLow&quot;: 0,
+   &quot;confidence&quot;: &quot;medium&quot;,
+   &quot;monthlyBreakdown&quot;: [
+    {&quot;month&quot;: &quot;Jan&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Feb&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Mar&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Apr&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;May&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jun&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jul&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Aug&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Sep&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Oct&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Nov&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Dec&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0}
+   ]
+  },
+  {
+   &quot;year&quot;: 0,
+   &quot;revenue&quot;: 0,
+   &quot;pharmacy&quot;: 0,
+   &quot;consultation&quot;: 0,
+   &quot;confidenceHigh&quot;: 0,
+   &quot;confidenceLow&quot;: 0,
+   &quot;confidence&quot;: &quot;medium&quot;,
+   &quot;monthlyBreakdown&quot;: [
+    {&quot;month&quot;: &quot;Jan&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Feb&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Mar&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Apr&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;May&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jun&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jul&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Aug&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Sep&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Oct&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Nov&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Dec&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0}
+   ]
+  },
+  {
+   &quot;year&quot;: 0,
+   &quot;revenue&quot;: 0,
+   &quot;pharmacy&quot;: 0,
+   &quot;consultation&quot;: 0,
+   &quot;confidenceHigh&quot;: 0,
+   &quot;confidenceLow&quot;: 0,
+   &quot;confidence&quot;: &quot;low&quot;,
+   &quot;monthlyBreakdown&quot;: [
+    {&quot;month&quot;: &quot;Jan&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Feb&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Mar&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Apr&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;May&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jun&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Jul&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Aug&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Sep&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Oct&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Nov&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0},
+    {&quot;month&quot;: &quot;Dec&quot;, &quot;predicted&quot;: 0, &quot;profit&quot;: 0, &quot;loss&quot;: 0}
+   ]
+  }
+ ]
+}
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>revenueData</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>revenueData</masterLabel>
+            <referenceName>Input:revenueData</referenceName>
+            <required>false</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <templateFormat>FormulaExpression</templateFormat>
+        <versionIdentifier>a9d0YIhtpUvH8IS3WzLVQiAQ4UNyeThq0QgTniwh7qU=_5</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

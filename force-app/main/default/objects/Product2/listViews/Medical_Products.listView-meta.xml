@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Medical_Products</fullName>
+    <columns>PRODUCT2.NAME</columns>
+    <columns>PRODUCT2.CUSTOMER_PRODUCT_ID</columns>
+    <columns>PRODUCT2.DESCRIPTION</columns>
+    <columns>PRODUCT2.FAMILY</columns>
+    <columns>Dosage_Form__c</columns>
+    <columns>Requires_Prescription__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Dosage_Form__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <label>Medical Products</label>
+</ListView>

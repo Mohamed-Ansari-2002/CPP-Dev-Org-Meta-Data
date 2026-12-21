@@ -1,0 +1,88 @@
+<div style="background:#f4f6f9;padding:30px;font-family:Arial,sans-serif;">
+
+    <div style="max-width:600px;margin:auto;background:white;border-radius:12px;overflow:hidden;">
+
+        <!-- Header -->
+        <div style="background:#0b5ed7;color:white;padding:25px;text-align:center;">
+
+            <h1 style="margin:0;">
+                CarePoint Portal
+            </h1>
+
+            <p style="margin-top:8px;">
+                Healthcare Appointment Management System
+            </p>
+
+        </div>
+
+        <!-- Body -->
+        <div style="padding:35px;">
+
+            <h2>
+                Hello {!Recipient.Name},
+            </h2>
+
+            <p style="font-size:15px;color:#555;line-height:1.6;">
+                Your appointment has been successfully scheduled.
+            </p>
+
+            <table width="100%" cellpadding="12" cellspacing="0"
+                   style="margin-top:25px;border-collapse:collapse;">
+
+                <tr>
+
+                    <td style="background:#f8f9fa;border:1px solid #ddd;font-weight:bold;">
+                        Appointment Date
+                    </td>
+
+                    <td style="border:1px solid #ddd;">
+                        {!relatedTo.Appointment_Date__c}
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td style="background:#f8f9fa;border:1px solid #ddd;font-weight:bold;">
+                        Appointment Time
+                    </td>
+
+                    <td style="border:1px solid #ddd;">
+                        {!relatedTo.Appointment_Time__c}
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td style="background:#f8f9fa;border:1px solid #ddd;font-weight:bold;">
+                        Status
+                    </td>
+
+                    <td style="border:1px solid #ddd;color:green;font-weight:bold;">
+                        Scheduled
+                    </td>
+
+                </tr>
+
+            </table>
+
+            <p style="margin-top:30px;color:#666;">
+                Please arrive 15 minutes before your appointment time.
+            </p>
+
+        </div>
+
+        <!-- Footer -->
+        <div style="background:#f8f9fa;padding:20px;text-align:center;font-size:12px;color:#888;">
+
+            © 2026 CarePoint Portal<br/>
+
+            Support:
+            mohamedansari1410@gmail.com
+
+        </div>
+
+    </div>
+
+</div>

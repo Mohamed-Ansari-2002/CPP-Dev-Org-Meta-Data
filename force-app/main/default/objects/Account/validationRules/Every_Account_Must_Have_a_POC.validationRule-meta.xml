@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Every_Account_Must_Have_a_POC</fullName>
+    <active>false</active>
+    <errorConditionFormula>ISBLANK( PoC__c )</errorConditionFormula>
+    <errorDisplayField>PoC__c</errorDisplayField>
+    <errorMessage>Every account must have a POC.</errorMessage>
+</ValidationRule>

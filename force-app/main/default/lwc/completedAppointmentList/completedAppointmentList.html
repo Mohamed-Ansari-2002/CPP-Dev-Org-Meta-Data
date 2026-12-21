@@ -1,0 +1,36 @@
+<template>
+    <section class="list-section">
+        <template lwc:if={isLoading}>
+            <template for:each={skeletonRows} for:item="row">
+                <div class="skeleton-card" key={row}></div>
+            </template>
+        </template>
+
+        <template lwc:elseif={isEmpty}>
+            <div class="empty-state">
+                <svg viewBox="0 0 64 64" class="empty-icon" aria-hidden="true">
+                    <rect x="14" y="10" width="36" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+                    <path d="M22 24h20M22 32h20M22 40h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <p class="empty-title">No completed visits yet</p>
+                <p class="empty-sub">Finished diagnoses will appear here as history.</p>
+            </div>
+        </template>
+
+        <template lwc:else>
+            <div class="card-grid">
+                <template for:each={appointments} for:item="appt">
+                    <c-appointment-card
+                        key={appt.id}
+                        record-id={appt.id}
+                        title={appt.title}
+                        subtitle={appt.subtitle}
+                        status-label="Completed"
+                        variant="completed"
+                        onselect={handleSelect}
+                    ></c-appointment-card>
+                </template>
+            </div>
+        </template>
+    </section>
+</template>
